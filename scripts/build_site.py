@@ -15,11 +15,13 @@ AUDIO_DIR = ROOT / "docs" / "audio"
 IMG_DIR = ROOT / "docs" / "img"
 OUT_PATH = ROOT / "docs" / "data" / "content.json"
 
+# Gói mở đầu: Trọn 1 vòng khách ở (4 ca + 4 bài nghe A2).
+# Các ca còn lại (u03, u04, u06, u07) và bài B1 (-d2) vẫn lưu nguyên trong data/units/, thêm vào đây khi cần mở rộng.
+ACTIVE_UNITS = ["u01", "u02", "u05", "u08"]
+ACTIVE_DIALOGUES = {"u01-d1", "u02-d1", "u05-d1", "u08-d1"}
+
 ROUNDS = [
-    {"id": 1, "name": "Đợt 1", "title": "Giao tiếp quầy cơ bản", "level": "A2", "ids": ["u01-d1", "u02-d1", "u03-d1", "u04-d1"]},
-    {"id": 2, "name": "Đợt 2", "title": "Phục vụ và trả phòng", "level": "A2", "ids": ["u05-d1", "u06-d1", "u07-d1", "u08-d1"]},
-    {"id": 3, "name": "Đợt 3", "title": "Ca trực thực chiến", "level": "B1", "ids": ["u01-d2", "u02-d2", "u03-d2", "u04-d2"]},
-    {"id": 4, "name": "Đợt 4", "title": "Xử lý tình huống khó", "level": "B1", "ids": ["u05-d2", "u06-d2", "u07-d2", "u08-d2"]},
+    {"id": 1, "name": "Đợt 1", "title": "Trọn 1 vòng khách ở", "level": "A2", "ids": ["u01-d1", "u02-d1", "u05-d1", "u08-d1"]},
 ]
 ROUND_BY_ID = {did: r["id"] for r in ROUNDS for did in r["ids"]}
 
@@ -67,9 +69,17 @@ def main() -> int:
 
     totals = {"vocab": 0, "collocations": 0, "dialogues": 0, "roleplays": 0}
 
+    raw_by_id = {}
     for uf in unit_files:
         u = json.loads(uf.read_text(encoding="utf-8"))
-        scan_forbidden_chars(u, uf.name, errors)
+        raw_by_id[u["id"]] = (uf.name, u)
+
+    for uid in ACTIVE_UNITS:
+        if uid not in raw_by_id:
+            errors.append(f"Active unit {uid} not found in data/units/")
+            continue
+        uf_name, u = raw_by_id[uid]
+        scan_forbidden_chars(u, uf_name, errors)
 
         for v in u["vocab"]:
             if v["id"] in seen_ids:
@@ -91,6 +101,7 @@ def main() -> int:
             c["ex_audio"] = check_audio(f"collocs/{c['id']}-ex.mp3", errors)
             totals["collocations"] += 1
 
+        u["dialogues"] = [d for d in u["dialogues"] if d["id"] in ACTIVE_DIALOGUES]
         for d in u["dialogues"]:
             did = d["id"]
             if did in seen_ids:

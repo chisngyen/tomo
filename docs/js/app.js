@@ -855,7 +855,7 @@
               <div>
                 <div class="ng-eye">
                   <span class="ng-sec-lbl ${done ? "is-ok" : ""}">${done ? "Đã nghe" : "Đang nghe"}</span>
-                  <span class="ng-chip">Đợt ${cur.round}</span>
+                  ${rounds.length > 1 ? `<span class="ng-chip">Đợt ${cur.round}</span>` : ""}
                   <span class="ng-chip">${esc(cur.unitName)}</span>
                 </div>
                 <div class="ng-spot-t">${esc(cur.title)}</div>
@@ -963,19 +963,24 @@
       </div>
 
       <div class="ld-bar">
-        <div class="ld-pills">
-          ${rounds.map((r) => {
-            const doneCount = r.ids.filter((id) => !!st.dialogDone[id]).length;
-            const allDone = doneCount === r.ids.length;
-            return `
-              <button class="ld-pill ${S.listenRound === r.id ? "is-on" : ""} ${allDone ? "is-all-done" : ""}" data-d-round="${r.id}">
-                <span>${esc(r.name)}</span>
-                <span class="ld-pill-n">${doneCount}/${r.ids.length}</span>
-              </button>
-            `;
-          }).join("")}
-        </div>
-        ${curRound ? `<div class="ld-round-note">${esc(curRound.title)} (${esc(curRound.level)}) - Nghe lặp kỹ 4 bài này rồi mới sang đợt sau</div>` : ""}
+        ${rounds.length > 1 ? `
+          <div class="ld-pills">
+            ${rounds.map((r) => {
+              const doneCount = r.ids.filter((id) => !!st.dialogDone[id]).length;
+              const allDone = doneCount === r.ids.length;
+              return `
+                <button class="ld-pill ${S.listenRound === r.id ? "is-on" : ""} ${allDone ? "is-all-done" : ""}" data-d-round="${r.id}">
+                  <span>${esc(r.name)}</span>
+                  <span class="ld-pill-n">${doneCount}/${r.ids.length}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+          ${curRound ? `<div class="ld-round-note">${esc(curRound.title)} (${esc(curRound.level)}) - Nghe lặp kỹ 4 bài này rồi mới sang đợt sau</div>` : ""}
+        ` : `
+          <div style="font-size:14.5px;font-weight:700;color:var(--text)">${roundItems.length} bài nghe cơ bản (${roundItems.filter((d) => !!st.dialogDone[d.id]).length}/${roundItems.length})</div>
+          <div class="ld-round-note">Nghe đi nghe lại 4 bài này cho quen tai và thuộc cách dùng câu</div>
+        `}
       </div>
 
       <div class="ld-cards">

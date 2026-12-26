@@ -86,11 +86,13 @@ def main() -> int:
                 else None,
             )
 
-            # 1. Từ vựng -> verify exact 3 tabs + gliding slider + 4x2 illustrated unit grid
+            # 1. Từ vựng -> verify exact 3 nav tabs + 4 core unit tabs (single clean row)
             page.goto(base_url, wait_until="networkidle")
             page.wait_for_selector(".ak-stage")
             nav_count = page.locator(".ng-nav .ng-ntab").count()
             assert nav_count == 3, f"Expected 3 nav tabs, got {nav_count}"
+            unit_tabs = page.locator(".rt-tabs .rt-tab").count()
+            assert unit_tabs == 4, f"Expected 4 starter unit tabs, got {unit_tabs}"
             page.click("[data-v-flip]")
             page.wait_for_selector(".ak-ans")
             page.wait_for_timeout(320)
@@ -99,11 +101,6 @@ def main() -> int:
             page.screenshot(path=str(SHOTS / "desktop-01-vocab.png"))
             page.click('[data-v-grade="1"]')
             page.locator('.rt-head [data-toggle-set-done="u01"]').click()
-
-            # Check contextual NATO inside Unit 3
-            page.locator('[data-voc-sel="u03"]').click()
-            page.click('[data-voc-pane="nato"]')
-            page.wait_for_selector(".nato-grid")
 
             # 2. Collocation + Điền từ
             page.click('[data-voc-kind="colloc"]')
@@ -133,15 +130,11 @@ def main() -> int:
             page.screenshot(path=str(SHOTS / "desktop-04-listen.png"))
             page.screenshot(path=str(SHOTS / "desktop-04-listen-full.png"), full_page=True)
 
-            # Cycle word chip & toggle Dịch & switch to Đợt 2
+            # Cycle word chip & toggle Dịch
             page.locator(".ng-w").first.click()
             page.wait_for_timeout(150)
             page.click('[data-d-vi="1"]')
             assert page.locator(".ng-vi").count() > 0, "Expected Vietnamese translation after clicking Dịch"
-            page.click('[data-d-round="2"]')
-            page.wait_for_timeout(320)
-            assert page.locator(".ld-cards .ng-card").count() == 4, "Expected 4 cards in Đợt 2"
-            assert_images_loaded(page, "desktop-listen-round2")
 
             page.click('[data-d-pane="quiz"]')
             page.click('[data-d-quiz="0"][data-d-opt="1"]')
@@ -164,7 +157,7 @@ def main() -> int:
 
             # 6. Dark mode on Listening
             page.locator('.ng-nav [data-tab="listen"]').click()
-            page.click('[data-d-round="1"]')
+            page.click('[data-d-pane="lines"]')
             page.click('[data-d-vi="1"]')
             page.click("[data-toggle-theme]")
             page.wait_for_selector('html[data-theme="dark"]')
