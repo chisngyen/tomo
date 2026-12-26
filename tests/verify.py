@@ -138,20 +138,23 @@ def main() -> int:
             page.click('[data-d-vi="1"]')
             assert page.locator(".ng-vi").count() > 0, "Expected Vietnamese translation after clicking Dịch"
 
-            # 5. Luyện nói (capture before-reveal prompt+hint AND after-reveal conversation!)
+            # 5. Luyện nói (open 2x2 phrasebook by default, optional Che câu đáp self-test!)
             page.locator('.ng-nav [data-tab="speak"]').click()
-            page.wait_for_selector(".sp-prompt")
-            page.click("[data-sp-hint]")
-            page.wait_for_selector(".sp-hints")
-            page.wait_for_timeout(260)
-            assert_no_overflow(page, "desktop-speak-prompt")
-            page.screenshot(path=str(SHOTS / "desktop-05a-speak-prompt.png"))
-            page.click("[data-sp-reveal]")
-            page.wait_for_selector(".sp-reply-ok")
-            page.wait_for_timeout(300)
+            page.wait_for_selector(".sp-card")
+            page.wait_for_timeout(320)
+            assert page.locator(".sp-card").count() == 4, "Expected 4 open speaking phrase cards"
+            assert page.locator(".sp-ans.is-masked").count() == 0, "Expected replies visible by default"
             assert_no_overflow(page, "desktop-speak")
             assert_images_loaded(page, "desktop-speak")
-            page.screenshot(path=str(SHOTS / "desktop-05-speak.png"))
+            page.screenshot(path=str(SHOTS / "desktop-05-speak.png"), full_page=True)
+            page.click("[data-sp-mask]")
+            page.wait_for_timeout(200)
+            assert page.locator(".sp-ans.is-masked").count() == 4, "Expected all 4 replies masked when toggled"
+            page.locator(".sp-ans").first.click()
+            page.wait_for_timeout(180)
+            assert page.locator(".sp-ans.is-masked").count() == 3, "Expected 1st reply unmasked on tap"
+            page.screenshot(path=str(SHOTS / "desktop-05b-speak-masked.png"))
+            page.click("[data-sp-mask]")
 
             # 6. Dark mode on Listening
             page.locator('.ng-nav [data-tab="listen"]').click()
@@ -198,10 +201,9 @@ def main() -> int:
             mpage.screenshot(path=str(SHOTS / "mobile-02-listen.png"))
 
             mpage.locator('.bottom-nav [data-tab="speak"]').click()
-            mpage.wait_for_selector(".sp-prompt")
-            mpage.click("[data-sp-reveal]")
-            mpage.wait_for_selector(".sp-reply-ok")
+            mpage.wait_for_selector(".sp-card")
             mpage.wait_for_timeout(300)
+            assert mpage.locator(".sp-card").count() == 4, "Expected 4 mobile speaking cards"
             assert_no_overflow(mpage, "mobile-speak")
             assert_images_loaded(mpage, "mobile-speak")
             mpage.screenshot(path=str(SHOTS / "mobile-03-speak.png"))

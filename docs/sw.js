@@ -1,4 +1,4 @@
-const CACHE_NAME = "tomo-v1";
+const CACHE_NAME = "tomo-v2";
 const SHELL_ASSETS = [
   "./",
   "./index.html",

@@ -43,14 +43,10 @@
     listenQuizPicked: {},
     dState: { time: 0, duration: 0, paused: true, index: -1, loopIndex: -1 },
 
-    // Luyện nói (phản xạ giao tiếp)
+    // Luyện nói (mở sẵn toàn bộ mẫu câu giao tiếp, bấm là nghe)
     speakUnit: "t01",
-    speakIdx: 0,
-    speakMode: "self",    // self | choice
-    speakHideGuest: false,
-    speakHint: false,
-    speakRevealed: false,
-    speakPicked: null
+    speakMask: false,
+    speakPeeks: {}
   };
 
   let dPlayer = null;
@@ -979,38 +975,12 @@
 
   /* ==================== TAB 3: LUYỆN NÓI ==================== */
 
-  function speakKeywords(unit, modelEn) {
-    const terms = [
-      ...unit.collocations.map((c) => c.phrase),
-      ...unit.vocab.map((v) => v.w)
-    ];
-    const hits = [];
-    const seen = new Set();
-    for (const t of terms) {
-      const re = buildTermRegex([t]);
-      if (re && re.test(modelEn)) {
-        const key = t.toLowerCase();
-        if (!seen.has(key)) { seen.add(key); hits.push(t); }
-      }
-      if (hits.length >= 3) break;
-    }
-    if (hits.length) return hits;
-    const stop = new Set(["sorry", "please", "would", "could", "should", "there", "their", "about", "while", "right", "thank", "hello", "morning", "madam"]);
-    const words = (modelEn.match(/[A-Za-z][A-Za-z'-]{3,}/g) || []).filter((w) => !stop.has(w.toLowerCase()));
-    return [...new Set(words)].slice(0, 3);
-  }
-
   function renderSpeakPage() {
     const u = getUnit(S.speakUnit);
     const items = u.roleplays;
-    const idx = Math.max(0, Math.min(items.length - 1, S.speakIdx));
-    const cur = items[idx];
-    const isSelf = S.speakMode === "self";
-    const choices = shuffle(cur.choices, cur.id);
     const st = Store.get();
     const unitDone = !!Store.getUnitSteps(u.id).roleplay;
     const avas = DATA.avatars || { R: "img/ava-me.webp", G: "img/ava-friend.webp" };
-    const hints = speakKeywords(u, cur.model_en);
 
     return `
       <div class="rt-tabs">
@@ -1026,118 +996,51 @@
         }).join("")}
       </div>
 
-      <div class="rt-grid">
-        <div class="ak">
-          <div class="ak-head">
-            <div class="ak-ttl">
-              <div class="ak-seg">
-                <button class="${isSelf ? "is-on" : ""}" data-sp-mode="self">Tự nói</button>
-                <button class="${!isSelf ? "is-on" : ""}" data-sp-mode="choice">Chọn câu</button>
+      <div class="sp-bar">
+        <div class="sp-bar-t">
+          <h2>${esc(u.title)}</h2>
+          <p>${esc(u.subtitle)}</p>
+        </div>
+        <div class="sp-bar-acts">
+          <button class="ak-all ${S.speakMask ? "is-on" : ""}" data-sp-mask="1">${S.speakMask ? "Hiện câu đáp" : "Che câu đáp"}</button>
+          ${ringHtml(unitDone, `data-sp-unit-done="${esc(u.id)}" title="${unitDone ? "Đã luyện xong chủ đề này" : "Đánh dấu xong chủ đề này"}"`, true)}
+        </div>
+      </div>
+
+      <div class="sp-grid">
+        ${items.map((r) => {
+          const rDone = !!st.roleDone[r.id];
+          const isMasked = S.speakMask && !S.speakPeeks[r.id];
+          return `
+            <article class="sp-card ${rDone ? "is-done" : ""}">
+              <div class="sp-top">
+                <div class="sp-sit">${esc(r.situation)}</div>
+                ${ringHtml(rDone, `data-sp-row-done="${esc(r.id)}" title="${rDone ? "Đã nói quen" : "Đánh dấu đã nói quen"}"`)}
               </div>
-            </div>
-            <button class="ak-all ${S.speakHideGuest ? "is-on" : ""}" data-sp-hide="1">${S.speakHideGuest ? "Hiện câu mở" : "Ẩn câu mở"}</button>
-            <div class="ak-cnt">${idx + 1}/${items.length}</div>
-          </div>
 
-          <div class="sp-stage">
-            <div class="sp-ctx">${esc(cur.situation)}</div>
-
-            <div class="sp-turn">
-              <img class="sp-ava" src="${esc(avas.G)}" alt="">
-              <div class="sp-bubble">
-                <div class="sp-bhead">
-                  <span class="sp-who">Người đối diện</span>
-                  <button class="ak-spk ${playingUrl === cur.guest_audio ? "is-playing" : ""}" data-play="${esc(cur.guest_audio)}" data-say="${esc(cur.guest_en)}" aria-label="Nghe câu đối diện">${IC.spk}</button>
+              <button class="sp-line sp-ask ${playingUrl === r.guest_audio ? "is-playing" : ""}" data-play="${esc(r.guest_audio)}" data-say="${esc(r.guest_en)}">
+                <img class="sp-ava" src="${esc(avas.G)}" alt="">
+                <div class="sp-body">
+                  <div class="sp-en">${esc(r.guest_en)}</div>
+                  <div class="sp-vi">${esc(r.guest_vi)}</div>
                 </div>
-                <div class="sp-quote ${S.speakHideGuest ? "is-blur" : ""}">${esc(cur.guest_en)}</div>
-                ${S.speakHideGuest ? "" : `<div class="sp-vi">${esc(cur.guest_vi)}</div>`}
-              </div>
-            </div>
+                <span class="sp-spk" aria-hidden="true">${IC.spk}</span>
+              </button>
 
-            ${isSelf ? `
-              <div class="sp-turn">
+              <button class="sp-line sp-ans ${isMasked ? "is-masked" : ""} ${playingUrl === r.model_audio ? "is-playing" : ""}" data-play="${esc(r.model_audio)}" data-say="${esc(r.model_en)}" data-sp-peek="${esc(r.id)}">
                 <img class="sp-ava" src="${esc(avas.R)}" alt="">
-                ${S.speakRevealed ? `
-                  <div class="sp-bubble sp-reply-ok">
-                    <div class="sp-bhead">
-                      <span class="sp-who is-ok">Câu đáp tự nhiên</span>
-                      <button class="ak-spk ${playingUrl === cur.model_audio ? "is-playing" : ""}" data-play="${esc(cur.model_audio)}" data-say="${esc(cur.model_en)}" aria-label="Nghe câu chuẩn">${IC.spk}</button>
-                    </div>
-                    <div class="sp-quote">${esc(cur.model_en)}</div>
-                    <div class="sp-vi">${esc(cur.model_vi)}</div>
-                  </div>
-                ` : `
-                  <div class="sp-bubble sp-prompt">
-                    <div class="sp-prompt-t">Tới lượt bạn đáp lại</div>
-                    <div class="sp-prompt-s">Thử nói thành tiếng câu trả lời của bạn trước khi mở đáp án.</div>
-                    ${S.speakHint && hints.length ? `
-                      <div class="sp-hints">
-                        ${hints.map((h) => `<span class="sp-hchip">${esc(h)}</span>`).join("")}
-                      </div>
-                    ` : (hints.length ? `<button class="sp-hint-btn" data-sp-hint="1">Gợi ý từ khóa</button>` : "")}
-                  </div>
-                `}
-              </div>
-
-              ${S.speakRevealed ? `
-                <div class="sp-avoid">
-                  <b>Tránh nói:</b> "${esc(cur.avoid_en)}" (${esc(cur.avoid_why)})
+                <div class="sp-body">
+                  <div class="sp-en">${esc(r.model_en)}</div>
+                  <div class="sp-vi">${esc(r.model_vi)}</div>
                 </div>
-              ` : ""}
-            ` : `
-              <div class="sp-choices">
-                ${choices.map((ch, ci) => {
-                  const cls = S.speakPicked !== null ? (ch.ok ? "is-ok" : ci === S.speakPicked ? "is-no" : "") : "";
-                  return `
-                    <button class="sp-opt ${cls}" data-sp-pick="${ci}" ${S.speakPicked !== null ? "disabled" : ""}>
-                      ${esc(ch.en)}
-                      ${S.speakPicked !== null ? `<span class="sp-why">${esc(ch.why)}</span>` : ""}
-                    </button>
-                  `;
-                }).join("")}
-              </div>
-            `}
-          </div>
+                <span class="sp-spk" aria-hidden="true">${IC.spk}</span>
+                ${isMasked ? `<span class="sp-veil">Chạm để mở và nghe</span>` : ""}
+              </button>
 
-          <div class="ak-foot">
-            ${isSelf ? (S.speakRevealed ? `
-              <div class="ak-rate">
-                <button class="ak-e e1" data-sp-grade="0"><span class="ak-el">Còn khựng</span></button>
-                <button class="ak-e e3" data-sp-grade="1"><span class="ak-el">Nói được</span></button>
-              </div>
-            ` : `<button class="ak-show" data-sp-reveal="1">Xem và nghe câu mẫu</button>`) : (S.speakPicked !== null ? `
-              <button class="ak-show" data-sp-next="1">Tình huống tiếp</button>
-            ` : "")}
-          </div>
-        </div>
-
-        <div class="rt-card">
-          <div class="rt-head">
-            <div class="rt-title">
-              <span class="rt-g">${esc(u.title)}</span>
-              <span class="rt-m">4 tình huống giao tiếp</span>
-            </div>
-            ${ringHtml(unitDone, `data-sp-unit-done="${esc(u.id)}"`, true)}
-          </div>
-          <div class="rt-words sp-list">
-            ${items.map((r, ri) => {
-              const rDone = !!st.roleDone[r.id];
-              return `
-                <div class="sp-item ${ri === idx ? "is-active" : ""}" data-sp-idx="${ri}">
-                  ${ringHtml(rDone, `data-sp-row-done="${esc(r.id)}"`)}
-                  <div class="sp-item-body">
-                    <div class="sp-item-meta">
-                      <span>Tình huống ${ri + 1}</span>
-                      ${rDone ? `<span class="sp-done-tag">Đã luyện</span>` : ""}
-                    </div>
-                    <div class="sp-item-sit">${esc(r.situation)}</div>
-                  </div>
-                  ${rDone ? `<button class="rt-spk" data-play="${esc(r.model_audio)}" data-say="${esc(r.model_en)}" aria-label="Nghe câu chuẩn">${IC.spk}</button>` : ""}
-                </div>
-              `;
-            }).join("")}
-          </div>
-        </div>
+              <div class="sp-tip"><b>Tránh nói:</b> "${esc(r.avoid_en)}" (${esc(r.avoid_why)})</div>
+            </article>
+          `;
+        }).join("")}
       </div>
     `;
   }
@@ -1309,8 +1212,7 @@
     } else if (tab === "listen") {
       loadDialogueById(opts.dialogueId || S.listenId, !!opts.autoplay);
     } else if (tab === "speak") {
-      S.speakRevealed = false;
-      S.speakPicked = null;
+      S.speakPeeks = {};
     }
     const h = `#${tab}`;
     if (window.location.hash !== h) history.replaceState(null, "", h);
@@ -1339,6 +1241,10 @@
     const playEl = e.target.closest("[data-play]");
     if (playEl) {
       e.stopPropagation();
+      if (playEl.dataset.spPeek && S.speakMask && !S.speakPeeks[playEl.dataset.spPeek]) {
+        S.speakPeeks[playEl.dataset.spPeek] = true;
+        render();
+      }
       AudioCtl.playClip(playEl.dataset.play, playEl.dataset.say || "");
       return;
     }
@@ -1668,47 +1574,13 @@
     const spUnit = e.target.closest("[data-sp-unit]");
     if (spUnit) {
       S.speakUnit = spUnit.dataset.spUnit;
-      S.speakIdx = 0; S.speakRevealed = false; S.speakPicked = null; S.speakHint = false;
+      S.speakPeeks = {};
       render();
       return;
     }
-    const spMode = e.target.closest("[data-sp-mode]");
-    if (spMode) { S.speakMode = spMode.dataset.spMode; S.speakRevealed = false; S.speakPicked = null; S.speakHint = false; render(); return; }
-    if (e.target.closest("[data-sp-hide]")) { S.speakHideGuest = !S.speakHideGuest; render(); return; }
-    if (e.target.closest("[data-sp-hint]")) { S.speakHint = true; render(); return; }
-    if (e.target.closest("[data-sp-reveal]")) {
-      S.speakRevealed = true;
-      const cur = getUnit(S.speakUnit).roleplays[S.speakIdx];
-      if (cur) AudioCtl.playClip(cur.model_audio, cur.model_en);
-      render();
-      return;
-    }
-    const spGrade = e.target.closest("[data-sp-grade]");
-    if (spGrade) {
-      const u = getUnit(S.speakUnit);
-      const cur = u.roleplays[S.speakIdx];
-      if (spGrade.dataset.spGrade === "1" && cur) Store.markRoleplay(cur.id, u.id, u.roleplays);
-      S.speakIdx = (S.speakIdx + 1) % u.roleplays.length;
-      S.speakRevealed = false;
-      S.speakHint = false;
-      render();
-      return;
-    }
-    const spPick = e.target.closest("[data-sp-pick]");
-    if (spPick) {
-      const u = getUnit(S.speakUnit);
-      const cur = u.roleplays[S.speakIdx];
-      S.speakPicked = Number(spPick.dataset.spPick);
-      Store.markRoleplay(cur.id, u.id, u.roleplays);
-      AudioCtl.playClip(cur.model_audio, cur.model_en);
-      render();
-      return;
-    }
-    if (e.target.closest("[data-sp-next]")) {
-      const u = getUnit(S.speakUnit);
-      S.speakIdx = (S.speakIdx + 1) % u.roleplays.length;
-      S.speakPicked = null;
-      S.speakHint = false;
+    if (e.target.closest("[data-sp-mask]")) {
+      S.speakMask = !S.speakMask;
+      S.speakPeeks = {};
       render();
       return;
     }
@@ -1717,13 +1589,6 @@
       e.stopPropagation();
       const u = getUnit(S.speakUnit);
       Store.toggleRoleplayDone(spRowDone.dataset.spRowDone, u.id, u.roleplays);
-      render();
-      return;
-    }
-    const spIdxEl = e.target.closest("[data-sp-idx]");
-    if (spIdxEl) {
-      S.speakIdx = Number(spIdxEl.dataset.spIdx);
-      S.speakRevealed = false; S.speakPicked = null; S.speakHint = false;
       render();
       return;
     }
@@ -1800,7 +1665,7 @@
   AudioCtl.setClipListener((url) => {
     playingUrl = url;
     document.querySelectorAll("[data-play]").forEach((el) => {
-      if (el.classList.contains("ak-spk") || el.classList.contains("rt-spk")) {
+      if (el.classList.contains("ak-spk") || el.classList.contains("rt-spk") || el.classList.contains("sp-line")) {
         el.classList.toggle("is-playing", !!url && el.dataset.play === url);
       }
     });

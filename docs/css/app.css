@@ -1353,155 +1353,192 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
 .ng-ctitle { font-size: 14.5px; font-weight: 700; line-height: 1.35; color: var(--text); }
 .ng-cwords { font-size: 12px; color: var(--muted); line-height: 1.42; margin-top: auto; }
 
-/* ==================== LUYỆN NÓI (2-BUBBLE CONVERSATION FLOW, ZERO SPOILERS) ==================== */
+/* ==================== LUYỆN NÓI (OPEN 2x2 PHRASEBOOK, 1-TAP AUDIO) ==================== */
 
-.sp-stage {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  padding: 12px 20px 18px;
+.sp-bar {
   display: flex;
-  flex-direction: column;
-  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 0 2px;
 }
 
-.sp-ctx {
-  font-size: 13.5px;
-  font-weight: 600;
+.sp-bar-t h2 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--dv-now);
+}
+
+.sp-bar-t p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.sp-bar-acts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.sp-bar-acts .ak-all {
+  background: var(--dv-card);
+}
+.sp-bar-acts .ak-all:hover { background: var(--dv-hover); }
+.sp-bar-acts .ak-all.is-on { background: color-mix(in srgb, var(--dv-now) 14%, transparent); }
+
+.sp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: stretch;
+}
+
+.sp-card {
+  background: var(--dv-card);
+  border-radius: var(--dv-r-card);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: box-shadow 0.16s ease;
+  animation: fx-rise 0.28s var(--ease-out) backwards;
+}
+.sp-card:nth-child(2) { animation-delay: 0.04s; }
+.sp-card:nth-child(3) { animation-delay: 0.08s; }
+.sp-card:nth-child(4) { animation-delay: 0.12s; }
+.sp-card.is-done {
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--dv-done) 48%, transparent);
+}
+
+.sp-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sp-sit {
+  font-size: 13px;
+  font-weight: 500;
   color: var(--muted);
   line-height: 1.45;
 }
 
-.sp-turn {
+.sp-line {
+  width: 100%;
   display: grid;
-  grid-template-columns: 38px minmax(0, 1fr);
+  grid-template-columns: 30px minmax(0, 1fr) 24px;
   gap: 12px;
   align-items: start;
+  text-align: left;
+  position: relative;
+  border-radius: 14px;
+  transition: background 0.14s ease, transform 0.12s ease;
+}
+.sp-line:active { transform: scale(0.99); }
+
+.sp-ask {
+  padding: 10px 12px;
+  background: var(--dv-raise);
+}
+.sp-ask:hover { background: var(--dv-hover); }
+
+.sp-ans {
+  padding: 13px 14px;
+  background: color-mix(in srgb, var(--dv-done) 9%, var(--dv-raise));
+}
+.sp-ans:hover { background: color-mix(in srgb, var(--dv-done) 14%, var(--dv-raise)); }
+
+.sp-line.is-playing {
+  box-shadow: inset 0 0 0 1.5px var(--dv-now);
 }
 
 .sp-ava {
-  width: 38px;
-  height: 38px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   object-fit: cover;
   object-position: center 22%;
   background: var(--dv-hover);
-  overflow: hidden;
   margin-top: 2px;
 }
 
-.sp-bubble {
-  padding: 14px 16px;
-  border-radius: 16px;
-  background: var(--dv-raise);
+.sp-body {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  text-align: left;
+  gap: 3px;
 }
 
-.sp-bhead {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.sp-bhead .ak-spk {
-  width: 28px;
-  height: 28px;
-  margin: -4px -6px -4px 0;
-}
-
-.sp-who { font-size: 12px; font-weight: 700; color: var(--muted); }
-.sp-who.is-ok { color: var(--dv-done); }
-
-.sp-quote { font-size: 16.5px; font-weight: 700; line-height: 1.44; color: var(--text); }
-.sp-quote.is-blur { filter: blur(7px); user-select: none; }
-.sp-vi { font-size: 13px; color: var(--muted); line-height: 1.45; }
-
-.sp-prompt {
-  background: color-mix(in srgb, var(--text) 3.5%, var(--dv-card));
-  box-shadow: inset 0 0 0 1.5px var(--dv-line);
-}
-.sp-prompt-t { font-size: 14.5px; font-weight: 700; color: var(--text); }
-.sp-prompt-s { font-size: 13px; color: var(--muted); line-height: 1.45; }
-
-.sp-hint-btn {
-  align-self: flex-start;
-  margin-top: 4px;
-  height: 30px;
-  padding: 0 13px;
-  border-radius: var(--dv-r-pill);
-  background: var(--dv-raise);
+.sp-ask .sp-en {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.44;
   color: var(--text);
+}
+
+.sp-ans .sp-en {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--text);
+}
+
+.sp-vi {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.sp-spk {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  margin-top: 2px;
+  transition: color 0.14s ease;
+}
+.sp-line:hover .sp-spk,
+.sp-line.is-playing .sp-spk { color: var(--dv-now); }
+
+.sp-ans.is-masked .sp-body {
+  filter: blur(7px);
+  opacity: 0.45;
+  user-select: none;
+}
+
+.sp-veil {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 5px 14px;
+  border-radius: var(--dv-r-pill);
+  background: var(--text);
+  color: var(--bg);
   font-size: 12.5px;
   font-weight: 600;
-  transition: background 0.14s ease, transform 0.12s ease;
-}
-.sp-hint-btn:hover { background: var(--dv-hover); }
-.sp-hint-btn:active { transform: scale(0.96); }
-
-.sp-hints {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 4px;
-  animation: card-reveal 0.18s var(--ease-out) both;
-}
-.sp-hchip {
-  padding: 4px 10px;
-  border-radius: var(--dv-r-pill);
-  background: color-mix(in srgb, var(--dv-now) 12%, var(--dv-raise));
-  color: var(--dv-now);
-  font-size: 12.5px;
-  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
-.sp-reply-ok {
-  background: color-mix(in srgb, var(--dv-done) 10%, var(--dv-raise));
-  animation: card-reveal 0.2s var(--ease-out) both;
-}
-
-.sp-avoid {
-  margin-left: 50px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--dv-video) 8%, var(--dv-raise));
-  font-size: 12.5px;
+.sp-tip {
+  margin-top: auto;
+  padding-top: 2px;
+  font-size: 13px;
   line-height: 1.48;
-  color: var(--text);
-  animation: card-reveal 0.22s var(--ease-out) both;
+  color: var(--muted);
 }
-.sp-avoid b { color: var(--dv-video); font-weight: 700; }
-
-.sp-choices { display: flex; flex-direction: column; gap: 9px; width: 100%; }
-.sp-opt { padding: 13px 15px; border-radius: 14px; background: var(--dv-raise); text-align: left; font-size: 14px; font-weight: 500; line-height: 1.45; transition: background 0.14s ease; }
-.sp-opt:hover:not(:disabled) { background: var(--dv-hover); }
-.sp-opt.is-ok { background: color-mix(in srgb, var(--dv-done) 13%, var(--dv-raise)); color: var(--dv-done); box-shadow: inset 0 0 0 1.5px var(--dv-done); }
-.sp-opt.is-no { background: color-mix(in srgb, var(--dv-video) 11%, var(--dv-raise)); color: var(--dv-video); box-shadow: inset 0 0 0 1.5px var(--dv-video); }
-.sp-why { display: block; font-size: 12.5px; color: var(--text); margin-top: 6px; font-weight: 400; }
-
-/* Right-side scenario list (no spoilers!) */
-.sp-list { gap: 8px; padding: 4px 10px 16px; }
-.sp-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: 14px;
-  cursor: pointer;
-  user-select: none;
-  transition: background 0.15s ease;
+.sp-tip b {
+  color: var(--dv-video);
+  font-weight: 600;
 }
-.sp-item:hover { background: var(--dv-hover); }
-.sp-item.is-active { background: var(--dv-raise); }
-.sp-item-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.sp-item-meta { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
-.sp-done-tag { color: var(--dv-done); }
-.sp-item-sit { font-size: 14.5px; font-weight: 600; line-height: 1.42; color: var(--text); }
-.sp-item.is-active .sp-item-sit { font-weight: 700; }
 
 /* ==================== FORMS, MODAL & TOAST ==================== */
 
@@ -1563,10 +1600,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
   .ng-box { position: static; max-height: 400px; mask-image: none; -webkit-mask-image: none; padding-bottom: 8px; }
 
   .ld-cards { grid-template-columns: 1fr; gap: 12px; }
-  .sp-stage { padding: 12px 14px 16px; }
-  .sp-turn { grid-template-columns: 32px minmax(0, 1fr); gap: 9px; }
-  .sp-ava { width: 32px; height: 32px; }
-  .sp-avoid { margin-left: 0; }
+  .sp-grid { grid-template-columns: 1fr; gap: 12px; }
+  .sp-card { padding: 15px 16px; }
+  .sp-bar { flex-wrap: wrap; }
+  .sp-bar-t h2 { font-size: 18px; }
   .form-grid, .nato-grid { grid-template-columns: 1fr; }
 
   .bottom-nav {
