@@ -1,4 +1,4 @@
-const CACHE_NAME = "front-desk-v3";
+const CACHE_NAME = "front-desk-v4";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -31,8 +31,8 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // Audio clips: cache-first after first listen so offline review works smoothly
-  if (url.pathname.includes("/audio/")) {
+  // Audio & illustration assets: cache-first after first fetch for fast offline study
+  if (url.pathname.includes("/audio/") || url.pathname.includes("/img/")) {
     event.respondWith(
       caches.open(CACHE_NAME).then((cache) =>
         cache.match(req).then((hit) => {

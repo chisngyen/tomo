@@ -256,89 +256,100 @@
     {
       "id": "u01-d1",
       "tag": "Cơ bản · A2",
-      "title": "Khách gọi điện đặt phòng 2 đêm",
-      "context": "Khách gọi từ nước ngoài hỏi đặt phòng giường đôi cho cuối tuần, hỏi giá phòng và chính sách bữa sáng.",
+      "title": "Gọi điện đặt phòng 2 đêm cuối tuần",
+      "context": "Khách gọi hỏi phòng giường đôi cuối tuần, hỏi giá, bữa sáng và chính sách hủy; lặp các từ cốt lõi qua hai lượt hỏi đáp tự nhiên.",
       "accent_note": "Lễ tân giọng Mỹ · Khách giọng Anh",
       "voices": {
         "R": "en-US-JennyNeural",
         "G": "en-GB-RyanNeural"
       },
       "rate": "-8%",
-      "focus_terms": ["make a reservation", "availability", "double room", "rate", "breakfast included", "confirm a booking"],
+      "focus_terms": ["make a reservation", "availability", "double room", "rate", "breakfast included", "cancellation"],
       "lines": [
         {"sp": "R", "en": "Good morning, Saigon Harbor Hotel, Front Desk. How may I assist you?", "vi": "Chào buổi sáng, khách sạn Saigon Harbor, bộ phận lễ tân xin nghe. Em có thể hỗ trợ gì ạ?"},
-        {"sp": "G", "en": "Hello. I would like to make a reservation for this Friday and Saturday.", "vi": "Chào bạn. Tôi muốn đặt phòng cho thứ Sáu và thứ Bảy tuần này."},
-        {"sp": "R", "en": "Certainly, sir. Let me check our availability for two nights, checking out on Sunday. What room type would you prefer?", "vi": "Vâng thưa anh. Để em kiểm tra phòng trống cho 2 đêm, trả phòng Chủ Nhật. Anh muốn loại phòng nào ạ?"},
-        {"sp": "G", "en": "A double room for two guests, please. How much is the room rate?", "vi": "Cho tôi một phòng giường đôi cho hai người. Giá phòng bao nhiêu vậy?"},
-        {"sp": "R", "en": "We have a deluxe double room available at 85 dollars per night, with buffet breakfast included.", "vi": "Bên em còn phòng Deluxe giường đôi giá 85 đô một đêm, đã bao gồm bữa sáng buffet ạ."},
-        {"sp": "G", "en": "That sounds great. Is there free cancellation if my flight changes?", "vi": "Nghe ổn đấy. Nếu chuyến bay thay đổi thì có được hủy miễn phí không?"},
-        {"sp": "R", "en": "Yes, free cancellation is available up to 24 hours before arrival. May I take your full name and email to confirm your booking?", "vi": "Dạ có, anh được hủy miễn phí trước giờ đến 24 tiếng ạ. Cho em xin họ tên đầy đủ và email để gửi xác nhận đặt phòng nhé."}
+        {"sp": "G", "en": "Hello! I would like to make a reservation for this Friday and Saturday night.", "vi": "Chào bạn! Tôi muốn đặt phòng cho tối thứ Sáu và thứ Bảy tuần này."},
+        {"sp": "R", "en": "Certainly, sir. Let me check our availability for two nights, checking out on Sunday. Would you prefer a double room or a twin room?", "vi": "Dạ vâng thưa anh. Để em kiểm tra phòng trống cho 2 đêm, trả phòng Chủ Nhật. Anh thích phòng một giường đôi hay hai giường đơn ạ?"},
+        {"sp": "G", "en": "A double room for two guests, please. How much is the room rate?", "vi": "Cho tôi phòng một giường đôi cho hai khách nhé. Giá phòng bao nhiêu vậy?"},
+        {"sp": "R", "en": "We have a deluxe double room available at 85 dollars per night. That rate comes with buffet breakfast included for both guests.", "vi": "Bên em còn phòng Deluxe giường đôi giá 85 đô mỗi đêm ạ. Mức giá đó đã bao gồm bữa sáng buffet cho cả hai khách."},
+        {"sp": "G", "en": "Oh, nice! Having breakfast included really saves time in the morning. Is there a cheaper rate without breakfast?", "vi": "Ồ, tuyệt quá! Có sẵn bữa sáng đỡ mất công tìm chỗ ăn sáng. Có mức giá nào rẻ hơn không kèm bữa sáng không?"},
+        {"sp": "R", "en": "Our standard rate without breakfast is 75 dollars, though availability for standard rooms is very limited this weekend.", "vi": "Giá phòng Standard không kèm bữa sáng là 75 đô, nhưng phòng trống hạng Standard cuối tuần này còn rất ít ạ."},
+        {"sp": "G", "en": "Let's stick with the deluxe room then. What is your cancellation policy if my flight gets delayed?", "vi": "Thế tôi cứ lấy phòng Deluxe đi. Chính sách hủy phòng của bên bạn thế nào nếu chuyến bay tôi bị trễ?"},
+        {"sp": "R", "en": "Free cancellation is available up to 24 hours before arrival. After that, a one-night cancellation fee applies.", "vi": "Quý khách được hủy miễn phí trước giờ nhận phòng 24 tiếng ạ. Sau mốc đó sẽ áp dụng phí hủy một đêm."},
+        {"sp": "G", "en": "Fair enough. I'm ready to make a reservation for that deluxe room under David Miller.", "vi": "Hợp lý đấy. Tôi chốt đặt phòng Deluxe đó dưới tên David Miller nhé."},
+        {"sp": "R", "en": "Wonderful, Mr. Miller. May I take your email address so I can send your booking confirmation right away?", "vi": "Tuyệt vời ạ anh Miller. Cho em xin địa chỉ email để gửi xác nhận đặt phòng ngay cho mình nhé."},
+        {"sp": "G", "en": "Sure, it's david.miller at mail dot com. Thanks for your help!", "vi": "Được, là david.miller@mail.com. Cảm ơn bạn đã hỗ trợ nhé!"}
       ],
       "quiz": [
         {
-          "q": "Khách đặt loại phòng nào và trả phòng vào thứ mấy?",
-          "options": ["Phòng 2 giường đơn, trả phòng thứ Bảy", "Phòng 1 giường đôi, trả phòng Chủ Nhật", "Phòng Suite, trả phòng Chủ Nhật", "Phòng 1 giường đôi, trả phòng thứ Hai"],
+          "q": "Khách cuối cùng chọn hạng phòng nào và giá bao nhiêu mỗi đêm?",
+          "options": ["Standard không bữa sáng, 75 đô", "Deluxe giường đôi kèm bữa sáng, 85 đô", "Twin room kèm bữa sáng, 85 đô", "Deluxe không bữa sáng, 75 đô"],
           "ans": 1,
-          "line_idx": 2,
-          "explain": "Khách ở thứ Sáu và thứ Bảy (2 đêm), trả phòng Chủ Nhật, chọn 'a double room'."
+          "line_idx": 7,
+          "explain": "Sau khi nghe so sánh, khách nói 'Let's stick with the deluxe room' (85 đô kèm bữa sáng)."
         },
         {
-          "q": "Giá phòng 85 đô mỗi đêm có kèm bữa sáng không?",
-          "options": ["Không kèm bữa sáng", "Chỉ kèm cho 1 người", "Có, đã kèm bữa sáng buffet", "Phải trả thêm 15 đô"],
+          "q": "Nếu hủy phòng sát giờ (trong vòng dưới 24 tiếng trước khi đến) thì sao?",
+          "options": ["Vẫn miễn phí", "Mất phí hủy 50%", "Áp dụng phí hủy một đêm", "Mất toàn bộ tiền phòng"],
           "ans": 2,
-          "line_idx": 4,
-          "explain": "Lễ tân nói rõ 'with buffet breakfast included'."
+          "line_idx": 8,
+          "explain": "Lễ tân nói rõ 'After that, a one-night cancellation fee applies'."
         },
         {
-          "q": "Khách được hủy miễn phí chậm nhất trước bao lâu?",
-          "options": ["12 tiếng trước khi đến", "24 tiếng trước khi đến", "48 tiếng trước khi đến", "Không hoàn hủy"],
+          "q": "Đơn đặt phòng được đứng tên ai?",
+          "options": ["David Parker", "David Miller", "Daniel Miller", "David Reid"],
           "ans": 1,
-          "line_idx": 6,
-          "explain": "Lễ tân nói 'up to 24 hours before arrival'."
+          "line_idx": 9,
+          "explain": "Khách chốt 'make a reservation for that deluxe room under David Miller'."
         }
       ]
     },
     {
       "id": "u01-d2",
       "tag": "Thực chiến · B1",
-      "title": "Khách walk-in gặp tối kín phòng thường",
-      "context": "Khách đến trực tiếp quầy hỏi phòng tối nay, loại Standard đã hết nên lễ tân khéo léo giới thiệu Junior Suite và giải thích đặt cọc.",
+      "title": "Khách walk-in gặp tối kín phòng và hỏi phòng nối nhau",
+      "context": "Khách đến trực tiếp quầy tối nay khi phòng thường đã kín; lễ tân gợi ý Junior Suite, giải thích đặt cọc và chính sách mùa cao điểm.",
       "accent_note": "Lễ tân giọng Mỹ · Khách giọng Úc",
       "voices": {
         "R": "en-US-AndrewNeural",
         "G": "en-AU-NatashaNeural"
       },
       "rate": "+0%",
-      "focus_terms": ["vacancy", "fully booked", "suite", "complimentary", "deposit", "non-refundable rate"],
+      "focus_terms": ["vacancy", "fully booked", "suite", "complimentary", "deposit", "peak season"],
       "lines": [
-        {"sp": "G", "en": "Hi there! My earlier booking fell through. Do you happen to have any vacancies for tonight?", "vi": "Chào bạn! Đơn đặt phòng trước của tôi bị trục trặc. Tối nay bên bạn có còn phòng trống nào không?"},
-        {"sp": "R", "en": "Good evening, madam. Let me check right away. I'm afraid our standard and deluxe rooms are fully booked tonight.", "vi": "Chào buổi tối chị. Để em kiểm tra ngay ạ. Rất tiếc phòng Standard và Deluxe tối nay bên em đã kín hết rồi."},
-        {"sp": "G", "en": "Oh no, really? Do you have anything left at all?", "vi": "Ôi trời, thật sao? Không còn phòng nào hết luôn à?"},
-        {"sp": "R", "en": "We do have one junior suite left on the tenth floor. Because it's a last-minute walk-in, I can offer a special rate of 120 dollars with complimentary breakfast and late check-out.", "vi": "Bên em vẫn còn một phòng Junior Suite ở tầng 10 ạ. Vì chị nhận phòng sát giờ, em có thể áp mức giá ưu đãi 120 đô, tặng kèm bữa sáng và trả phòng trễ."},
-        {"sp": "G", "en": "All right, 120 dollars works for me. Is it a non-refundable rate?", "vi": "Được rồi, 120 đô với tôi thì ổn. Đây là giá không hoàn hủy à?"},
-        {"sp": "R", "en": "Yes, since you are checking in tonight, full payment is taken at check-in along with a small refundable deposit for incidentals.", "vi": "Dạ đúng, vì mình nhận phòng tối nay nên sẽ thanh toán tiền phòng luôn kèm một khoản cọc nhỏ có hoàn lại cho chi phí phát sinh ạ."}
+        {"sp": "G", "en": "Hi there! My earlier hotel booking fell through. Do you happen to have any vacancy for tonight?", "vi": "Chào bạn! Đơn đặt ở khách sạn trước của tôi bị trục trặc. Tối nay bên bạn còn phòng trống nào không?"},
+        {"sp": "R", "en": "Good evening, madam. Let me check right away. Because it's peak season, our standard and deluxe rooms are fully booked tonight.", "vi": "Chào buổi tối chị. Để em kiểm tra ngay ạ. Vì đang mùa cao điểm nên phòng Standard và Deluxe tối nay bên em đã kín hết rồi."},
+        {"sp": "G", "en": "Oh no, fully booked everywhere! Is there really no vacancy left at all?", "vi": "Ôi trời, chỗ nào cũng kín phòng! Thực sự không còn trống phòng nào nữa sao?"},
+        {"sp": "R", "en": "We actually have one junior suite left on the tenth floor. It has a separate living area and a quiet balcony.", "vi": "Thật ra bên em vẫn còn đúng một phòng Junior Suite ở tầng 10 ạ. Phòng có khu tiếp khách riêng và ban công yên tĩnh."},
+        {"sp": "G", "en": "A suite sounds lovely, though I'm worried about the price during peak season.", "vi": "Phòng Suite nghe thích đấy, nhưng tôi hơi ngại giá vào mùa cao điểm."},
+        {"sp": "R", "en": "Since you are walking in late, I can offer the suite at 120 dollars instead of 160, with complimentary breakfast and a complimentary welcome drink.", "vi": "Vì chị nhận phòng sát giờ, em có thể áp mức 120 đô thay vì 160 đô, tặng kèm bữa sáng miễn phí và đồ uống chào mừng miễn phí ạ."},
+        {"sp": "G", "en": "120 dollars with complimentary breakfast is a great deal! Do I need to leave a deposit tonight?", "vi": "120 đô lại kèm bữa sáng miễn phí thì hời quá! Tối nay tôi có cần để lại tiền cọc không?"},
+        {"sp": "R", "en": "Yes, we take room payment at check-in plus a 50-dollar refundable deposit on your card for incidentals.", "vi": "Dạ có, mình thanh toán tiền phòng lúc nhận phòng kèm khoản cọc hoàn lại 50 đô trên thẻ cho chi phí phát sinh ạ."},
+        {"sp": "G", "en": "Got it. If I decide to stay tomorrow night too, will you still have that suite?", "vi": "Tôi hiểu rồi. Nếu ngày mai tôi muốn ở thêm một đêm nữa thì phòng Suite đó còn không?"},
+        {"sp": "R", "en": "Tomorrow is slightly less busy, so we can hold the room if you confirm before noon. And your deposit will simply roll over until check-out.", "vi": "Ngày mai bớt đông hơn một chút nên bên em có thể giữ phòng nếu chị báo trước 12 giờ trưa. Khoản cọc của chị cũng tự động giữ tiếp tới lúc trả phòng thôi ạ."},
+        {"sp": "G", "en": "Perfect! Let's check me into the junior suite right now.", "vi": "Tuyệt vời! Làm thủ tục cho tôi nhận phòng Junior Suite ngay nhé."},
+        {"sp": "R", "en": "My pleasure, madam. May I have your passport to get started?", "vi": "Rất hân hạnh ạ chị. Cho em xin mượn hộ chiếu để làm thủ tục ngay nhé."}
       ],
       "quiz": [
         {
-          "q": "Vì sao khách đến tìm phòng đột xuất?",
-          "options": ["Khách muốn đổi khách sạn gần biển", "Đơn đặt phòng trước bị trục trặc", "Chuyến bay bị hủy", "Khách đi nhầm địa chỉ"],
+          "q": "Lễ tân giảm giá phòng Junior Suite từ bao nhiêu xuống còn bao nhiêu?",
+          "options": ["Từ 150 xuống 120 đô", "Từ 160 xuống 120 đô", "Từ 140 xuống 100 đô", "Không giảm giá"],
           "ans": 1,
-          "line_idx": 0,
-          "explain": "Khách nói 'My earlier booking fell through' (đơn đặt trước bị hỏng/trục trặc)."
+          "line_idx": 5,
+          "explain": "Lễ tân nói 'offer the suite at 120 dollars instead of 160'."
         },
         {
-          "q": "Khách sạn chỉ còn duy nhất loại phòng nào?",
-          "options": ["Standard twin", "Deluxe double", "Junior suite ở tầng 10", "Connecting room"],
-          "ans": 2,
-          "line_idx": 3,
-          "explain": "Lễ tân báo 'one junior suite left on the tenth floor'."
+          "q": "Khách cần báo trước mấy giờ nếu muốn ở thêm đêm ngày mai?",
+          "options": ["Trước 10 giờ sáng", "Trước 12 giờ trưa (before noon)", "Trước 2 giờ chiều", "Trước 6 giờ tối"],
+          "ans": 1,
+          "line_idx": 9,
+          "explain": "Lễ tân dặn 'we can hold the room if you confirm before noon'."
         },
         {
-          "q": "Ngoài bữa sáng miễn phí, lễ tân tặng thêm quyền lợi gì?",
-          "options": ["Xe đưa sân bay", "Trả phòng trễ (late check-out)", "Voucher spa", "Miễn phí minibar"],
+          "q": "Khoản cọc 50 đô tối nay là loại cọc gì?",
+          "options": ["Cọc không hoàn lại", "Cọc hoàn lại cho chi phí phát sinh", "Phí bữa sáng", "Phí mùa cao điểm"],
           "ans": 1,
-          "line_idx": 3,
-          "explain": "Lễ tân nói 'with complimentary breakfast and late check-out'."
+          "line_idx": 7,
+          "explain": "Lễ tân giải thích 'a 50-dollar refundable deposit on your card for incidentals'."
         }
       ]
     }

@@ -256,89 +256,100 @@
     {
       "id": "u03-d1",
       "tag": "Cơ bản · A2",
-      "title": "Đánh vần họ khó và xác nhận mã đặt phòng",
-      "context": "Khách gọi xác nhận xe đón sân bay; lễ tân cần nghe chính xác họ Đức (Schmidt), mã đặt phòng và số hiệu chuyến bay.",
+      "title": "Đánh vần họ khó, mã booking và số hiệu chuyến bay",
+      "context": "Khách gọi đặt xe đón sân bay; lễ tân luyện nghe và đọc lại họ khách, mã xác nhận có dấu gạch nối và giờ hạ cánh 15/50.",
       "accent_note": "Lễ tân giọng Mỹ · Khách giọng Anh",
       "voices": {
         "R": "en-US-JennyNeural",
         "G": "en-GB-RyanNeural"
       },
       "rate": "-8%",
-      "focus_terms": ["surname", "spell your last name", "confirmation number", "read back the number", "flight number", "double-check the dates"],
+      "focus_terms": ["surname", "spell your last name", "confirmation number", "hyphen", "flight number", "double-check the dates"],
       "lines": [
-        {"sp": "R", "en": "Saigon Harbor Hotel, Front Desk. How can I help you?", "vi": "Khách sạn Saigon Harbor, bộ phận lễ tân xin nghe. Em có thể giúp gì ạ?"},
-        {"sp": "G", "en": "Hi, I'm calling to arrange an airport pickup for tomorrow evening. My surname is Schmidt.", "vi": "Chào bạn, tôi gọi để đặt xe đón sân bay cho tối mai. Họ tôi là Schmidt."},
-        {"sp": "R", "en": "Certainly, Mr. Schmidt. Just to make sure I find the right booking, could you spell your last name for me, please?", "vi": "Dạ vâng anh Schmidt. Để chắc chắn tìm đúng đơn, anh đánh vần họ giúp em được không ạ?"},
-        {"sp": "G", "en": "Sure, it's S-C-H-M-I-D-T. And my confirmation number is H-T, hyphen, four-nine-one-eight.", "vi": "Được, là S-C-H-M-I-D-T. Còn mã xác nhận của tôi là H-T, gạch nối, 4-9-1-8."},
-        {"sp": "R", "en": "Thank you. Let me read that back: H as in Hotel, T as in Tango, four-nine-one-eight. Got it! What is your flight number and arrival time?", "vi": "Cảm ơn anh. Em xin đọc lại nhé: H như Hotel, T như Tango, 4-9-1-8. Em thấy đơn rồi ạ! Cho em xin số hiệu chuyến bay và giờ hạ cánh ạ?"},
-        {"sp": "G", "en": "Flight V-N-2-1-5, landing at 8:15 PM. That's one-five, fifteen, not fifty.", "vi": "Chuyến bay VN215, hạ cánh lúc 8 giờ 15 tối. Là mười lăm, một-năm, không phải năm mươi nhé."},
-        {"sp": "R", "en": "Understood, 8:15 PM on Flight VN215. Let me double-check the dates: arrival tomorrow, October 14th. Our driver will wait at the arrival gate with a sign showing your name.", "vi": "Em rõ rồi ạ, 8 giờ 15 tối trên chuyến bay VN215. Em xác nhận lại ngày: đến ngày mai 14 tháng 10. Tài xế sẽ cầm bảng tên chờ anh ngay cổng đến ạ."}
+        {"sp": "R", "en": "Saigon Harbor Hotel, Front Desk. How may I assist you?", "vi": "Khách sạn Saigon Harbor, bộ phận lễ tân xin nghe. Em có thể hỗ trợ gì ạ?"},
+        {"sp": "G", "en": "Hi, I'm calling to book an airport pickup for tomorrow evening. My surname is Schmidt.", "vi": "Chào bạn, tôi gọi để đặt xe đón sân bay tối mai. Họ của tôi là Schmidt."},
+        {"sp": "R", "en": "Certainly, Mr. Schmidt. Could you spell your last name for me so I pull up the right booking?", "vi": "Dạ vâng anh Schmidt. Anh vui lòng đánh vần họ giúp em để tìm đúng đơn nhé ạ?"},
+        {"sp": "G", "en": "Of course, my surname is spelled S-C-H-M-I-D-T. People always mix up the D and T at the end.", "vi": "Tất nhiên, họ tôi đánh vần là S-C-H-M-I-D-T. Mọi người hay nhầm chữ D và T ở cuối lắm."},
+        {"sp": "R", "en": "Thank you for spelling it clearly. Do you also have your confirmation number handy?", "vi": "Cảm ơn anh đã đánh vần rõ ạ. Anh có sẵn mã xác nhận đặt phòng ở đó không?"},
+        {"sp": "G", "en": "Yes, the confirmation number is H-T, hyphen, four-nine-one-eight.", "vi": "Có, mã xác nhận là H-T, dấu gạch nối, bốn-chín-một-tám."},
+        {"sp": "R", "en": "Let me read that back: H as in Hotel, T as in Tango, a hyphen, then four-nine-one-eight. Found it!", "vi": "Em xin đọc lại nhé: H như Hotel, T như Tango, dấu gạch nối, rồi 4-9-1-8. Em thấy đơn rồi ạ!"},
+        {"sp": "G", "en": "Great! And what do you need for the airport driver? My flight number?", "vi": "Tuyệt! Thế tài xế sân bay cần thông tin gì? Số hiệu chuyến bay của tôi à?"},
+        {"sp": "R", "en": "Yes, please share your flight number and landing time, and let's double-check the dates together.", "vi": "Dạ đúng, anh cho em xin số hiệu chuyến bay, giờ hạ cánh và mình kiểm tra lại ngày cùng nhau nhé."},
+        {"sp": "G", "en": "Sure, the flight number is V-N-2-1-5, arriving at 8:15 PM, fifteen, not fifty.", "vi": "Được, số hiệu chuyến bay là VN215, hạ cánh lúc 8 giờ 15 tối, là mười lăm chứ không phải năm mươi nhé."},
+        {"sp": "R", "en": "Let me double-check the dates: arriving tomorrow, October 14th, on Flight VN215 at 8:15 PM. May I also ask if your partner needs to spell your last name differently on the welcome sign?", "vi": "Em xác nhận lại ngày ạ: đến ngày mai 14 tháng 10 trên chuyến bay VN215 lúc 8:15 tối. Em hỏi thêm bảng tên đón có cần viết khác họ của anh không ạ?"},
+        {"sp": "G", "en": "No, just Mr. Schmidt is perfect. See you tomorrow!", "vi": "Không, chỉ cần ghi Mr. Schmidt là chuẩn rồi. Hẹn gặp bạn ngày mai nhé!"}
       ],
       "quiz": [
         {
           "q": "Mã xác nhận đặt phòng của anh Schmidt là gì?",
           "options": ["HT-4981", "HT-4918", "HD-4918", "HT-4198"],
           "ans": 1,
-          "line_idx": 3,
+          "line_idx": 5,
           "explain": "Khách đọc 'H-T, hyphen, four-nine-one-eight' (HT-4918)."
         },
         {
           "q": "Chuyến bay VN215 hạ cánh lúc mấy giờ?",
           "options": ["8:50 sáng", "8:50 tối", "8:15 tối", "8:15 sáng"],
           "ans": 2,
-          "line_idx": 5,
-          "explain": "Khách nhấn mạnh '8:15 PM. That's one-five, fifteen, not fifty'."
+          "line_idx": 9,
+          "explain": "Khách nhấn mạnh '8:15 PM, fifteen, not fifty'."
         },
         {
-          "q": "Lễ tân đã dùng cách nào để chắc chắn không nghe nhầm mã booking?",
-          "options": ["Nhờ khách gửi ảnh chụp", "Đọc lại từng chữ bằng bảng NATO (Hotel, Tango)", "Đoán theo tên khách", "Chuyển sang máy khác"],
+          "q": "Lễ tân dùng cách nào để tránh nghe nhầm chữ cái trong mã đặt phòng?",
+          "options": ["Nhờ khách gửi ảnh", "Đọc lại bằng bảng NATO (Hotel, Tango)", "Chỉ hỏi 4 số cuối", "Chuyển tổng đài"],
           "ans": 1,
-          "line_idx": 4,
-          "explain": "Lễ tân đọc lại 'H as in Hotel, T as in Tango, four-nine-one-eight'."
+          "line_idx": 6,
+          "explain": "Lễ tân đọc lại 'H as in Hotel, T as in Tango, a hyphen, then four-nine-one-eight'."
         }
       ]
     },
     {
       "id": "u03-d2",
       "tag": "Thực chiến · B1",
-      "title": "Nghe giọng Ấn Độ đổi ngày lưu trú qua điện thoại",
-      "context": "Khách giọng Ấn Độ nói khá nhanh qua điện thoại muốn đổi ngày nhận phòng và nhờ chuyển máy cho đồng nghiệp ở phòng 514.",
+      "title": "Nghe giọng Ấn Độ đổi ngày lưu trú và chuyển máy nội bộ",
+      "context": "Khách nói nhanh qua điện thoại muốn dời ngày ở và nối máy tới đồng nghiệp; luyện kỹ năng xin nói chậm, giữ máy, chuyển cuộc gọi và ghi lời nhắn.",
       "accent_note": "Lễ tân giọng Mỹ · Khách giọng Ấn Độ",
       "voices": {
         "R": "en-US-AndrewNeural",
         "G": "en-IN-PrabhatNeural"
       },
       "rate": "+0%",
-      "focus_terms": ["catch your name", "speak a bit slower", "put someone on hold", "transfer a call", "take a message", "departure date"],
+      "focus_terms": ["speak a bit slower", "departure date", "put someone on hold", "transfer a call", "take a message", "extension"],
       "lines": [
-        {"sp": "G", "en": "Hello, this is Rajesh Patel calling. My flight was rescheduled, so I need to move my arrival from the 15th to the 16th and push my departure date to the 19th.", "vi": "Xin chào, tôi là Rajesh Patel gọi tới. Chuyến bay của tôi bị dời lịch, nên tôi cần đổi ngày đến từ 15 sang 16 và đẩy ngày đi sang 19."},
-        {"sp": "R", "en": "Good afternoon, Mr. Patel. The line is a little faint, so could you speak a bit slower? Let me confirm: checking in on the 16th and checking out on the 19th, is that right?", "vi": "Chào buổi chiều anh Patel. Đường dây hơi nhỏ nên anh nói chậm hơn một chút giúp em nhé. Em xác nhận lại: nhận phòng ngày 16 và trả phòng ngày 19 đúng không ạ?"},
-        {"sp": "G", "en": "Yes, exactly, three nights in total. Also, my colleague Vikram is already staying there in room 514. Can you connect me to him?", "vi": "Đúng chính xác, tổng cộng ba đêm. Ngoài ra, đồng nghiệp Vikram của tôi đang ở phòng 514 rồi. Bạn nối máy giúp tôi được không?"},
-        {"sp": "R", "en": "Of course. May I put you on hold for a moment while I update your dates and transfer your call to room 514?", "vi": "Dạ tất nhiên rồi. Anh vui lòng giữ máy một lát để em cập nhật lại ngày ở và chuyển máy lên phòng 514 ạ."},
-        {"sp": "G", "en": "Sure, take your time.", "vi": "Được, cứ từ từ nhé."},
-        {"sp": "R", "en": "Thank you for holding, Mr. Patel. Your booking has been updated to the 16th through the 19th. I tried room 514, but there's no answer at the moment. Would you like me to take a message for Mr. Vikram?", "vi": "Cảm ơn anh đã chờ máy. Đơn đặt phòng đã được đổi sang ngày 16 đến ngày 19 rồi ạ. Em vừa gọi phòng 514 nhưng hiện chưa có người nghe máy. Anh có muốn em ghi lại lời nhắn cho anh Vikram không ạ?"}
+        {"sp": "G", "en": "Hello, this is Rajesh Patel calling. My flight moved, so I need to shift my arrival to the 16th and push my departure date to the 19th.", "vi": "Xin chào, tôi là Rajesh Patel gọi tới. Chuyến bay tôi đổi lịch nên tôi cần dời ngày đến sang 16 và đẩy ngày trả phòng sang 19."},
+        {"sp": "R", "en": "Good afternoon, Mr. Patel. The line is slightly faint, so could you speak a bit slower? I want to be sure I update your departure date accurately.", "vi": "Chào buổi chiều anh Patel. Đường dây hơi nhỏ nên anh nói chậm hơn một chút giúp em nhé. Em muốn cập nhật thật chuẩn ngày trả phòng của anh."},
+        {"sp": "G", "en": "Sorry about that, let me speak a bit slower. Checking in on October 16th, and departure date is October 19th, three nights total.", "vi": "Xin lỗi nhé, để tôi nói chậm lại một chút. Nhận phòng ngày 16 tháng 10, ngày đi là 19 tháng 10, tổng cộng ba đêm."},
+        {"sp": "R", "en": "Crystal clear, thank you. May I put you on hold for one moment while I update your reservation?", "vi": "Rõ rồi ạ, cảm ơn anh. Em xin phép để anh chờ máy một lát để cập nhật đơn đặt phòng nhé?"},
+        {"sp": "G", "en": "Sure. After that, my colleague Vikram is in room 514. Can you transfer my call to his extension?", "vi": "Được. Xong rồi thì đồng nghiệp Vikram của tôi đang ở phòng 514. Bạn chuyển cuộc gọi của tôi tới số máy nhánh phòng anh ấy nhé?"},
+        {"sp": "R", "en": "Of course. Let me put you on hold briefly and handle both for you.", "vi": "Dạ tất nhiên rồi. Em xin để anh chờ máy trong giây lát và xử lý cả hai việc luôn ạ."},
+        {"sp": "G", "en": "Take your time, thanks.", "vi": "Cứ từ từ nhé, cảm ơn bạn."},
+        {"sp": "R", "en": "Thank you for holding, Mr. Patel. Your booking is now updated to the 16th through the 19th. Now I will transfer your call to extension 514.", "vi": "Cảm ơn anh đã chờ máy ạ. Đơn của anh đã đổi sang ngày 16 đến ngày 19 rồi. Giờ em sẽ chuyển cuộc gọi tới máy nhánh 514 ạ."},
+        {"sp": "G", "en": "Oh, it looks like it rang back to the desk. Did he not pick up?", "vi": "Ồ, hình như cuộc gọi quay lại quầy lễ tân rồi. Anh ấy không bắt máy à?"},
+        {"sp": "R", "en": "I'm afraid there is no answer on extension 514 right now. Would you like me to take a message for Mr. Vikram?", "vi": "Rất tiếc hiện máy nhánh 514 không có người nghe máy ạ. Anh có muốn em ghi lại lời nhắn gửi anh Vikram không?"},
+        {"sp": "G", "en": "Yes, please take a message: tell him my new flight lands at 7 PM on the 16th, and I'll meet him in the lobby.", "vi": "Ừ, nhờ bạn ghi lời nhắn giúp: báo anh ấy chuyến bay mới của tôi hạ cánh lúc 7 giờ tối ngày 16, tôi sẽ gặp anh ấy ở sảnh."},
+        {"sp": "R", "en": "Noted word for word, Mr. Patel. I will make sure he receives it as soon as he returns.", "vi": "Em đã ghi chính xác từng chữ rồi ạ anh Patel. Em sẽ chuyển tận tay ngay khi anh ấy quay lại."}
       ],
       "quiz": [
         {
-          "q": "Lịch lưu trú MỚI của anh Patel là từ ngày nào tới ngày nào?",
-          "options": ["Ngày 15 đến ngày 18", "Ngày 16 đến ngày 19", "Ngày 15 đến ngày 19", "Ngày 16 đến ngày 20"],
-          "ans": 1,
-          "line_idx": 1,
-          "explain": "Khách đổi nhận phòng sang ngày 16 và trả phòng ngày 19 (3 đêm)."
-        },
-        {
-          "q": "Đồng nghiệp Vikram của khách đang ở phòng số mấy?",
-          "options": ["540", "514", "415", "504"],
+          "q": "Lịch lưu trú mới của anh Patel là ngày nào?",
+          "options": ["15 đến 18 tháng 10", "16 đến 19 tháng 10", "16 đến 20 tháng 10", "15 đến 19 tháng 10"],
           "ans": 1,
           "line_idx": 2,
-          "explain": "Khách nói 'room 514' (five-fourteen)."
+          "explain": "Khách nói rõ 'Checking in on October 16th, and departure date is October 19th'."
         },
         {
-          "q": "Chuyện gì xảy ra khi lễ tân nối máy lên phòng 514?",
-          "options": ["Gặp đúng anh Vikram", "Sai số phòng", "Không ai nghe máy, lễ tân đề nghị ghi lời nhắn", "Đường dây bị ngắt"],
-          "ans": 2,
-          "line_idx": 5,
-          "explain": "Lễ tân báo 'there's no answer at the moment' và hỏi 'Would you like me to take a message?'."
+          "q": "Số máy nhánh (extension) của anh Vikram là bao nhiêu?",
+          "options": ["540", "514", "415", "504"],
+          "ans": 1,
+          "line_idx": 7,
+          "explain": "Lễ tân nối máy tới 'extension 514'."
+        },
+        {
+          "q": "Anh Patel để lại lời nhắn gì cho anh Vikram?",
+          "options": ["Hủy cuộc họp ngày mai", "Chuyến bay mới hạ cánh lúc 7 giờ tối ngày 16 và hẹn gặp ở sảnh", "Nhờ giữ hộ chiếu ở quầy", "Đổi sang khách sạn khác"],
+          "ans": 1,
+          "line_idx": 10,
+          "explain": "Khách nhắn 'my new flight lands at 7 PM on the 16th, and I'll meet him in the lobby'."
         }
       ]
     }

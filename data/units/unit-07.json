@@ -256,44 +256,50 @@
     {
       "id": "u07-d1",
       "tag": "Cơ bản · A2",
-      "title": "Khách làm mất thẻ phòng và bị khóa bên ngoài",
-      "context": "Khách đi dạo về không thấy thẻ phòng đâu và lo lắng sợ người lạ nhặt được vào phòng; lễ tân xác minh danh tính, hủy thẻ cũ và cấp thẻ mới.",
+      "title": "Khách làm mất thẻ phòng và tìm lại kính râm ở sổ đồ thất lạc",
+      "context": "Khách làm rơi thẻ phòng bị khóa ngoài và nhớ ra cũng để quên kính râm ở hồ bơi; luyện lặp lại cụm xác minh an ninh, hủy thẻ cũ và nhận đồ thất lạc.",
       "accent_note": "Lễ tân giọng Mỹ · Khách giọng Úc",
       "voices": {
         "R": "en-US-JennyNeural",
         "G": "en-AU-NatashaNeural"
       },
       "rate": "-8%",
-      "focus_terms": ["locked out", "verify your identity", "deactivate the old card", "reissue", "safe"],
+      "focus_terms": ["locked out", "verify your identity", "deactivate the old card", "reissue", "lost and found", "keep it safe"],
       "lines": [
-        {"sp": "G", "en": "Hi, I'm so embarrassed. I think I lost my key card outside and now I'm locked out of room 607.", "vi": "Chào bạn, ngại quá. Hình như tôi làm rơi mất thẻ phòng ở ngoài rồi, giờ tôi bị khóa ngoài phòng 607."},
-        {"sp": "R", "en": "Don't worry at all, it happens all the time! For your security, may I verify your identity first? Could I see your ID or confirm your full name and email?", "vi": "Chị đừng ngại chút nào, chuyện này hay gặp lắm ạ! Để đảm bảo an ninh cho chị, em xin xác minh danh tính trước nhé. Chị cho em xem giấy tờ hoặc xác nhận họ tên đầy đủ và email ạ?"},
-        {"sp": "G", "en": "Sure, my name is Claire Dawson, and my email is claire.dawson at gmail dot com. Wait, what if someone found my old card?", "vi": "Được, tên tôi là Claire Dawson, email là claire.dawson@gmail.com. Khoan đã, lỡ có ai nhặt được thẻ cũ của tôi thì sao?"},
-        {"sp": "R", "en": "You're completely safe, Ms. Dawson. First, our key cards never have the room number printed on them. Second, as soon as I reissue this new card, it automatically deactivates the old card.", "vi": "Chị hoàn toàn yên tâm nhé chị Dawson. Thứ nhất, thẻ phòng bên em không bao giờ in số phòng lên thẻ. Thứ hai, ngay khi em cấp thẻ mới này, hệ thống sẽ tự động vô hiệu hóa thẻ cũ ạ."},
-        {"sp": "G", "en": "Oh, that's such a relief! Is there any fee for a lost key card?", "vi": "Ồ, nghe vậy yên tâm hẳn! Mất thẻ có bị tính phí gì không bạn?"},
-        {"sp": "R", "en": "No charge at all. Here is your new key card for room 607, and have a restful evening!", "vi": "Không tính phí đâu ạ. Em gửi chị thẻ mới phòng 607 nhé, chúc chị buổi tối nghỉ ngơi thoải mái!"}
+        {"sp": "G", "en": "Hi, I'm so embarrassed. I think I dropped my key card outside and now I'm locked out of room 607.", "vi": "Chào bạn, ngại quá. Hình như tôi làm rơi thẻ phòng ở ngoài rồi, giờ bị khóa ngoài phòng 607."},
+        {"sp": "R", "en": "Don't worry at all, guests get locked out all the time! For your security, I just need to verify your identity first.", "vi": "Chị đừng ngại chút nào, khách bị khóa ngoài phòng hoài à! Để đảm bảo an ninh, em chỉ cần xác minh danh tính trước thôi ạ."},
+        {"sp": "G", "en": "Of course, that makes sense. How would you like to verify your identity? My passport is inside the room.", "vi": "Dĩ nhiên rồi, hợp lý lắm. Bạn muốn xác minh danh tính thế nào? Hộ chiếu của tôi đang ở trong phòng."},
+        {"sp": "R", "en": "No problem, could you confirm your full name and the email address on your booking?", "vi": "Không sao đâu ạ, chị chỉ cần xác nhận họ tên đầy đủ và địa chỉ email trên đơn đặt phòng thôi."},
+        {"sp": "G", "en": "Sure, my name is Claire Dawson, and my email is claire.dawson at gmail dot com. Wait, what if someone finds my card?", "vi": "Được, tên tôi là Claire Dawson, email là claire.dawson@gmail.com. Khoan đã, lỡ ai nhặt được thẻ cũ của tôi thì sao?"},
+        {"sp": "R", "en": "You're completely protected, Ms. Dawson. As soon as I reissue a new key card, the system will automatically deactivate the old card.", "vi": "Chị hoàn toàn yên tâm nhé chị Dawson. Ngay khi em cấp lại thẻ mới, hệ thống sẽ tự động vô hiệu hóa thẻ cũ ạ."},
+        {"sp": "G", "en": "Oh, so once you deactivate the old card, nobody can open my door with it?", "vi": "Ồ, vậy khi bạn vô hiệu hóa thẻ cũ xong là không ai mở cửa phòng tôi bằng thẻ đó được nữa đúng không?"},
+        {"sp": "R", "en": "Exactly, and our key cards never show the room number either. Let me reissue this fresh card for you right now.", "vi": "Chính xác ạ, mà thẻ bên em cũng không bao giờ in số phòng đâu. Để em cấp lại thẻ mới này cho chị ngay."},
+        {"sp": "G", "en": "Thank goodness! By the way, I also dropped my sunglasses near the pool earlier. Should I check lost and found?", "vi": "May quá! À, hồi nãy tôi cũng làm rơi kính râm gần hồ bơi. Tôi có nên kiểm tra bên đồ thất lạc không?"},
+        {"sp": "R", "en": "Let me check our lost and found log right away. Are they black round frames? Someone just turned a pair in ten minutes ago!", "vi": "Để em tra sổ đồ thất lạc ngay lập tức ạ. Có phải gọng tròn màu đen không chị? Mười phút trước có người vừa mang tới quầy đấy ạ!"},
+        {"sp": "G", "en": "Yes, those are mine! Thank you so much for holding them here, I knew you would keep it safe.", "vi": "Đúng kính của tôi rồi! Cảm ơn các bạn đã giữ giúp, tôi biết bên mình sẽ cất giữ cẩn thận mà."},
+        {"sp": "R", "en": "Always our pleasure, Ms. Dawson! Whenever an item turns up, we label it and keep it safe until you return. There is no charge for the new key card, so enjoy your evening!", "vi": "Rất hân hạnh ạ chị Dawson! Hễ nhặt được đồ là bên em dán nhãn và giữ cẩn thận chờ khách quay lại ngay. Thẻ mới không tính phí đâu ạ, chúc chị buổi tối vui vẻ!"}
       ],
       "quiz": [
         {
-          "q": "Lễ tân làm gì ĐẦU TIÊN trước khi cấp thẻ mới cho chị Dawson?",
-          "options": ["Thu phí mất thẻ", "Xác minh danh tính (tên đầy đủ và email/giấy tờ)", "Gọi bảo vệ đi cùng", "Đổi sang phòng khác"],
-          "ans": 1,
-          "line_idx": 1,
-          "explain": "Lễ tân luôn 'verify your identity first' bằng giấy tờ hoặc tên đầy đủ + email."
-        },
-        {
-          "q": "Lễ tân nêu hai lý do nào để chị Dawson yên tâm không sợ người lạ vào phòng?",
-          "options": ["Có camera và bảo vệ ở hành lang", "Thẻ không in số phòng và thẻ cũ tự động bị vô hiệu hóa khi cấp thẻ mới", "Cửa có khóa vân tay", "Đổi mật khẩu két sắt"],
+          "q": "Vì hộ chiếu để trong phòng, lễ tân xác minh danh tính chị Dawson bằng cách nào?",
+          "options": ["Gọi cho người thân", "Xác nhận họ tên đầy đủ và email trên đơn đặt phòng", "Thu phí cọc 10 đô", "Đi cùng bảo vệ lên mở cửa"],
           "ans": 1,
           "line_idx": 3,
-          "explain": "Lễ tân giải thích 'never have the room number printed on them' và 'automatically deactivates the old card'."
+          "explain": "Lễ tân yêu cầu 'confirm your full name and the email address on your booking'."
         },
         {
-          "q": "Chị Dawson có phải trả tiền làm lại thẻ không?",
-          "options": ["Có, 5 đô", "Có, 10 đô", "Không mất phí (No charge at all)", "Cộng vào hóa đơn lúc check-out"],
-          "ans": 2,
+          "q": "Vì sao chị Dawson yên tâm không sợ người lạ nhặt thẻ cũ vào phòng?",
+          "options": ["Có camera ở cửa", "Thẻ không in số phòng và hệ thống tự vô hiệu hóa thẻ cũ khi cấp thẻ mới", "Cửa có khóa vân tay", "Đổi sang phòng khác"],
+          "ans": 1,
           "line_idx": 5,
-          "explain": "Lễ tân nói 'No charge at all'."
+          "explain": "Lễ tân giải thích thẻ cũ tự động bị 'deactivate' và thẻ cũng không in số phòng."
+        },
+        {
+          "q": "Ngoài thẻ phòng, chị Dawson tìm lại được món đồ nào ở sổ đồ thất lạc?",
+          "options": ["Điện thoại di động", "Sạc laptop", "Kính râm gọng tròn màu đen rơi gần hồ bơi", "Chiếc ví da"],
+          "ans": 2,
+          "line_idx": 9,
+          "explain": "Lễ tân tìm thấy trong 'lost and found log' cặp kính râm gọng tròn đen khách làm rơi gần hồ bơi."
         }
       ]
     },
@@ -301,43 +307,49 @@
       "id": "u07-d2",
       "tag": "Thực chiến · B1",
       "title": "Khách bỏ quên ví trên taxi và cần thuốc đau bụng gấp",
-      "context": "Khách hốt hoảng vì quên ví trên xe taxi vừa đi về, đồng thời bị đau bụng cần mua thuốc; lễ tân hỗ trợ xử lý bình tĩnh từng việc một.",
+      "context": "Khách vừa bỏ quên đồ trên taxi vừa đau bụng và bị dị ứng thuốc; luyện lặp lại cách gọi hãng taxi, lập biên bản và hỗ trợ y tế an toàn.",
       "accent_note": "Lễ tân giọng Mỹ · Khách giọng Anh",
       "voices": {
         "R": "en-US-AndrewNeural",
         "G": "en-GB-RyanNeural"
       },
       "rate": "+0%",
-      "focus_terms": ["leave something behind", "contact the taxi company", "file a report", "pharmacy", "call a doctor", "allergy"],
+      "focus_terms": ["belongings", "contact the taxi company", "file a report", "pharmacy", "call a doctor", "allergy"],
       "lines": [
-        {"sp": "G", "en": "Excuse me, I need some help! I think I left my wallet behind in the taxi that just dropped me off ten minutes ago.", "vi": "Xin lỗi, tôi cần giúp gấp! Hình như tôi bỏ quên ví trên chiếc taxi vừa chở tôi về cách đây 10 phút."},
-        {"sp": "R", "en": "Please take a breath, sir, we'll help you right away. Did you book it through Grab or take a street taxi? And do you remember the color or company?", "vi": "Anh cứ bình tĩnh nhé, bên em hỗ trợ ngay ạ. Anh đặt qua Grab hay bắt taxi ngoài đường ạ? Anh có nhớ màu xe hay tên hãng không?"},
-        {"sp": "G", "en": "It was a green Mai Linh taxi, and I actually kept the paper receipt! Also, sorry, I'm having a bad stomachache, is there a pharmacy open now?", "vi": "Là taxi Mai Linh màu xanh lá, may quá tôi vẫn giữ hóa đơn giấy! Với lại xin lỗi, tôi đang hơi đau bụng nữa, giờ này có nhà thuốc nào mở không?"},
-        {"sp": "R", "en": "Having the receipt is fantastic, the driver's car number is right here. Let me contact the taxi company immediately and file a lost item report. For your stomachache, there's a 24-hour pharmacy directly across the street, or I can call an English-speaking doctor to your room if it gets worse.", "vi": "Còn hóa đơn là tuyệt quá, có sẵn số tài xe trên này rồi ạ. Để em gọi hãng taxi ngay và lập báo cáo đồ thất lạc. Còn về đau bụng, ngay bên kia đường có nhà thuốc 24 giờ, hoặc nếu đau nặng hơn em có thể gọi bác sĩ nói tiếng Anh lên phòng cho anh nhé."},
-        {"sp": "G", "en": "Thank you so much. Just to note, I have an allergy to aspirin.", "vi": "Cảm ơn bạn rất nhiều. Lưu ý giúp tôi là tôi bị dị ứng với thuốc aspirin nhé."},
-        {"sp": "R", "en": "I'll write that down in Vietnamese on a note so you can show the pharmacist clearly. Let me make this call to Mai Linh first and keep you updated right here.", "vi": "Em sẽ ghi rõ lưu ý đó bằng tiếng Việt ra giấy để anh đưa dược sĩ xem cho chuẩn nhé. Để em gọi hãng Mai Linh trước rồi báo tình hình cho anh ngay tại đây ạ."}
+        {"sp": "G", "en": "Excuse me, I need some help! I think I left my wallet and personal belongings in the taxi that dropped me off ten minutes ago.", "vi": "Xin lỗi, tôi cần giúp gấp! Hình như tôi bỏ quên ví và đồ đạc cá nhân trên chiếc taxi vừa chở về cách đây 10 phút."},
+        {"sp": "R", "en": "Please take a breath, sir, we will help you right away. Did you keep the receipt so I can contact the taxi company?", "vi": "Anh cứ bình tĩnh nhé, bên em hỗ trợ ngay ạ. Anh có giữ hóa đơn để em liên hệ hãng taxi không?"},
+        {"sp": "G", "en": "Yes, it was a green Mai Linh taxi, and I actually kept the paper receipt! Do we also need to file a report?", "vi": "Có, là taxi Mai Linh màu xanh lá, may quá tôi vẫn giữ hóa đơn giấy! Mình có cần lập biên bản báo mất không?"},
+        {"sp": "R", "en": "Having the receipt is fantastic, the car number is right here. Let me contact the taxi company first, and we will file a report with your details so they can trace your belongings immediately.", "vi": "Còn hóa đơn là tuyệt quá, có sẵn số tài xe trên này rồi ạ. Để em gọi hãng taxi trước rồi mình lập biên bản kèm thông tin để họ truy tìm đồ đạc cá nhân cho anh ngay."},
+        {"sp": "G", "en": "Thank you so much. Sorry to add another problem, but I'm having a bad stomachache. Is there a pharmacy open right now?", "vi": "Cảm ơn bạn nhiều lắm. Xin lỗi vì thêm chuyện nữa, nhưng tôi đang đau bụng quá. Giờ này có nhà thuốc nào mở không?"},
+        {"sp": "R", "en": "There is a 24-hour pharmacy directly across the street. Or if you feel worse, I can call a doctor to your room.", "vi": "Ngay bên kia đường có nhà thuốc mở 24 giờ ạ. Hoặc nếu anh thấy mệt hơn, em có thể gọi bác sĩ lên phòng mình ngay."},
+        {"sp": "G", "en": "Let me try the pharmacy first, though I should mention I have a strong allergy to aspirin.", "vi": "Để tôi ghé nhà thuốc trước xem sao, nhưng phải lưu ý là tôi bị dị ứng nặng với thuốc aspirin nhé."},
+        {"sp": "R", "en": "Good thing you told me about that allergy! Let me write a clear note in Vietnamese so the pharmacist knows to avoid aspirin completely.", "vi": "May mà anh báo rõ tình trạng dị ứng đó ạ! Để em viết một tờ giấy tiếng Việt rõ ràng để dược sĩ biết tránh hoàn toàn aspirin."},
+        {"sp": "G", "en": "That is so thoughtful, thank you. What if the pain doesn't improve later tonight?", "vi": "Bạn chu đáo quá, cảm ơn nhiều. Nếu tối muộn cơn đau không đỡ thì sao?"},
+        {"sp": "R", "en": "Just dial zero from your room phone anytime and we will call a doctor who speaks English right away, or arrange a car to the international clinic.", "vi": "Anh cứ bấm số 0 từ điện thoại phòng bất cứ lúc nào, bên em sẽ gọi bác sĩ nói tiếng Anh ngay hoặc đặt xe đưa anh tới phòng khám quốc tế ạ."},
+        {"sp": "G", "en": "I feel much calmer already. Should I wait here while you call Mai Linh?", "vi": "Tôi thấy yên tâm hơn hẳn rồi. Tôi ngồi chờ ngay đây trong lúc bạn gọi Mai Linh nhé?"},
+        {"sp": "R", "en": "Please have a seat in the lounge with some warm water, sir. I'm calling the taxi desk right now and will update you as soon as I hear back.", "vi": "Mời anh ngồi nghỉ ở sảnh dùng chút nước ấm ạ. Em gọi tổng đài taxi ngay bây giờ và báo kết quả cho anh liền khi có tin."}
       ],
       "quiz": [
         {
           "q": "Nhờ món đồ nào mà lễ tân dễ dàng liên hệ đúng tài xế taxi?",
-          "options": ["Ảnh chụp biển số xe", "Hóa đơn giấy của hãng Mai Linh có số tài xe", "Lịch sử ứng dụng Grab", "Số điện thoại tài xế"],
+          "options": ["Ảnh chụp biển số xe", "Hóa đơn giấy của hãng Mai Linh có sẵn số tài xe", "Lịch sử ứng dụng Grab", "Số điện thoại tài xế"],
           "ans": 1,
           "line_idx": 3,
-          "explain": "Khách giữ 'the paper receipt' của taxi Mai Linh, trên đó có 'the driver's car number'."
+          "explain": "Khách giữ 'the paper receipt' của taxi Mai Linh, trên đó có sẵn 'the car number'."
         },
         {
-          "q": "Khách lưu ý mình bị dị ứng với thứ gì?",
-          "options": ["Hải sản", "Đậu phộng", "Thuốc aspirin", "Kháng sinh penicillin"],
-          "ans": 2,
-          "line_idx": 4,
-          "explain": "Khách nói 'I have an allergy to aspirin'."
-        },
-        {
-          "q": "Lễ tân đã hỗ trợ thêm điều gì rất tinh tế khi khách đi mua thuốc?",
-          "options": ["Tự phát thuốc có sẵn ở quầy", "Viết lưu ý dị ứng bằng tiếng Việt ra giấy để khách đưa dược sĩ", "Bảo khách chờ tới sáng mai", "Chở khách vào bệnh viện ngay"],
+          "q": "Khách lưu ý mình bị dị ứng với thứ gì và lễ tân hỗ trợ thêm cách nào?",
+          "options": ["Dị ứng hải sản; lễ tân gọi bệnh viện", "Dị ứng aspirin; lễ tân viết ghi chú tiếng Việt để khách đưa dược sĩ", "Dị ứng đậu phộng; lễ tân tự đưa thuốc ở quầy", "Dị ứng penicillin; lễ tân bảo đợi sáng mai"],
           "ans": 1,
-          "line_idx": 5,
-          "explain": "Lễ tân nói 'write that down in Vietnamese on a note so you can show the pharmacist clearly'."
+          "line_idx": 7,
+          "explain": "Khách bị dị ứng aspirin và lễ tân viết ghi chú tiếng Việt cho dược sĩ xem rõ ràng."
+        },
+        {
+          "q": "Nếu tối muộn cơn đau không đỡ, lễ tân hướng dẫn khách làm gì?",
+          "options": ["Tự đi bộ ra bệnh viện", "Bấm số 0 trên điện thoại phòng để gọi bác sĩ nói tiếng Anh hoặc đặt xe ra phòng khám quốc tế", "Chờ đến 8 giờ sáng hôm sau", "Uống thêm nước ấm rồi đi ngủ"],
+          "ans": 1,
+          "line_idx": 9,
+          "explain": "Lễ tân dặn 'dial zero from your room phone anytime and we will call a doctor who speaks English right away'."
         }
       ]
     }

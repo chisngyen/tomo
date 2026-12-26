@@ -12,7 +12,23 @@ UNITS_DIR = ROOT / "data" / "units"
 NATO_PATH = ROOT / "data" / "nato.json"
 TIMINGS_PATH = ROOT / "data" / "audio_timings.json"
 AUDIO_DIR = ROOT / "docs" / "audio"
+IMG_DIR = ROOT / "docs" / "img"
 OUT_PATH = ROOT / "docs" / "data" / "content.json"
+
+ROUNDS = [
+    {"id": 1, "name": "Đợt 1", "title": "Giao tiếp quầy cơ bản", "level": "A2", "ids": ["u01-d1", "u02-d1", "u03-d1", "u04-d1"]},
+    {"id": 2, "name": "Đợt 2", "title": "Phục vụ và trả phòng", "level": "A2", "ids": ["u05-d1", "u06-d1", "u07-d1", "u08-d1"]},
+    {"id": 3, "name": "Đợt 3", "title": "Ca trực thực chiến", "level": "B1", "ids": ["u01-d2", "u02-d2", "u03-d2", "u04-d2"]},
+    {"id": 4, "name": "Đợt 4", "title": "Xử lý tình huống khó", "level": "B1", "ids": ["u05-d2", "u06-d2", "u07-d2", "u08-d2"]},
+]
+ROUND_BY_ID = {did: r["id"] for r in ROUNDS for did in r["ids"]}
+
+
+def check_img(rel: str, errors: list[str]) -> str:
+    full = IMG_DIR / rel
+    if not full.exists() or full.stat().st_size < 1000:
+        errors.append(f"Missing or tiny image file: docs/img/{rel}")
+    return f"img/{rel}"
 
 
 def scan_forbidden_chars(obj: object, where: str, errors: list[str]) -> None:
@@ -81,6 +97,8 @@ def main() -> int:
                 errors.append(f"Duplicate id: {did}")
             seen_ids.add(did)
             d["audio"] = check_audio(f"dialogues/{did}.mp3", errors)
+            d["img"] = check_img(f"{did}.webp", errors)
+            d["round"] = ROUND_BY_ID.get(did, 1)
             t_info = timings.get(did)
             if not t_info:
                 errors.append(f"{did}: missing timing entry in data/audio_timings.json")
@@ -98,6 +116,8 @@ def main() -> int:
                     errors.append(f"{did}.quiz[{qi}]: line_idx out of range")
             totals["dialogues"] += 1
 
+        u["thumb"] = f"img/{u['id']}-d1.webp"
+
         for r in u["roleplays"]:
             if r["id"] in seen_ids:
                 errors.append(f"Duplicate id: {r['id']}")
@@ -111,6 +131,11 @@ def main() -> int:
 
         units.append(u)
 
+    avatars = {
+        "R": check_img("ava-receptionist.webp", errors),
+        "G": check_img("ava-guest.webp", errors),
+    }
+
     if errors:
         print("VALIDATION FAILED:", file=sys.stderr)
         for err in errors:
@@ -118,13 +143,15 @@ def main() -> int:
         return 1
 
     payload = {
-        "version": 1,
+        "version": 2,
         "meta": {
             "app_name": "Front Desk English",
-            "tagline": "Tiếng Anh lễ tân khách sạn · A2-B1",
+            "tagline": "Tiếng Anh lễ tân khách sạn A2-B1",
             "units_count": len(units),
             **totals,
         },
+        "avatars": avatars,
+        "rounds": ROUNDS,
         "nato": nato,
         "units": units,
     }

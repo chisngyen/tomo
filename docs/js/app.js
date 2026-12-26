@@ -1,4 +1,4 @@
-/* Front Desk English - Obsidian-Faithful UI (roots.js + anki.js + nghe.js) */
+/* Front Desk English v4 - 3-Tab Obsidian UI with smooth sliding tabs, illustrated 4-episode rounds & vocab-woven listening */
 (() => {
   const Store = window.FDStore;
   const AudioCtl = window.FDAudio;
@@ -15,15 +15,16 @@
   };
 
   let DATA = null;
-  let route = { tab: "vocab" }; // vocab | listen | speak | lookup
+  let route = { tab: "vocab" }; // vocab | listen | speak
+  let shellMounted = false;
 
   const S = {
-    // Từ vựng (giống roots.js)
+    // Từ vựng (giống roots.js + anki.js)
     vocKind: "word",      // mix | word | colloc | custom
     vocSel: "u01",        // u01..u08
     vocWay: "flip",       // flip | type
-    vocAllMode: false,    // Ôn cả bộ (gồm cả từ bỏ tick)
-    vocPane: "list",      // list | quiz (Điền từ trong khung phải)
+    vocAllMode: false,
+    vocPane: "list",      // list | quiz | nato
     vocHideMean: false,
     vocQueue: [],
     vocFlipped: false,
@@ -33,14 +34,16 @@
     qzQueue: [],
     qzPick: null,
     openMixSets: {},
+    speller: "",
 
-    // Luyện nghe (giống nghe.js)
+    // Luyện nghe (giống nghe.js: 4 bài / đợt, mặc định ẩn dịch cho thoáng)
+    listenRound: 1,       // 1..4
     listenId: "u01-d1",
     listenPane: "lines",  // lines | quiz
-    listenFilter: "all",  // all | a2 | b1 | todo | done
     listenHide: false,
-    listenVi: true,
+    listenVi: false,
     listenPeek: {},
+    listenLastHit: {},    // { [term]: index in hits[] }
     listenQuizPicked: {},
     dState: { time: 0, duration: 0, paused: true, index: -1, loopIndex: -1 },
 
@@ -50,12 +53,7 @@
     speakMode: "self",    // self | choice
     speakHideGuest: false,
     speakRevealed: false,
-    speakPicked: null,
-
-    // Tra nhanh
-    lookupMode: "phrases", // phrases | nato
-    lookupQ: "",
-    speller: ""
+    speakPicked: null
   };
 
   let dPlayer = null;
@@ -67,7 +65,6 @@
     book: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
     ear: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
     mic: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
-    search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
     spk: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
     play: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z"/></svg>',
     pause: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.2" height="15" rx="1.4"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4"/></svg>',
@@ -80,6 +77,60 @@
     gear: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51.99H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
     trash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>'
   };
+
+  /* Smart term regex ported from Obsidian nghe.js (matches verb inflections & placeholders) */
+  const IRR = {
+    put: "put|puts|putting", get: "get|gets|got|getting", take: "take|takes|took|taken|taking",
+    make: "make|makes|made|making", have: "have|has|had|having", do: "do|does|did|done|doing",
+    bring: "bring|brings|brought|bringing", keep: "keep|keeps|kept|keeping",
+    hold: "hold|holds|held|holding", set: "set|sets|setting", send: "send|sends|sent|sending",
+    leave: "leave|leaves|left|leaving", pay: "pay|pays|paid|paying",
+    read: "read|reads|reading", speak: "speak|speaks|spoke|speaking",
+    catch: "catch|catches|caught|catching", go: "go|goes|went|gone|going"
+  };
+
+  function escRe(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function tokenPattern(tok, isFirst) {
+    const t = tok.toLowerCase();
+    if (t === "someone") return "(?:you|me|him|her|them|us|someone|a\\s+guest)";
+    if (t === "something") return "(?:[\\w']+(?:\\s+[\\w']+){0,2})";
+    if (!isFirst && t === "a") return "(?:a|an|my|your|the|his|her)";
+    if (!isFirst && t === "your") return "(?:your|my|our|their|his|her)";
+    if (IRR[t]) return `(?:${IRR[t]})`;
+    const safe = escRe(t);
+    if (t.length >= 4 && /^[a-z-]+$/.test(t)) {
+      const noE = t.endsWith("e") ? `|${escRe(t.slice(0, -1))}ing` : "";
+      return `(?:${safe}(?:s|es|d|ed|ing)?${noE})`;
+    }
+    return safe;
+  }
+
+  function buildTermRegex(terms) {
+    const cleaned = (terms || [])
+      .map((t) => String(t || "").replace(/\.\.\./g, "").trim())
+      .filter((t) => t.length >= 3)
+      .sort((a, b) => b.length - a.length);
+    if (!cleaned.length) return null;
+    const parts = cleaned.map((phrase) => {
+      const toks = phrase.split(/\s+/);
+      return toks.map((tk, i) => tokenPattern(tk, i === 0)).join("\\s+");
+    });
+    return new RegExp(`\\b(${parts.join("|")})\\b`, "gi");
+  }
+
+  function termHitIndices(lines, term) {
+    const re = buildTermRegex([term]);
+    if (!re) return [];
+    const hits = [];
+    lines.forEach((ln, i) => {
+      re.lastIndex = 0;
+      if (re.test(ln.en)) hits.push(i);
+    });
+    return hits;
+  }
 
   function esc(s) {
     return String(s ?? "")
@@ -107,6 +158,8 @@
     const dark = Store.get().theme === "dark";
     document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
     document.getElementById("meta-theme-color")?.setAttribute("content", dark ? "#161618" : "#ffffff");
+    const btn = document.querySelector("[data-toggle-theme]");
+    if (btn) btn.innerHTML = dark ? IC.sun : IC.moon;
   }
 
   function getUnit(uid) {
@@ -130,22 +183,16 @@
 
   function highlightInSentence(text, word) {
     const safe = esc(text);
-    const clean = String(word || "").replace(/\.\.\./g, "").trim();
-    if (!clean || clean.length < 2) return safe;
-    const pat = clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
-    const re = new RegExp(`\\b(${pat}\\w*)\\b`, "gi");
+    const re = buildTermRegex([word]);
+    if (!re) return safe;
     return safe.replace(re, '<mark class="rt-ex-hl">$1</mark>');
   }
 
   function highlightDialogue(text, terms) {
-    let html = esc(text);
-    const sorted = (terms || [])
-      .map((t) => t.replace(/\.\.\./g, "").trim())
-      .filter((t) => t.length >= 3)
-      .sort((a, b) => b.length - a.length);
-    if (!sorted.length) return html;
-    const pat = sorted.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"));
-    return html.replace(new RegExp(`\\b(${pat.join("|")})\\b`, "gi"), "<em>$1</em>");
+    const safe = esc(text);
+    const re = buildTermRegex(terms);
+    if (!re) return safe;
+    return safe.replace(re, "<em>$1</em>");
   }
 
   /* ==================== DATA HELPERS ==================== */
@@ -159,6 +206,7 @@
           unitId: u.id,
           unitName: TAB_NAME[u.id],
           levelKey: idx === 0 ? "a2" : "b1",
+          levelBadge: idx === 0 ? "A2" : "B1",
           levelLbl: idx === 0 ? "Cơ bản A2" : "Thực chiến B1"
         });
       });
@@ -231,8 +279,7 @@
   }
 
   function totalDueCount() {
-    const all = allStudyCards();
-    return all.filter((c) => Store.isDue(c.id)).length;
+    return allStudyCards().filter((c) => Store.isDue(c.id)).length;
   }
 
   function currentVocabScope() {
@@ -249,17 +296,13 @@
     const st = Store.get();
     let pool = S.vocAllMode ? scope.slice() : scope.filter((c) => !Store.isOff(c.id));
     if (S.vocKind === "mix" && !S.vocAllMode) {
-      const due = pool.filter((c) => Store.isDue(c.id));
-      pool = due;
+      pool = pool.filter((c) => Store.isDue(c.id));
     }
-    // Sort hardest / due first (matching Obsidian hard_first)
     pool.sort((a, b) => {
       const la = st.srs[a.id]?.lapses || 0;
       const lb = st.srs[b.id]?.lapses || 0;
       if (lb !== la) return lb - la;
-      const da = Store.isDue(a.id) ? 0 : 1;
-      const db = Store.isDue(b.id) ? 0 : 1;
-      return da - db;
+      return (Store.isDue(a.id) ? 0 : 1) - (Store.isDue(b.id) ? 0 : 1);
     });
     S.vocQueue = pool.map((c) => c.id);
     S.vocFlipped = false;
@@ -289,7 +332,9 @@
     const list = allDialogues();
     const d = list.find((x) => x.id === did) || list[0];
     S.listenId = d.id;
+    S.listenRound = d.round || 1;
     S.listenPeek = {};
+    S.listenLastHit = {};
     dPlayer = AudioCtl.createDialogueController();
     const speed = Store.get().speed || 1;
     S.dState = { time: 0, duration: d.duration || 0, paused: true, index: -1, loopIndex: -1 };
@@ -334,10 +379,10 @@
           const i = Number(el.dataset.lineIdx);
           const on = i === ds.index;
           el.classList.toggle("is-on", on);
-          if (on && !ds.paused) {
+          if (on) {
             const top = el.offsetTop - box.offsetTop;
-            if (top < box.scrollTop + 40 || top + el.offsetHeight > box.scrollTop + box.clientHeight - 40) {
-              box.scrollTo({ top: Math.max(0, top - 85), behavior: "smooth" });
+            if (top < box.scrollTop + 44 || top + el.offsetHeight > box.scrollTop + box.clientHeight - 56) {
+              box.scrollTo({ top: Math.max(0, top - 96), behavior: "smooth" });
             }
           }
         });
@@ -434,12 +479,16 @@
           : "Xong lượt ôn bộ này";
       const subMsg = S.vocKind === "mix" && !learnedMixSets().length
         ? "Mở một bộ bên Từ cốt lõi hoặc Collocation rồi bấm vòng tròn đã học, hệ thống sẽ tự gom vào đây."
-        : "Bấm Ôn cả bộ để ôn lại toàn bộ kể cả các từ chưa đến hạn.";
+        : "Bạn có thể chuyển sang nghe bài hội thoại dùng chính các từ này cho quen tai.";
+      const matchDid = (S.vocKind === "word" || S.vocKind === "colloc") ? `${S.vocSel}-d1` : "";
       stageHtml = `
         <div class="ak-msg">
           <div class="ak-msg-t">${emptyMsg}</div>
           <div class="ak-msg-s">${subMsg}</div>
-          ${S.vocKind !== "custom" ? `<button class="ak-more" data-voc-all="1">${S.vocKind === "mix" && !learnedMixSets().length ? "Mở Từ cốt lõi" : "Ôn cả bộ"}</button>` : ""}
+          <div class="ak-msg-acts">
+            ${matchDid ? `<button class="ak-more" data-jump-listen="${esc(matchDid)}">Nghe bài dùng từ này</button>` : ""}
+            ${S.vocKind !== "custom" ? `<button class="ak-more ${matchDid ? "is-sec" : ""}" data-voc-all="1">${S.vocKind === "mix" && !learnedMixSets().length ? "Mở Từ cốt lõi" : "Ôn lại cả bộ"}</button>` : ""}
+          </div>
         </div>
       `;
     } else if (S.vocWay === "flip") {
@@ -567,15 +616,13 @@
       return `
         <div class="rt-qz">
           <div class="rt-qz-cau">Xong lượt điền cụm</div>
-          <button class="rt-srcb is-on" data-qz-restart="1" style="height:34px;padding:0 16px">Làm lượt mới</button>
+          <button class="rt-srcb is-on" data-qz-restart="1" style="height:36px;padding:0 18px">Làm lượt mới</button>
         </div>
       `;
     }
     const q = S.qzQueue[0];
     const done = S.qzPick !== null;
-    const shown = done
-      ? q.gap_sentence.replace("___", q.answer)
-      : q.gap_sentence.replace("___", "____");
+    const shown = done ? q.gap_sentence.replace("___", q.answer) : q.gap_sentence.replace("___", "____");
     return `
       <div class="rt-qz">
         <div class="rt-qz-n">Còn ${S.qzQueue.length}</div>
@@ -588,7 +635,41 @@
           }).join("")}
         </div>
         ${done ? `<div class="ak-msg-s" style="max-width:400px">${esc(q.avoid)}</div>` : ""}
-        ${done && S.qzPick !== q.answer ? `<button class="rt-srcb is-on" data-qz-next="1" style="height:34px;padding:0 18px">Tiếp</button>` : ""}
+        ${done && S.qzPick !== q.answer ? `<button class="rt-srcb is-on" data-qz-next="1" style="height:36px;padding:0 18px">Tiếp</button>` : ""}
+      </div>
+    `;
+  }
+
+  function renderNatoPane() {
+    const map = Object.fromEntries(DATA.nato.items.map((x) => [x.letter, x]));
+    const chars = S.speller.toUpperCase().replace(/[^A-Z0-9]/g, "").split("");
+    return `
+      <div class="rt-nato">
+        <div class="nato-bar">
+          <input class="field" id="speller-input" placeholder="Gõ họ khách hoặc mã phòng (vd: SCHMIDT)" value="${esc(S.speller)}">
+          ${chars.length ? `<button class="ng-tab is-on" data-spell-play="1" style="height:38px;flex:none">Đọc từng chữ</button>` : ""}
+        </div>
+        ${chars.length ? `
+          <div class="speller-row">
+            ${chars.map((ch) => {
+              const it = map[ch];
+              return it
+                ? `<button class="speller-chip" data-play="${esc(it.audio)}" data-say="${esc(it.sample)}"><b>${ch}</b> ${esc(it.word)}</button>`
+                : `<span class="speller-chip"><b>${ch}</b></span>`;
+            }).join("")}
+          </div>
+        ` : ""}
+        <div class="nato-grid">
+          ${DATA.nato.items.map((it) => `
+            <button class="nato-tile" data-play="${esc(it.audio)}" data-say="${esc(it.sample)}">
+              <span class="nato-letter">${esc(it.letter)}</span>
+              <div>
+                <div style="font-size:13.5px;font-weight:700">${esc(it.word)}</div>
+                <div style="font-size:11.5px;color:var(--muted)">${esc(it.ipa)}</div>
+              </div>
+            </button>
+          `).join("")}
+        </div>
       </div>
     `;
   }
@@ -658,8 +739,19 @@
     const isDone = !!Store.getUnitSteps(u.id)[stepKey];
     const cards = cardsForSet(S.vocKind, u.id);
     const hasQuiz = S.vocKind === "colloc";
-    const activePane = hasQuiz ? S.vocPane : "list";
+    const hasNato = S.vocKind === "word" && u.id === "u03";
+    const hasBar = hasQuiz || hasNato;
+    const activePane = hasQuiz ? (S.vocPane === "quiz" ? "quiz" : "list")
+      : hasNato ? (S.vocPane === "nato" ? "nato" : "list")
+      : "list";
     const maskOn = S.vocHideMean && S.vocWay === "flip" && activePane === "list";
+    const maskBtnHtml = (S.vocWay === "flip" && activePane === "list")
+      ? `<button class="rt-srcb rt-mask ${S.vocHideMean ? "is-on" : ""}" data-toggle-mask="1">${S.vocHideMean ? "Hiện nghĩa" : "Ẩn nghĩa"}</button>`
+      : "";
+
+    let paneBody = `<div class="rt-words">${renderWordRows(cards)}</div>`;
+    if (activePane === "quiz") paneBody = renderCollocQuizPane();
+    else if (activePane === "nato") paneBody = renderNatoPane();
 
     return `
       <div class="rt-card ${maskOn ? "is-masked" : ""}">
@@ -669,21 +761,21 @@
             <span class="rt-m">${esc(u.subtitle)}</span>
           </div>
           <div class="rt-btns">
+            ${!hasBar ? maskBtnHtml : ""}
             ${ringHtml(isDone, `data-toggle-set-done="${esc(u.id)}" title="${isDone ? "Đã học, bấm để bỏ" : "Bấm khi đã học xong"}"`, true)}
           </div>
         </div>
 
-        <div class="rt-srcbar">
-          ${hasQuiz ? `
+        ${hasBar ? `
+          <div class="rt-srcbar">
             <button class="rt-srcb ${activePane === "list" ? "is-on" : ""}" data-voc-pane="list">Danh sách</button>
-            <button class="rt-srcb ${activePane === "quiz" ? "is-on" : ""}" data-voc-pane="quiz">Điền từ</button>
-          ` : ""}
-          ${S.vocWay === "flip" && activePane === "list" ? `
-            <button class="rt-srcb rt-mask ${S.vocHideMean ? "is-on" : ""}" data-toggle-mask="1">${S.vocHideMean ? "Hiện nghĩa" : "Ẩn nghĩa"}</button>
-          ` : ""}
-        </div>
+            ${hasQuiz ? `<button class="rt-srcb ${activePane === "quiz" ? "is-on" : ""}" data-voc-pane="quiz">Điền từ</button>` : ""}
+            ${hasNato ? `<button class="rt-srcb ${activePane === "nato" ? "is-on" : ""}" data-voc-pane="nato">Bảng NATO</button>` : ""}
+            ${maskBtnHtml}
+          </div>
+        ` : ""}
 
-        ${activePane === "quiz" ? renderCollocQuizPane() : `<div class="rt-words">${renderWordRows(cards)}</div>`}
+        ${paneBody}
       </div>
     `;
   }
@@ -708,6 +800,7 @@
             const clk = done ? Store.deckClock(cards.map((c) => c.id)) : null;
             return `
               <div class="rt-tab ${S.vocSel === u.id ? "is-sel" : ""}" data-voc-sel="${esc(u.id)}" role="button" tabindex="0">
+                <img class="rt-tab-thumb" src="${esc(u.thumb)}" alt="">
                 <div class="rt-tab-g">${esc(TAB_NAME[u.id])}</div>
                 ${done ? clockHtml(clk, false) : ringHtml(false, `data-toggle-set-done="${esc(u.id)}" title="Đánh dấu đã học"`)}
               </div>
@@ -732,7 +825,7 @@
     `;
   }
 
-  /* ==================== TAB 2: LUYỆN NGHE (EXACT nghe.js) ==================== */
+  /* ==================== TAB 2: LUYỆN NGHE (4 BÀI / ĐỢT + ẢNH + AVATAR) ==================== */
 
   function renderListenPage() {
     const list = allDialogues();
@@ -743,62 +836,71 @@
     const done = !!st.dialogDone[cur.id];
     const meanings = wordLookupMap();
     const pickedMap = S.listenQuizPicked[cur.id] || {};
-
-    const filters = [
-      ["all", "Tất cả", () => true],
-      ["a2", "Cơ bản A2", (d) => d.levelKey === "a2"],
-      ["b1", "Thực chiến B1", (d) => d.levelKey === "b1"],
-      ["todo", "Chưa nghe", (d) => !st.dialogDone[d.id]],
-      ["done", "Đã nghe", (d) => !!st.dialogDone[d.id]]
-    ];
-    const filtered = list.filter(filters.find((f) => f[0] === S.listenFilter)[2]);
+    const rounds = DATA.rounds || [];
+    const curRound = rounds.find((r) => r.id === S.listenRound) || rounds[0];
+    const roundItems = curRound
+      ? curRound.ids.map((id) => list.find((d) => d.id === id)).filter(Boolean)
+      : list.slice(0, 4);
+    const avas = DATA.avatars || { R: "img/ava-receptionist.webp", G: "img/ava-guest.webp" };
 
     return `
       <div class="ng-play">
         <div class="ng-l">
-          <div class="ng-head">
-            <div>
-              <div class="ng-eye">
-                <span class="ng-sec-lbl ${done ? "is-ok" : ""}">${done ? "Đã nghe" : "Đang nghe"}</span>
-                <span class="ng-chip">${esc(cur.unitName)}</span>
-                <span class="ng-chip">${esc(cur.levelLbl)}</span>
+          <div class="ng-cv" data-d-toggle="1" title="Bấm để phát hoặc tạm dừng">
+            <img src="${esc(cur.img)}" alt="${esc(cur.title)}">
+            <span class="ng-lv">${esc(cur.levelBadge)}</span>
+          </div>
+
+          <div class="ng-lb">
+            <div class="ng-head">
+              <div>
+                <div class="ng-eye">
+                  <span class="ng-sec-lbl ${done ? "is-ok" : ""}">${done ? "Đã nghe" : "Đang nghe"}</span>
+                  <span class="ng-chip">Đợt ${cur.round}</span>
+                  <span class="ng-chip">${esc(cur.unitName)}</span>
+                </div>
+                <div class="ng-spot-t">${esc(cur.title)}</div>
+                <div class="ng-spot-sub">${esc(cur.context)}</div>
               </div>
-              <div class="ng-spot-t">${esc(cur.title)}</div>
-              <div class="ng-spot-sub">${esc(cur.context)}</div>
+              ${ringHtml(done, `data-toggle-d-done="${esc(cur.id)}" title="${done ? "Đã nghe" : "Đánh dấu đã nghe"}"`, true)}
             </div>
-            ${ringHtml(done, `data-toggle-d-done="${esc(cur.id)}" title="${done ? "Đã nghe" : "Đánh dấu đã nghe"}"`, true)}
-          </div>
 
-          <div class="ng-bar" id="ng-bar" role="slider" aria-label="Tiến độ">
-            <i id="ng-fill" style="width:${ds.duration > 0 ? Math.min(100, (ds.time / ds.duration) * 100) : 0}%"></i>
-          </div>
-          <div class="ng-tm">
-            <span id="ng-now">${mm(ds.time)}</span>
-            <span id="ng-dur">${mm(ds.duration || cur.duration)}</span>
-          </div>
+            <div class="ng-bar" id="ng-bar" role="slider" aria-label="Tiến độ">
+              <i id="ng-fill" style="width:${ds.duration > 0 ? Math.min(100, (ds.time / ds.duration) * 100) : 0}%"></i>
+            </div>
+            <div class="ng-tm">
+              <span id="ng-now">${mm(ds.time)}</span>
+              <span id="ng-dur">${mm(ds.duration || cur.duration)}</span>
+            </div>
 
-          <div class="ng-ctl">
-            <button class="ng-ic ${ds.loopIndex >= 0 ? "is-on" : ""}" id="ng-loop-btn" data-d-loop="1" title="Lặp câu này" aria-label="Lặp câu này">${IC.loop}</button>
-            <button class="ng-ic" data-d-jump="-1" title="Câu trước" aria-label="Câu trước">${IC.prev}</button>
-            <button class="ng-ic is-main" id="ng-play-btn" data-d-toggle="1" aria-label="${ds.paused ? "Phát" : "Tạm dừng"}">${ds.paused ? IC.play : IC.pause}</button>
-            <button class="ng-ic" data-d-jump="1" title="Câu sau" aria-label="Câu sau">${IC.next}</button>
-            <button class="ng-ic" data-d-speed="1" title="Tốc độ">${String(speed).replace(".", ",")}x</button>
-          </div>
+            <div class="ng-ctl">
+              <button class="ng-ic ${ds.loopIndex >= 0 ? "is-on" : ""}" id="ng-loop-btn" data-d-loop="1" title="Lặp câu này" aria-label="Lặp câu này">${IC.loop}</button>
+              <button class="ng-ic" data-d-jump="-1" title="Câu trước" aria-label="Câu trước">${IC.prev}</button>
+              <button class="ng-ic is-main" id="ng-play-btn" data-d-toggle="1" aria-label="${ds.paused ? "Phát" : "Tạm dừng"}">${ds.paused ? IC.play : IC.pause}</button>
+              <button class="ng-ic" data-d-jump="1" title="Câu sau" aria-label="Câu sau">${IC.next}</button>
+              <button class="ng-ic" data-d-speed="1" title="Tốc độ">${String(speed).replace(".", ",")}x</button>
+            </div>
 
-          <div class="ng-w-sec">
-            <span>Từ trong bài</span>
-            <span>${cur.focus_terms.length} từ</span>
-          </div>
-          <div class="ng-words">
-            ${cur.focus_terms.map((term) => {
-              const m = meanings.get(term.toLowerCase()) || "";
-              return `
-                <button class="ng-w" data-d-term="${esc(term)}" title="Bấm nhảy tới câu dùng từ này">
-                  <b>${esc(term)}</b>
-                  ${m ? `<span>${esc(m)}</span>` : ""}
-                </button>
-              `;
-            }).join("")}
+            <div class="ng-w-sec">
+              <span>Từ trong bài (bấm để nghe từng cách dùng)</span>
+              <span>${cur.focus_terms.length} từ</span>
+            </div>
+            <div class="ng-words">
+              ${cur.focus_terms.map((term) => {
+                const m = meanings.get(term.toLowerCase()) || "";
+                const hits = termHitIndices(cur.lines, term);
+                const cntText = hits.length > 1 ? `${hits.length} câu` : hits.length === 1 ? "1 câu" : "";
+                return `
+                  <button class="ng-w" data-d-term="${esc(term)}" title="Bấm nhảy lần lượt qua các câu dùng cụm này">
+                    <div class="ng-w-top">
+                      <b>${esc(term)}</b>
+                      ${cntText ? `<span class="ng-w-cnt">${cntText}</span>` : ""}
+                    </div>
+                    ${m ? `<span class="ng-w-vi">${esc(m)}</span>` : ""}
+                  </button>
+                `;
+              }).join("")}
+            </div>
           </div>
         </div>
 
@@ -824,7 +926,7 @@
                   const peek = !!S.listenPeek[`${cur.id}-${idx}`];
                   return `
                     <div class="ng-ln is-${ln.sp} ${ds.index === idx ? "is-on" : ""} ${peek ? "is-peek" : ""}" data-line-idx="${idx}">
-                      <div class="ng-ava" title="${isR ? "Lễ tân" : "Khách"}">${isR ? "LT" : "K"}</div>
+                      <img class="ng-ava-img" src="${esc(isR ? avas.R : avas.G)}" alt="${isR ? "Lễ tân" : "Khách"}">
                       <div class="ng-bb">
                         <div class="ng-tx">${highlightDialogue(ln.en, cur.focus_terms)}</div>
                         ${S.listenVi && (!S.listenHide || peek) ? `<div class="ng-vi">${esc(ln.vi)}</div>` : ""}
@@ -861,26 +963,43 @@
         </div>
       </div>
 
-      <div class="ld-pills">
-        ${filters.map(([k, lbl, fn]) => `
-          <button class="ld-pill ${S.listenFilter === k ? "is-on" : ""}" data-d-filter="${k}">
-            <span>${lbl}</span><span class="ld-pill-n">${list.filter(fn).length}</span>
-          </button>
-        `).join("")}
+      <div class="ld-bar">
+        <div class="ld-pills">
+          ${rounds.map((r) => {
+            const doneCount = r.ids.filter((id) => !!st.dialogDone[id]).length;
+            const allDone = doneCount === r.ids.length;
+            return `
+              <button class="ld-pill ${S.listenRound === r.id ? "is-on" : ""} ${allDone ? "is-all-done" : ""}" data-d-round="${r.id}">
+                <span>${esc(r.name)}</span>
+                <span class="ld-pill-n">${doneCount}/${r.ids.length}</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+        ${curRound ? `<div class="ld-round-note">${esc(curRound.title)} (${esc(curRound.level)}) - Nghe lặp kỹ 4 bài này rồi mới sang đợt sau</div>` : ""}
       </div>
 
       <div class="ld-cards">
-        ${filtered.map((d) => {
+        ${roundItems.map((d) => {
           const isCur = d.id === cur.id;
           const isD = !!st.dialogDone[d.id];
+          const badgeHtml = isCur
+            ? `<span class="yp-st is-now">${isD ? "Đã nghe" : "Đang nghe"}</span>`
+            : isD
+              ? `<span class="yp-st is-done">Đã nghe</span>`
+              : `<span class="yp-st">${esc(d.unitName)}</span>`;
           return `
             <button class="ng-card ${isCur ? "is-cur" : ""} ${isD ? "is-done" : ""}" data-pick-dialogue="${esc(d.id)}">
-              <div class="ng-ctop">
-                <span class="ng-cmeta ${isD ? "is-ok" : ""}">${esc(d.unitName)}  ${esc(d.levelLbl)}</span>
-                <span class="ng-cmeta">${mm(d.duration)}</span>
+              <div class="yp-thumb">
+                <img src="${esc(d.img)}" alt="${esc(d.title)}">
+                ${badgeHtml}
+                <span class="ng-lv">${esc(d.levelBadge)}</span>
+                <span class="yp-dur">${mm(d.duration)}</span>
               </div>
-              <div class="ng-ctitle">${esc(d.title)}</div>
-              <div class="ng-cwords">${esc(d.focus_terms.slice(0, 4).join(", "))}</div>
+              <div class="ld-card-b">
+                <div class="ng-ctitle">${esc(d.title)}</div>
+                <div class="ng-cwords">${esc(d.focus_terms.slice(0, 4).join(", "))}</div>
+              </div>
             </button>
           `;
         }).join("")}
@@ -906,6 +1025,7 @@
           const done = !!Store.getUnitSteps(unit.id).roleplay;
           return `
             <div class="rt-tab ${S.speakUnit === unit.id ? "is-sel" : ""}" data-sp-unit="${esc(unit.id)}" role="button" tabindex="0">
+              <img class="rt-tab-thumb" src="${esc(unit.thumb)}" alt="">
               <div class="rt-tab-g">${esc(TAB_NAME[unit.id])}</div>
               ${ringHtml(done, `data-sp-unit-done="${esc(unit.id)}" title="${done ? "Đã luyện xong" : "Đánh dấu xong"}"`)}
             </div>
@@ -926,8 +1046,8 @@
             <div class="ak-cnt">${idx + 1}/${items.length}</div>
           </div>
 
-          <div class="ak-stage" style="cursor:default;align-items:stretch;padding:14px 18px">
-            <div style="font-size:14px;font-weight:600;color:var(--muted);text-align:left;margin-bottom:8px">${esc(cur.situation)}</div>
+          <div class="ak-stage" style="cursor:default;align-items:stretch;padding:16px 20px">
+            <div style="font-size:14px;font-weight:600;color:var(--muted);text-align:left;margin-bottom:10px">${esc(cur.situation)}</div>
             <div class="sp-guest">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
                 <span style="font-size:12px;font-weight:700;color:var(--muted)">Khách nói</span>
@@ -994,7 +1114,7 @@
             ${items.map((r, ri) => {
               const rDone = !!st.roleDone[r.id];
               return `
-                <div class="rt-w" style="${ri === idx ? "background:var(--dv-hover)" : ""}" data-sp-idx="${ri}">
+                <div class="rt-w ${ri === idx ? "is-active" : ""}" data-sp-idx="${ri}">
                   <div class="rt-wt">
                     ${ringHtml(rDone, `data-sp-row-done="${esc(r.id)}"`)}
                     <div class="rt-vi" style="font-weight:${ri === idx ? "700" : "500"}">${esc(r.situation)}</div>
@@ -1010,118 +1130,15 @@
     `;
   }
 
-  /* ==================== TAB 4: TRA NHANH ==================== */
+  /* ==================== PERSISTENT SHELL & GLIDING NAV ==================== */
 
-  function renderLookupPage() {
-    if (S.lookupMode === "nato") {
-      const map = Object.fromEntries(DATA.nato.items.map((x) => [x.letter, x]));
-      const chars = S.speller.toUpperCase().replace(/[^A-Z0-9]/g, "").split("");
-      return `
-        <div class="rt-kinds">
-          <button data-l-mode="phrases">Câu mẫu quầy</button>
-          <button class="is-on" data-l-mode="nato">Đánh vần NATO</button>
-        </div>
-
-        <div style="background:var(--dv-card);border-radius:var(--dv-r-card);padding:16px 18px">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-            <input class="field" id="speller-input" style="max-width:340px;font-weight:700;letter-spacing:0.06em"
-              placeholder="Gõ họ khách hoặc mã booking (vd: SCHMIDT)" value="${esc(S.speller)}">
-            ${chars.length ? `<button class="ng-tab is-on" data-spell-play="1" style="height:38px;padding:0 16px">Đọc từng chữ</button>` : ""}
-          </div>
-          ${chars.length ? `
-            <div class="speller-row">
-              ${chars.map((ch) => {
-                const it = map[ch];
-                return it
-                  ? `<button class="speller-chip" data-play="${esc(it.audio)}" data-say="${esc(it.sample)}"><b>${ch}</b> ${esc(it.word)}</button>`
-                  : `<span class="speller-chip"><b>${ch}</b></span>`;
-              }).join("")}
-            </div>
-          ` : ""}
-        </div>
-
-        <div class="nato-grid">
-          ${DATA.nato.items.map((it) => `
-            <button class="nato-tile" data-play="${esc(it.audio)}" data-say="${esc(it.sample)}">
-              <span class="nato-letter">${esc(it.letter)}</span>
-              <div>
-                <div style="font-size:14px;font-weight:700">${esc(it.word)}</div>
-                <div style="font-size:11.5px;color:var(--muted)">${esc(it.ipa)}</div>
-              </div>
-            </button>
-          `).join("")}
-        </div>
-      `;
-    }
-
-    const q = S.lookupQ.trim().toLowerCase();
-    const hits = [];
-    for (const u of DATA.units) {
-      for (const r of u.roleplays) {
-        if (!q || `${r.situation} ${r.model_en} ${r.model_vi} ${u.title}`.toLowerCase().includes(q)) {
-          hits.push({ en: r.model_en, vi: r.model_vi, tag: "Câu mẫu", k: "custom", audio: r.model_audio });
-        }
-      }
-      for (const c of u.collocations) {
-        if (!q || `${c.phrase} ${c.vi} ${c.ex} ${c.ex_vi}`.toLowerCase().includes(q)) {
-          hits.push({ en: c.phrase, vi: c.vi, tag: "Cụm", k: "col", audio: c.audio });
-        }
-      }
-      for (const v of u.vocab) {
-        if (!q || `${v.w} ${v.vi} ${v.ex} ${v.ex_vi}`.toLowerCase().includes(q)) {
-          hits.push({ en: v.w, vi: v.vi, tag: "Từ", k: "word", audio: v.audio });
-        }
-      }
-    }
-
-    return `
-      <div class="rt-kinds">
-        <button class="is-on" data-l-mode="phrases">Câu mẫu quầy</button>
-        <button data-l-mode="nato">Đánh vần NATO</button>
-      </div>
-
-      <div style="margin-bottom:12px">
-        <input class="search-bar" id="lookup-search" placeholder="Gõ tiếng Việt hoặc Anh (cọc, máy lạnh, sớm, hóa đơn)..." value="${esc(S.lookupQ)}">
-      </div>
-
-      <div class="rt-card" style="height:auto;max-height:none">
-        <div class="rt-words" style="padding:6px 0">
-          ${hits.slice(0, 50).map((it) => `
-            <div class="rt-w" data-play="${esc(it.audio)}" data-say="${esc(it.en)}">
-              <div class="rt-wt">
-                <span class="rt-kind-tag k-${it.k}">${esc(it.tag)}</span>
-                <div class="rt-vi" style="font-weight:700">${esc(it.en)}</div>
-                <button class="rt-spk ${playingUrl === it.audio ? "is-playing" : ""}" data-play="${esc(it.audio)}" data-say="${esc(it.en)}" aria-label="Nghe">${IC.spk}</button>
-              </div>
-              <div class="rt-f" style="margin-left:76px">${esc(it.vi)}</div>
-            </div>
-          `).join("") || `<div class="ak-msg"><div class="ak-msg-s">Không có mục nào khớp.</div></div>`}
-        </div>
-      </div>
-    `;
-  }
-
-  /* ==================== MAIN SHELL ==================== */
-
-  function render() {
-    if (!DATA) return;
-    const due = totalDueCount();
+  function mountShell() {
     const dark = Store.get().theme === "dark";
     const tabs = [
-      ["vocab", "Từ vựng", IC.book, due],
-      ["listen", "Luyện nghe", IC.ear, 0],
-      ["speak", "Luyện nói", IC.mic, 0],
-      ["lookup", "Tra nhanh", IC.search, 0]
+      ["vocab", "Từ vựng", IC.book],
+      ["listen", "Luyện nghe", IC.ear],
+      ["speak", "Luyện nói", IC.mic]
     ];
-
-    let body = "";
-    if (route.tab === "vocab") body = renderVocabPage();
-    else if (route.tab === "listen") body = renderListenPage();
-    else if (route.tab === "speak") body = renderSpeakPage();
-    else body = renderLookupPage();
-
-    const prevTr = document.getElementById("ng-box")?.scrollTop ?? 0;
-    const prevList = document.querySelector(".rt-words, .rt-mix-list")?.scrollTop ?? 0;
 
     document.getElementById("app").innerHTML = `
       <header class="topbar">
@@ -1131,11 +1148,12 @@
             <div class="brand-title">Front Desk</div>
           </div>
 
-          <nav class="ng-nav" aria-label="Mục chính">
-            ${tabs.map(([id, lbl, ic, badge]) => `
-              <button class="ng-ntab ${route.tab === id ? "is-on" : ""}" data-tab="${id}">
+          <nav class="ng-nav" id="desk-nav" aria-label="Mục chính">
+            <span class="ng-nav-slider" id="nav-slider" aria-hidden="true"></span>
+            ${tabs.map(([id, lbl, ic]) => `
+              <button class="ng-ntab" data-tab="${id}">
                 ${ic}<span>${lbl}</span>
-                ${badge > 0 ? `<span class="nav-due">${badge > 99 ? "99+" : badge}</span>` : ""}
+                ${id === "vocab" ? `<span class="nav-due" id="desk-due" style="display:none"></span>` : ""}
               </button>
             `).join("")}
           </nav>
@@ -1147,22 +1165,76 @@
         </div>
       </header>
 
-      <main class="main">${body}</main>
+      <main class="main"><div id="view-root" class="view-root"></div></main>
 
       <nav class="bottom-nav" aria-label="Điều hướng điện thoại">
-        ${tabs.map(([id, lbl, ic, badge]) => `
-          <button class="bnav-btn ${route.tab === id ? "is-on" : ""}" data-tab="${id}">
+        ${tabs.map(([id, lbl, ic]) => `
+          <button class="bnav-btn" data-tab="${id}">
             ${ic}<span>${lbl}</span>
-            ${badge > 0 ? `<span class="bnav-dot">${badge > 99 ? "99+" : badge}</span>` : ""}
+            ${id === "vocab" ? `<span class="bnav-dot" id="mob-due" style="display:none"></span>` : ""}
           </button>
         `).join("")}
       </nav>
     `;
+    shellMounted = true;
+  }
+
+  function updateNavSlider() {
+    const nav = document.getElementById("desk-nav");
+    const slider = document.getElementById("nav-slider");
+    const active = nav?.querySelector(`.ng-ntab[data-tab="${route.tab}"]`);
+    if (!slider || !active || active.offsetWidth === 0) return;
+    slider.style.width = `${active.offsetWidth}px`;
+    slider.style.transform = `translateX(${active.offsetLeft}px)`;
+    slider.classList.add("is-ready");
+  }
+
+  function syncShellChrome() {
+    const due = totalDueCount();
+    const dueTxt = due > 99 ? "99+" : String(due);
+    const deskDue = document.getElementById("desk-due");
+    const mobDue = document.getElementById("mob-due");
+    if (deskDue) {
+      deskDue.textContent = dueTxt;
+      deskDue.style.display = due > 0 ? "" : "none";
+    }
+    if (mobDue) {
+      mobDue.textContent = dueTxt;
+      mobDue.style.display = due > 0 ? "" : "none";
+    }
+    document.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.classList.toggle("is-on", btn.dataset.tab === route.tab);
+    });
+    requestAnimationFrame(updateNavSlider);
+  }
+
+  function render(animate = false) {
+    if (!DATA) return;
+    if (!shellMounted) mountShell();
+
+    let body = "";
+    if (route.tab === "vocab") body = renderVocabPage();
+    else if (route.tab === "listen") body = renderListenPage();
+    else body = renderSpeakPage();
+
+    const prevTr = document.getElementById("ng-box")?.scrollTop ?? 0;
+    const prevList = document.querySelector(".rt-words, .rt-mix-list")?.scrollTop ?? 0;
+
+    const root = document.getElementById("view-root");
+    if (animate) {
+      root.classList.remove("is-entering");
+      void root.offsetWidth;
+      root.classList.add("is-entering");
+    } else {
+      root.classList.remove("is-entering");
+    }
+    root.innerHTML = body;
+    syncShellChrome();
 
     const tr = document.getElementById("ng-box");
-    if (tr && prevTr) tr.scrollTop = prevTr;
+    if (tr && prevTr && !animate) tr.scrollTop = prevTr;
     const rl = document.querySelector(".rt-words, .rt-mix-list");
-    if (rl && prevList) rl.scrollTop = prevList;
+    if (rl && prevList && !animate) rl.scrollTop = prevList;
 
     if (route.tab === "vocab" && S.vocWay === "type" && !S.vocTypeRes && S.vocQueue.length) {
       document.getElementById("v-type-input")?.focus();
@@ -1189,7 +1261,7 @@
             <textarea class="code-area" id="backup-code-box" spellcheck="false">${esc(code)}</textarea>
             <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
               <button class="ng-tab is-on" id="btn-copy-code">Chép mã</button>
-              <button class="ng-btn" id="btn-import-code" style="height:32px">Khôi phục từ mã</button>
+              <button class="ng-btn" id="btn-import-code" style="height:34px">Khôi phục từ mã</button>
             </div>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--dv-line);padding-top:12px">
@@ -1204,16 +1276,18 @@
       catch { const b = document.getElementById("backup-code-box"); b.select(); document.execCommand("copy"); toast("Đã chọn mã"); }
     };
     document.getElementById("btn-import-code").onclick = () => {
-      try { Store.importCode(document.getElementById("backup-code-box").value); applyTheme(); root.innerHTML = ""; buildVocabQueue(); toast("Đã khôi phục"); render(); }
+      try { Store.importCode(document.getElementById("backup-code-box").value); applyTheme(); root.innerHTML = ""; buildVocabQueue(); toast("Đã khôi phục"); render(true); }
       catch (err) { toast(err.message || "Mã không hợp lệ"); }
     };
     document.getElementById("btn-reset-all").onclick = () => {
       if (!window.confirm("Xóa toàn bộ tiến độ trên máy này?")) return;
-      Store.resetAll(); root.innerHTML = ""; buildVocabQueue(); toast("Đã đặt lại"); render();
+      Store.resetAll(); root.innerHTML = ""; buildVocabQueue(); toast("Đã đặt lại"); render(true);
     };
   }
 
-  function switchTab(tab) {
+  function switchTab(tab, opts = {}) {
+    if (!["vocab", "listen", "speak"].includes(tab)) tab = "vocab";
+    const changed = route.tab !== tab || !!opts.force;
     if (tab !== "listen") stopDialogue();
     AudioCtl.stopClip();
     route.tab = tab;
@@ -1221,14 +1295,14 @@
       buildVocabQueue();
       if (S.vocKind === "colloc" && S.vocPane === "quiz") buildQuizQueue();
     } else if (tab === "listen") {
-      loadDialogueById(S.listenId, false);
+      loadDialogueById(opts.dialogueId || S.listenId, !!opts.autoplay);
     } else if (tab === "speak") {
       S.speakRevealed = false;
       S.speakPicked = null;
     }
     const h = `#${tab}`;
     if (window.location.hash !== h) history.replaceState(null, "", h);
-    render();
+    render(changed);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
@@ -1260,9 +1334,17 @@
     const tabEl = e.target.closest("[data-tab]");
     if (tabEl) { switchTab(tabEl.dataset.tab); return; }
 
+    const jumpListen = e.target.closest("[data-jump-listen]");
+    if (jumpListen) {
+      S.listenPane = "lines";
+      switchTab("listen", { dialogueId: jumpListen.dataset.jumpListen, autoplay: false, force: true });
+      return;
+    }
+
     if (e.target.closest("[data-toggle-theme]")) {
       Store.setTheme(Store.get().theme === "dark" ? "light" : "dark");
-      applyTheme(); render(); return;
+      applyTheme();
+      return;
     }
     if (e.target.closest("[data-open-settings]")) { openSettings(); return; }
 
@@ -1273,7 +1355,7 @@
       S.vocAllMode = false;
       S.vocPane = "list";
       buildVocabQueue();
-      render();
+      render(true);
       return;
     }
 
@@ -1292,6 +1374,7 @@
     if (selEl) {
       S.vocSel = selEl.dataset.vocSel;
       S.vocAllMode = false;
+      if (S.vocPane === "nato" && S.vocSel !== "u03") S.vocPane = "list";
       Store.setActiveUnit(S.vocSel);
       buildVocabQueue();
       if (S.vocKind === "colloc" && S.vocPane === "quiz") buildQuizQueue();
@@ -1416,6 +1499,13 @@
 
     if (e.target.closest("[data-qz-restart]")) { buildQuizQueue(); render(); return; }
 
+    if (e.target.closest("[data-spell-play]")) {
+      const map = Object.fromEntries(DATA.nato.items.map((x) => [x.letter, x]));
+      const chars = S.speller.toUpperCase().replace(/[^A-Z0-9]/g, "").split("");
+      AudioCtl.speakFallback(chars.map((ch) => (map[ch] ? `${ch} as in ${map[ch].word}` : ch)).join(", "));
+      return;
+    }
+
     const mixOpen = e.target.closest("[data-mix-open-kind]");
     if (mixOpen) {
       e.stopPropagation();
@@ -1424,7 +1514,7 @@
       S.vocAllMode = false;
       S.vocPane = "list";
       buildVocabQueue();
-      render();
+      render(true);
       return;
     }
 
@@ -1483,18 +1573,24 @@
       dPlayer.playLine(idx);
       return;
     }
+
+    /* Cycle through EVERY sentence using this term (exact nghe.js behavior) */
     const dTerm = e.target.closest("[data-d-term]");
     if (dTerm && dPlayer) {
-      const term = dTerm.dataset.dTerm.replace(/\.\.\./g, "").trim().toLowerCase();
+      const term = dTerm.dataset.dTerm;
       const d = allDialogues().find((x) => x.id === S.listenId);
-      let idx = d.lines.findIndex((ln) => ln.en.toLowerCase().includes(term));
-      if (idx < 0) idx = d.lines.findIndex((ln) => ln.en.toLowerCase().includes(term.split(" ")[0]));
-      if (idx >= 0) {
-        if (S.listenPane !== "lines") { S.listenPane = "lines"; render(); }
-        dPlayer.playLine(idx);
-      }
+      const hits = termHitIndices(d.lines, term);
+      if (!hits.length) return;
+      const prevPos = S.listenLastHit[term] ?? -1;
+      const nextPos = (prevPos + 1) % hits.length;
+      S.listenLastHit[term] = nextPos;
+      const lineIdx = hits[nextPos];
+      if (S.listenPane !== "lines") { S.listenPane = "lines"; render(); }
+      dPlayer.playLine(lineIdx);
+      if (hits.length > 1) toast(`Câu ${nextPos + 1}/${hits.length} dùng "${term}"`);
       return;
     }
+
     const dQz = e.target.closest("[data-d-quiz]");
     if (dQz) {
       const d = allDialogues().find((x) => x.id === S.listenId);
@@ -1519,13 +1615,30 @@
       dPlayer.playLine(li);
       return;
     }
-    const dFilt = e.target.closest("[data-d-filter]");
-    if (dFilt) { S.listenFilter = dFilt.dataset.dFilter; render(); return; }
+    const dRound = e.target.closest("[data-d-round]");
+    if (dRound) {
+      const rId = Number(dRound.dataset.dRound);
+      if (rId !== S.listenRound) {
+        S.listenRound = rId;
+        const r = (DATA.rounds || []).find((x) => x.id === rId);
+        if (r && r.ids.length && !r.ids.includes(S.listenId)) {
+          S.listenPane = "lines";
+          loadDialogueById(r.ids[0], false);
+        }
+        render(true);
+      }
+      return;
+    }
     const pickD = e.target.closest("[data-pick-dialogue]");
     if (pickD) {
-      S.listenPane = "lines";
-      loadDialogueById(pickD.dataset.pickDialogue, true);
-      render();
+      const targetId = pickD.dataset.pickDialogue;
+      if (targetId === S.listenId && dPlayer) {
+        dPlayer.toggle();
+      } else {
+        S.listenPane = "lines";
+        loadDialogueById(targetId, true);
+        render();
+      }
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
@@ -1599,27 +1712,11 @@
       render();
       return;
     }
-
-    /* Tra nhanh */
-    const lMode = e.target.closest("[data-l-mode]");
-    if (lMode) { S.lookupMode = lMode.dataset.lMode; render(); return; }
-    if (e.target.closest("[data-spell-play]")) {
-      const map = Object.fromEntries(DATA.nato.items.map((x) => [x.letter, x]));
-      const chars = S.speller.toUpperCase().replace(/[^A-Z0-9]/g, "").split("");
-      AudioCtl.speakFallback(chars.map((ch) => (map[ch] ? `${ch} as in ${map[ch].word}` : ch)).join(", "));
-      return;
-    }
   });
 
   document.addEventListener("input", (e) => {
     if (e.target.id === "v-type-input") { S.vocTyped = e.target.value; }
-    else if (e.target.id === "lookup-search") {
-      S.lookupQ = e.target.value;
-      const pos = e.target.selectionStart;
-      render();
-      const el = document.getElementById("lookup-search");
-      if (el) { el.focus(); el.setSelectionRange(pos, pos); }
-    } else if (e.target.id === "speller-input") {
+    else if (e.target.id === "speller-input") {
       S.speller = e.target.value;
       const pos = e.target.selectionStart;
       render();
@@ -1694,9 +1791,14 @@
     });
   });
 
+  window.addEventListener("resize", updateNavSlider);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateNavSlider);
+  }
+
   window.addEventListener("hashchange", () => {
     const h = window.location.hash.replace(/^#/, "");
-    const t = ["vocab", "listen", "speak", "lookup"].includes(h) ? h : "vocab";
+    const t = ["vocab", "listen", "speak"].includes(h) ? h : "vocab";
     if (t !== route.tab) switchTab(t);
   });
 
@@ -1718,8 +1820,8 @@
     buildVocabQueue();
 
     const h = window.location.hash.replace(/^#/, "");
-    const initial = ["vocab", "listen", "speak", "lookup"].includes(h) ? h : "vocab";
-    switchTab(initial);
+    const initial = ["vocab", "listen", "speak"].includes(h) ? h : "vocab";
+    switchTab(initial, { force: true });
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("sw.js").catch(() => {});

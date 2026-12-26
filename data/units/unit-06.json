@@ -257,7 +257,7 @@
       "id": "u06-d1",
       "tag": "Cơ bản · A2",
       "title": "Máy lạnh không mát và thẻ phòng bị lỗi",
-      "context": "Khách xuống quầy báo máy lạnh phòng 504 không mát và thẻ từ mở cửa mãi mới ăn; lễ tân cấp thẻ mới ngay và cử kỹ thuật lên kiểm tra.",
+      "context": "Khách phòng 504 báo máy lạnh thổi khí nóng và thẻ từ chập chờn; luyện lặp các mẫu xin lỗi, cử kỹ thuật và gọi kiểm tra lại.",
       "accent_note": "Lễ tân giọng Mỹ · Khách giọng Anh",
       "voices": {
         "R": "en-US-JennyNeural",
@@ -266,34 +266,40 @@
       "rate": "-8%",
       "focus_terms": ["air conditioning", "not working properly", "apologize for the inconvenience", "send maintenance up", "inspect", "follow up with you"],
       "lines": [
-        {"sp": "G", "en": "Excuse me, I'm in room 504. The air conditioning is not working properly, it's still really warm in there.", "vi": "Xin lỗi, tôi ở phòng 504. Máy lạnh chạy không mát gì cả, trong phòng vẫn rất nóng."},
-        {"sp": "R", "en": "I sincerely apologize for the inconvenience, Mr. Grant. I will send maintenance up to inspect the unit immediately.", "vi": "Em chân thành xin lỗi anh Grant vì sự bất tiện này ạ. Em sẽ cử kỹ thuật lên kiểm tra máy ngay lập tức."},
-        {"sp": "G", "en": "Thanks. Also, my key card only worked on the third try just now.", "vi": "Cảm ơn. Với lại thẻ phòng của tôi nãy phải quẹt tới lần thứ ba mới mở được."},
-        {"sp": "R", "en": "Let me reissue a fresh key card for you right now. Sometimes keeping it next to a phone can demagnetize it. Here is your new card.", "vi": "Để em cấp lại ngay một thẻ phòng mới cho anh ạ. Đôi khi để thẻ sát điện thoại có thể làm mất từ. Em gửi anh thẻ mới đây ạ."},
-        {"sp": "G", "en": "Oh, good to know! How long will the technician take?", "vi": "À, giờ mới biết đấy! Kỹ thuật viên lên mất khoảng bao lâu?"},
-        {"sp": "R", "en": "He'll be at your door within ten minutes. If the air conditioning can't be fixed quickly, we will move you to another room right away. I'll also follow up with you in fifteen minutes to make sure it's cool and comfortable.", "vi": "Anh ấy sẽ có mặt trước cửa phòng mình trong vòng 10 phút ạ. Nếu không sửa nhanh được, bên em sẽ chuyển phòng cho anh ngay. Sau 15 phút em sẽ gọi kiểm tra lại để chắc chắn phòng đã mát mẻ thoải mái nhé."}
+        {"sp": "G", "en": "Excuse me, I'm in room 504. The air conditioning is not working properly, and it's still really warm in there.", "vi": "Xin lỗi, tôi ở phòng 504. Máy lạnh hoạt động không ổn, trong phòng vẫn rất nóng."},
+        {"sp": "R", "en": "I sincerely apologize for the inconvenience, Mr. Grant. Let me send maintenance up to inspect the unit right away.", "vi": "Em chân thành xin lỗi anh Grant vì sự bất tiện này ạ. Để em cử kỹ thuật lên kiểm tra máy ngay lập tức."},
+        {"sp": "G", "en": "Thank you. I lowered the temperature to 20 degrees an hour ago, yet the air conditioning only blows warm air.", "vi": "Cảm ơn. Tôi đã hạ xuống 20 độ từ một tiếng trước mà máy lạnh chỉ thổi ra gió ấm thôi."},
+        {"sp": "R", "en": "I understand how uncomfortable that feels. Our technician will inspect the cooling filter and thermostat within ten minutes.", "vi": "Em hiểu cảm giác khó chịu đó ạ. Kỹ thuật viên sẽ lên kiểm tra lưới lọc và bộ chỉnh nhiệt trong vòng 10 phút."},
+        {"sp": "G", "en": "Also, my room key card is not working properly either. It only opened the door on the third try.", "vi": "Với lại thẻ phòng của tôi cũng hoạt động chập chờn. Nãy phải quẹt tới lần thứ ba mới mở được cửa."},
+        {"sp": "R", "en": "Let me reissue a fresh key card for you right now. Sometimes keeping it next to a phone can demagnetize the chip.", "vi": "Để em cấp lại thẻ mới ngay cho anh ạ. Đôi khi để thẻ sát điện thoại có thể làm mất từ chip."},
+        {"sp": "G", "en": "Oh, I did keep it in the same pocket as my phone! That explains it.", "vi": "À, tôi có để chung túi với điện thoại thật! Thảo nào."},
+        {"sp": "R", "en": "Here is your new card, Mr. Grant. Again, I apologize for the inconvenience with both the card and the room temperature.", "vi": "Em gửi anh thẻ mới đây ạ anh Grant. Một lần nữa em xin lỗi vì sự bất tiện của cả thẻ phòng lẫn nhiệt độ phòng."},
+        {"sp": "G", "en": "No worries. What happens if the technician can't fix it quickly?", "vi": "Không sao đâu. Lỡ kỹ thuật không sửa nhanh được thì sao nhỉ?"},
+        {"sp": "R", "en": "If the problem continues after we send maintenance up, we will move you to a freshly cooled room immediately. I will follow up with you in fifteen minutes.", "vi": "Nếu sau khi kỹ thuật lên kiểm tra mà máy vẫn chưa ổn, bên em sẽ chuyển anh sang phòng mát khác ngay lập tức. Sau 15 phút em sẽ liên hệ kiểm tra lại với anh ạ."},
+        {"sp": "G", "en": "That sounds very reassuring. Should I wait in the room or grab a coffee?", "vi": "Nghe vậy yên tâm quá. Tôi nên đợi trên phòng hay đi uống ly cà phê?"},
+        {"sp": "R", "en": "Feel free to enjoy a complimentary coffee in the lobby while we fix it, and I will personally follow up with you as soon as the technician finishes.", "vi": "Anh cứ thoải mái dùng cà phê miễn phí ở sảnh trong lúc kỹ thuật sửa nhé, xong việc em sẽ trực tiếp báo lại anh ngay ạ."}
       ],
       "quiz": [
         {
           "q": "Khách phòng 504 gặp hai vấn đề gì?",
-          "options": ["Phòng ồn và mất Wi-Fi", "Máy lạnh không mát và thẻ từ bị chập chờn", "Bồn rửa rỉ nước và hết khăn", "Sai loại giường và thiếu gối"],
+          "options": ["Phòng ồn và mất Wi-Fi", "Máy lạnh chỉ thổi gió ấm và thẻ từ quẹt chập chờn", "Bồn rửa rỉ nước và hết khăn", "Sai loại giường và thiếu gối"],
           "ans": 1,
           "line_idx": 0,
-          "explain": "Khách báo máy lạnh không mát (dòng 1) và thẻ phòng phải quẹt 3 lần mới mở (dòng 3)."
+          "explain": "Khách báo máy lạnh không mát (dòng 1, 3) và thẻ phòng quẹt tới lần thứ 3 mới mở (dòng 5)."
         },
         {
           "q": "Theo lễ tân, vì sao thẻ từ đôi khi bị lỗi?",
-          "options": ["Do quẹt quá mạnh", "Do để sát điện thoại làm mất từ", "Do hết pin cửa", "Do hết hạn thuê phòng"],
-          "ans": 1,
-          "line_idx": 3,
-          "explain": "Lễ tân giải thích nhẹ nhàng 'keeping it next to a phone can demagnetize it'."
-        },
-        {
-          "q": "Lễ tân cam kết phương án dự phòng gì nếu kỹ thuật không sửa nhanh được?",
-          "options": ["Đem quạt máy lên", "Chuyển khách sang phòng khác ngay lập tức", "Hoàn tiền 100%", "Đợi sang ngày mai"],
+          "options": ["Do quẹt quá mạnh", "Do để chung túi sát điện thoại làm mất từ", "Do hết pin cửa", "Do hết hạn thuê phòng"],
           "ans": 1,
           "line_idx": 5,
-          "explain": "Lễ tân nói 'If the air conditioning can't be fixed quickly, we will move you to another room right away'."
+          "explain": "Lễ tân giải thích nhẹ nhàng 'keeping it next to a phone can demagnetize the chip'."
+        },
+        {
+          "q": "Lễ tân cam kết làm gì sau 15 phút và phương án dự phòng là gì?",
+          "options": ["Đem quạt máy lên", "Liên hệ kiểm tra lại và chuyển khách sang phòng mát khác ngay nếu không sửa nhanh được", "Hoàn tiền 100%", "Đợi sang ngày mai"],
+          "ans": 1,
+          "line_idx": 9,
+          "explain": "Lễ tân cam kết chuyển phòng mát ngay lập tức và 'follow up with you in fifteen minutes'."
         }
       ]
     },
@@ -301,7 +307,7 @@
       "id": "u06-d2",
       "tag": "Thực chiến · B1",
       "title": "Khách bức xúc vì phòng quá ồn và bồn rửa rỉ nước lúc nửa đêm",
-      "context": "Khách bực bội vì phòng cạnh thang máy quá ồn lại thêm bồn rửa rò nước; lễ tân dùng trọn 4 bước LAST để đổi phòng và bù đắp khéo léo.",
+      "context": "Khách bực bội vì phòng sát thang máy ồn và bồn rửa rỉ nước; áp dụng trọn 4 bước LAST và lặp tự nhiên các cụm xử lý sự cố.",
       "accent_note": "Lễ tân giọng Mỹ · Khách giọng Anh",
       "voices": {
         "R": "en-US-AndrewNeural",
@@ -310,34 +316,40 @@
       "rate": "+0%",
       "focus_terms": ["noisy", "leak", "take care of it right away", "relocate", "make it up to you", "bring it to our attention"],
       "lines": [
-        {"sp": "G", "en": "I'm sorry to sound upset, but I really can't sleep in room 302. It's right next to the elevator so it's constantly noisy, and there's a leak dripping under the bathroom sink!", "vi": "Xin lỗi nếu tôi hơi gắt, nhưng tôi thực sự không ngủ nổi ở phòng 302. Phòng ngay sát thang máy nên ồn liên tục, lại còn có chỗ rỉ nước nhỏ giọt dưới bồn rửa mặt nữa!"},
-        {"sp": "R", "en": "Ms. Evans, I completely understand your frustration, and I sincerely apologize for both the noise and the leak. You should never have to deal with that, especially at this hour.", "vi": "Chị Evans ơi, em hoàn toàn hiểu cảm giác khó chịu của chị và chân thành xin lỗi vì cả tiếng ồn lẫn chỗ rò nước. Chị không đáng phải chịu cảnh này, nhất là vào giờ này ạ."},
-        {"sp": "G", "en": "I have an important presentation at 8 AM. I just need a quiet room where I can get some rest.", "vi": "Sáng mai 8 giờ tôi có bài thuyết trình quan trọng. Tôi chỉ cần một phòng yên tĩnh để chợp mắt thôi."},
-        {"sp": "R", "en": "We will take care of it right away. I have a quiet deluxe room available on the twelfth floor, far from the elevators. I've already asked our bellboy to help relocate your bags in just two minutes.", "vi": "Bên em xử lý ngay cho chị ạ. Em đang có sẵn một phòng Deluxe yên tĩnh ở tầng 12, rất xa thang máy. Em đã gọi nhân viên hành lý hỗ trợ chuyển đồ cho chị ngay trong hai phút tới."},
-        {"sp": "G", "en": "Oh, moving to floor 12 would be a huge relief. Thank you.", "vi": "Ồ, chuyển lên tầng 12 được thì nhẹ nhõm quá. Cảm ơn bạn."},
-        {"sp": "R", "en": "And to make it up to you, we'd like to offer complimentary breakfast and a late check-out until 2 PM tomorrow. Thank you for bringing this to our attention so we could fix it tonight.", "vi": "Để bù đắp cho chị, bên em xin tặng bữa sáng miễn phí và hỗ trợ trả phòng trễ tới 2 giờ chiều mai ạ. Cảm ơn chị đã báo sớm để bên em khắc phục ngay trong đêm nay."}
+        {"sp": "G", "en": "I'm sorry to sound upset, but I really can't sleep in room 302. It's right next to the elevator so it's constantly noisy.", "vi": "Xin lỗi nếu tôi hơi gắt, nhưng tôi thực sự không ngủ nổi ở phòng 302. Phòng ngay sát thang máy nên ồn liên tục."},
+        {"sp": "R", "en": "Ms. Evans, I completely understand your frustration, and I sincerely apologize that the room is noisy at this hour.", "vi": "Chị Evans ơi, em hoàn toàn hiểu cảm giác khó chịu của chị và chân thành xin lỗi vì phòng bị ồn vào giờ này ạ."},
+        {"sp": "G", "en": "Not only that, there's a leak dripping under the bathroom sink, and the floor mat is already soaked.", "vi": "Chưa hết đâu, dưới bồn rửa mặt còn có chỗ rỉ nước nhỏ giọt làm ướt sũng tấm thảm sàn rồi."},
+        {"sp": "R", "en": "You should never have to deal with a leak or elevator noise. Please leave it with me; we will take care of it right away.", "vi": "Chị không đáng phải chịu cảnh rỉ nước hay tiếng thang máy như vậy ạ. Chị cứ để em lo, bên em sẽ xử lý ngay lập tức."},
+        {"sp": "G", "en": "I have an important presentation at 8 AM tomorrow. I just need a quiet place to get some rest.", "vi": "Sáng mai 8 giờ tôi có bài thuyết trình quan trọng. Tôi chỉ cần một chỗ yên tĩnh để chợp mắt thôi."},
+        {"sp": "R", "en": "I really appreciate that you took a moment to bring it to our attention tonight. I have a quiet deluxe room open on the twelfth floor, far from the elevators. May I relocate you there now?", "vi": "Em rất cảm ơn chị đã báo sớm vấn đề này cho khách sạn tối nay. Em có sẵn phòng Deluxe yên tĩnh ở tầng 12, rất xa thang máy. Em chuyển chị lên đó ngay nhé?"},
+        {"sp": "G", "en": "Moving up to floor 12 would be a huge relief. Will someone help me carry my bags?", "vi": "Chuyển lên tầng 12 thì nhẹ nhõm quá. Có ai giúp tôi mang hành lý lên không?"},
+        {"sp": "R", "en": "Absolutely, our bellboy is ready to help relocate your luggage in two minutes, and I'll send maintenance to fix the leak once you've moved.", "vi": "Dạ có ngay ạ, nhân viên hành lý sẽ giúp chuyển đồ cho chị trong hai phút tới, và em sẽ báo kỹ thuật xử lý chỗ rỉ nước ngay sau khi chị sang phòng mới."},
+        {"sp": "G", "en": "Thank you, I really appreciate how quickly you're handling this.", "vi": "Cảm ơn bạn, tôi rất đánh giá cao cách bạn xử lý nhanh gọn như vậy."},
+        {"sp": "R", "en": "We want to take care of it right away so you sleep well. To make it up to you, we'd like to offer complimentary breakfast and late check-out until 2 PM tomorrow.", "vi": "Bên em muốn xử lý xong xuôi ngay để chị ngủ ngon giấc ạ. Để bù đắp cho chị, bên em xin tặng bữa sáng miễn phí và hỗ trợ trả phòng trễ tới 2 giờ chiều mai."},
+        {"sp": "G", "en": "That's very generous of you. I really didn't expect that.", "vi": "Bạn chu đáo quá. Tôi thật sự không ngờ được hỗ trợ như vậy."},
+        {"sp": "R", "en": "We truly want to make it up to you after a rough start, Ms. Evans. Please always bring it to our attention if anything else feels less than comfortable.", "vi": "Bên em thật lòng muốn bù đắp cho chị sau khởi đầu chưa trọn vẹn ạ chị Evans. Nếu có bất kỳ điều gì chưa thoải mái, chị cứ báo cho bên em biết ngay nhé."}
       ],
       "quiz": [
         {
           "q": "Vì sao chị Evans đặc biệt căng thẳng khi không ngủ được?",
           "options": ["Chị có chuyến bay lúc 5 giờ sáng", "Chị có bài thuyết trình quan trọng lúc 8 giờ sáng", "Con chị bị ốm", "Chị vừa mất hành lý"],
           "ans": 1,
-          "line_idx": 2,
-          "explain": "Chị nói 'I have an important presentation at 8 AM'."
+          "line_idx": 4,
+          "explain": "Chị nói 'I have an important presentation at 8 AM tomorrow'."
         },
         {
           "q": "Lễ tân xử lý bằng cách chuyển chị Evans lên đâu?",
           "options": ["Phòng khác ở cùng tầng 3", "Phòng Deluxe yên tĩnh ở tầng 12, xa thang máy", "Sang khách sạn đối tác", "Giữ nguyên phòng và tặng nút bịt tai"],
           "ans": 1,
-          "line_idx": 3,
-          "explain": "Lễ tân chuyển sang 'a quiet deluxe room on the twelfth floor, far from the elevators'."
+          "line_idx": 5,
+          "explain": "Lễ tân chuyển sang 'a quiet deluxe room open on the twelfth floor, far from the elevators'."
         },
         {
           "q": "Khách sạn tặng thêm gì để bù đắp cho sự cố?",
           "options": ["Giảm 50% tiền phòng", "Bữa sáng miễn phí và trả phòng trễ đến 2 giờ chiều", "Voucher spa 1 tiếng", "Xe đưa sân bay miễn phí"],
           "ans": 1,
-          "line_idx": 5,
-          "explain": "Lễ tân nói 'offer complimentary breakfast and a late check-out until 2 PM tomorrow'."
+          "line_idx": 9,
+          "explain": "Lễ tân nói 'offer complimentary breakfast and late check-out until 2 PM tomorrow'."
         }
       ]
     }

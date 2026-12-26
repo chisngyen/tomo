@@ -256,52 +256,57 @@
     {
       "id": "u04-d1",
       "tag": "Cơ bản · A2",
-      "title": "Khách hỏi giờ ăn sáng, hồ bơi và phòng gym",
-      "context": "Khách mới nhận phòng xuống quầy hỏi các tiện ích có sẵn trong khách sạn và có cần mang khăn từ phòng lên hồ bơi không.",
+      "title": "Hỏi giờ ăn sáng, hồ bơi tầng thượng và phòng gym",
+      "context": "Khách xuống quầy hỏi tiện ích trong khách sạn; lặp tự nhiên tầng lửng, hồ bơi tầng thượng, phòng gym, khăn bơi và cách chỉ hướng tầng.",
       "accent_note": "Lễ tân giọng Mỹ · Khách giọng Úc",
       "voices": {
         "R": "en-US-JennyNeural",
         "G": "en-AU-WilliamNeural"
       },
       "rate": "-8%",
-      "focus_terms": ["mezzanine", "buffet", "rooftop", "open from ... to ...", "towel", "fitness center", "on the second floor"],
+      "focus_terms": ["mezzanine", "buffet", "rooftop", "fitness center", "towel", "on the second floor"],
       "lines": [
-        {"sp": "G", "en": "Hi! I forgot to ask at check-in. Where is the breakfast buffet tomorrow morning?", "vi": "Chào bạn! Lúc check-in tôi quên hỏi. Sáng mai bữa sáng buffet ăn ở đâu nhỉ?"},
-        {"sp": "R", "en": "No problem at all. Breakfast is served on the mezzanine floor from 6:30 to 10 AM. Just press M in the elevator.", "vi": "Không sao đâu ạ. Bữa sáng phục vụ ở tầng lửng từ 6:30 đến 10 giờ sáng. Anh bấm nút M trong thang máy nhé."},
-        {"sp": "G", "en": "Great. And what about the swimming pool and the gym?", "vi": "Tuyệt. Thế còn hồ bơi với phòng gym thì sao?"},
-        {"sp": "R", "en": "The pool is on the rooftop, floor 15, and it's open from 6 AM to 9 PM. The fitness center is on the second floor and is open 24 hours with your room key card.", "vi": "Hồ bơi ở tầng thượng, tầng 15, mở cửa từ 6 giờ sáng đến 9 giờ tối ạ. Phòng gym nằm ở tầng 2 và mở 24 giờ, anh quẹt thẻ phòng để vào nhé."},
-        {"sp": "G", "en": "Should I bring a towel from my room when I go swimming?", "vi": "Đi bơi tôi có cần mang khăn từ phòng lên không?"},
-        {"sp": "R", "en": "No need, sir. Fresh pool towels are provided complimentary right next to the pool deck.", "vi": "Không cần đâu anh. Khăn hồ bơi sạch có sẵn miễn phí ngay cạnh khu vực hồ bơi ạ."}
+        {"sp": "G", "en": "Hi! I forgot to ask at check-in. Where do you serve the breakfast buffet tomorrow morning?", "vi": "Chào bạn! Lúc nhận phòng tôi quên hỏi. Sáng mai bữa sáng tự chọn phục vụ ở đâu nhỉ?"},
+        {"sp": "R", "en": "No problem at all, sir. The breakfast buffet is on the mezzanine floor from 6:30 to 10 AM. Just press M in the elevator.", "vi": "Không sao đâu ạ anh. Bữa sáng buffet ở tầng lửng từ 6:30 đến 10 giờ sáng. Anh chỉ cần bấm nút M trong thang máy."},
+        {"sp": "G", "en": "Mezzanine, button M, got it! Does the buffet have Vietnamese dishes too?", "vi": "Tầng lửng, nút M, tôi nhớ rồi! Bữa sáng tự chọn có món Việt không bạn?"},
+        {"sp": "R", "en": "Yes, we have fresh pho and banh mi alongside Western options. And on the second floor, right above the mezzanine, you will find our fitness center.", "vi": "Dạ có, bên em có phở nóng và bánh mì cùng các món Âu ạ. Còn ngay tầng 2 phía trên tầng lửng là phòng tập gym."},
+        {"sp": "G", "en": "Nice! What are the hours for the fitness center on the second floor?", "vi": "Hay quá! Phòng gym ở tầng 2 mở cửa mấy giờ?"},
+        {"sp": "R", "en": "The fitness center is open 24 hours. Just tap your room key card at the glass door.", "vi": "Phòng gym mở cửa 24 giờ ạ. Anh chỉ cần chạm thẻ phòng vào cửa kính."},
+        {"sp": "G", "en": "And what about the swimming pool? I saw photos of a rooftop pool online.", "vi": "Thế còn hồ bơi thì sao? Tôi thấy ảnh hồ bơi sân thượng trên mạng đẹp lắm."},
+        {"sp": "R", "en": "Yes, our pool and sky bar are on the rooftop, floor 15. Turn left out of the elevator, and it's open from 6 AM to 9 PM.", "vi": "Dạ đúng, hồ bơi và sky bar nằm trên tầng thượng, tầng 15 ạ. Ra khỏi thang máy rẽ trái, mở cửa từ 6 giờ sáng đến 9 giờ tối."},
+        {"sp": "G", "en": "Should I bring a bath towel up to the rooftop from my room?", "vi": "Tôi có cần mang khăn tắm từ phòng lên tầng thượng không?"},
+        {"sp": "R", "en": "No need at all. We provide a fresh pool towel complimentary right beside the deck.", "vi": "Không cần đâu ạ. Bên em để sẵn khăn hồ bơi sạch miễn phí ngay cạnh sàn bơi."},
+        {"sp": "G", "en": "Brilliant. I'll head up for a quick swim before dinner. Thanks!", "vi": "Tuyệt vời. Tôi sẽ lên bơi một chút trước bữa tối. Cảm ơn bạn nhé!"}
       ],
       "quiz": [
         {
-          "q": "Khách bấm nút nào trong thang máy để đi ăn sáng?",
-          "options": ["Nút 1", "Nút 2", "Nút M (tầng lửng)", "Nút 15"],
-          "ans": 2,
+          "q": "Bữa sáng buffet phục vụ ở tầng nào và bấm nút nào trong thang máy?",
+          "options": ["Tầng 2, nút 2", "Tầng lửng (mezzanine), nút M", "Tầng thượng, nút 15", "Sảnh trệt, nút G"],
+          "ans": 1,
           "line_idx": 1,
-          "explain": "Lễ tân nói 'on the mezzanine floor; just press M in the elevator'."
+          "explain": "Lễ tân nói 'on the mezzanine floor... Just press M in the elevator'."
         },
         {
-          "q": "Phòng gym mở cửa trong khung giờ nào?",
-          "options": ["6 giờ sáng đến 9 giờ tối", "6:30 đến 10 giờ sáng", "Mở 24 giờ (quẹt thẻ phòng)", "9 giờ sáng đến 9 giờ tối"],
-          "ans": 2,
-          "line_idx": 3,
-          "explain": "Lễ tân nói 'The fitness center is on the second floor and is open 24 hours with your room key card'."
+          "q": "Phòng gym (fitness center) nằm ở tầng mấy và mở cửa mấy giờ?",
+          "options": ["Tầng lửng, 6h-21h", "Tầng 2, mở 24 giờ", "Tầng 15, mở 24 giờ", "Tầng 2, 6h30-10h"],
+          "ans": 1,
+          "line_idx": 5,
+          "explain": "Phòng gym nằm 'on the second floor' và 'open 24 hours'."
         },
         {
           "q": "Khách có cần mang khăn tắm từ phòng lên hồ bơi không?",
-          "options": ["Có, phải tự mang", "Không, có khăn hồ bơi miễn phí ngay tại đó", "Phải thuê 2 đô", "Phải xin ở quầy lễ tân"],
+          "options": ["Có, tự mang theo", "Không, có khăn hồ bơi sạch miễn phí ngay tại đó", "Phải thuê ở quầy lễ tân", "Chỉ miễn phí cho phòng Suite"],
           "ans": 1,
-          "line_idx": 5,
-          "explain": "Lễ tân đáp 'No need, sir. Fresh pool towels are provided complimentary right next to the pool deck'."
+          "line_idx": 9,
+          "explain": "Lễ tân báo 'No need at all. We provide a fresh pool towel complimentary right beside the deck'."
         }
       ]
     },
     {
       "id": "u04-d2",
       "tag": "Thực chiến · B1",
-      "title": "Chỉ đường ra cây ATM, quán phở ngon và cách gọi taxi",
-      "context": "Khách lần đầu tới Việt Nam hỏi chỗ rút tiền mặt, quán ăn địa phương gần đây và hãng taxi uy tín.",
+      "title": "Chỉ đường đổi tiền, quán phở gần đây và cách đặt xe",
+      "context": "Khách hỏi chỗ đổi ngoại tệ, cây ATM và quán ăn địa phương gần khách sạn; lặp 2 lần các cụm chỉ đường thực tế.",
       "accent_note": "Lễ tân giọng Mỹ · Khách giọng Anh",
       "voices": {
         "R": "en-US-AndrewNeural",
@@ -310,34 +315,39 @@
       "rate": "+0%",
       "focus_terms": ["currency exchange", "around the corner", "across the street", "within walking distance", "grab a bite", "block"],
       "lines": [
-        {"sp": "G", "en": "Excuse me, could you recommend a good place nearby to exchange currency or find an ATM?", "vi": "Xin lỗi, bạn có thể chỉ giúp chỗ đổi tiền hoặc cây ATM uy tín gần đây không?"},
-        {"sp": "R", "en": "Of course! We can exchange US dollars and Euros right here at the front desk. If you prefer an ATM, there is a bank branch just around the corner on your left, about a two-minute walk.", "vi": "Dạ tất nhiên! Bên em có đổi đô Mỹ và Euro ngay tại quầy lễ tân ạ. Nếu chị muốn rút ATM, có chi nhánh ngân hàng ngay góc rẽ bên tay trái, đi bộ khoảng 2 phút thôi."},
-        {"sp": "G", "en": "Perfect, I'll use the ATM first. Also, where can I grab a bite of authentic local pho within walking distance?", "vi": "Tuyệt, tôi sẽ ra ATM trước. Tiện thể, gần đây có quán phở chuẩn vị địa phương nào đi bộ tới được không?"},
-        {"sp": "R", "en": "There is a very popular family-run pho shop just two blocks down, directly across the street from the park. Let me mark it on a map for you.", "vi": "Có một quán phở gia truyền rất đông khách cách đây đúng hai đoạn phố, ngay bên kia đường đối diện công viên ạ. Để em đánh dấu trên bản đồ cho chị nhé."},
-        {"sp": "G", "en": "Lovely! And if I go farther later tonight, what's the safest way to get a taxi?", "vi": "Dễ thương quá! Còn tối nay nếu tôi đi xa hơn thì bắt taxi cách nào an toàn nhất?"},
-        {"sp": "R", "en": "You can use the Grab app, or just ask us at the desk to call a metered Mai Linh or Vinasun taxi for you. I'll also write our hotel address on a card so you can show the driver on your way back.", "vi": "Chị có thể dùng ứng dụng Grab, hoặc nhờ quầy gọi giúp taxi đồng hồ của Mai Linh hay Vinasun ạ. Em cũng gửi chị danh thiếp ghi địa chỉ khách sạn để lúc về đưa tài xế xem cho tiện nhé."}
+        {"sp": "G", "en": "Excuse me, is there a safe place nearby for currency exchange, or an ATM?", "vi": "Xin lỗi, gần đây có chỗ nào đổi ngoại tệ uy tín hoặc cây ATM không bạn?"},
+        {"sp": "R", "en": "We actually offer currency exchange for dollars and euros right here at the front desk. Or if you want an ATM, there's a bank just around the corner on your left.", "vi": "Bên em có dịch vụ đổi ngoại tệ đô Mỹ và euro ngay tại quầy lễ tân ạ. Còn nếu chị muốn rút ATM, có ngân hàng ngay góc rẽ bên tay trái."},
+        {"sp": "G", "en": "Oh, convenient! Is the currency exchange rate here similar to the bank around the corner?", "vi": "Ồ tiện quá! Tỷ giá đổi tiền ở quầy có tương đương ngân hàng ngay góc rẽ không?"},
+        {"sp": "R", "en": "Very close, and zero commission here for small amounts. For larger withdrawals, the ATM is only two minutes away.", "vi": "Rất sát ạ, đổi ít ở đây không mất phí hoa hồng. Còn rút số tiền lớn thì ra ATM chỉ mất 2 phút đi bộ."},
+        {"sp": "G", "en": "Great, I'll exchange a bit now. Also, where can I grab a bite of local pho within walking distance?", "vi": "Tốt quá, để tôi đổi một ít luôn. À, quanh đây đi bộ được có chỗ nào ăn nhẹ bát phở địa phương ngon không?"},
+        {"sp": "R", "en": "Definitely! Walk straight down two blocks, and there is a famous family-run pho shop directly across the street from the park.", "vi": "Có chứ ạ! Chị đi thẳng xuống hai đoạn phố, có quán phở gia truyền rất nổi tiếng ngay bên kia đường đối diện công viên."},
+        {"sp": "G", "en": "Just two blocks down and across the street from the park? That's easily within walking distance!", "vi": "Chỉ cách hai đoạn phố và ngay bên kia đường đối diện công viên thôi à? Thế thì đi bộ quá khỏe rồi!"},
+        {"sp": "R", "en": "Yes, about five minutes on foot. There's also a great coffee shop one block past it if you want to grab a bite of pastry afterward.", "vi": "Dạ đúng, đi bộ chừng 5 phút ạ. Đi quá thêm một đoạn phố nữa còn có quán cà phê bánh ngọt rất ngon nếu lát chị muốn ăn thêm."},
+        {"sp": "G", "en": "Lovely! And if I visit District 3 tonight, should I take a taxi?", "vi": "Tuyệt quá! Thế tối nay nếu tôi sang Quận 3 chơi thì nên đi taxi à?"},
+        {"sp": "R", "en": "You can use Grab, or ask us to call a metered Mai Linh taxi. Let me hand you our hotel card so you can show the driver our address on the way back.", "vi": "Chị dùng Grab hoặc nhờ quầy gọi taxi đồng hồ Mai Linh ạ. Để em gửi danh thiếp khách sạn để lúc về chị đưa bác tài xem địa chỉ nhé."},
+        {"sp": "G", "en": "You've been so helpful. Thank you!", "vi": "Bạn chu đáo quá. Cảm ơn nhiều nhé!"}
       ],
       "quiz": [
         {
           "q": "Cây ATM gần nhất nằm ở đâu?",
-          "options": ["Trong tầng hầm khách sạn", "Ngay góc rẽ bên trái, đi bộ khoảng 2 phút", "Cách 2 đoạn phố đối diện công viên", "Bên kia đường đối diện sảnh"],
+          "options": ["Ngay bên kia đường đối diện sảnh", "Ngay góc rẽ bên trái, đi bộ khoảng 2 phút", "Cách 2 đoạn phố cạnh công viên", "Trên tầng lửng"],
           "ans": 1,
           "line_idx": 1,
-          "explain": "Lễ tân chỉ 'just around the corner on your left, about a two-minute walk'."
+          "explain": "Lễ tân chỉ 'a bank just around the corner on your left', 'only two minutes away'."
         },
         {
-          "q": "Quán phở mà lễ tân giới thiệu nằm ở vị trí nào?",
-          "options": ["Ngay cạnh cửa sảnh", "Cách 2 đoạn phố, đối diện công viên", "Trên tầng lửng khách sạn", "Phải đi taxi mới tới được"],
-          "ans": 1,
-          "line_idx": 3,
-          "explain": "Lễ tân nói 'two blocks down, directly across the street from the park'."
-        },
-        {
-          "q": "Lễ tân chu đáo đưa thêm món gì để khách dễ quay về khách sạn?",
-          "options": ["Số điện thoại cá nhân", "Danh thiếp có ghi địa chỉ khách sạn", "Phiếu giảm giá taxi", "Bản đồ xe buýt"],
+          "q": "Quán phở mà lễ tân giới thiệu nằm cách bao xa?",
+          "options": ["Ngay góc rẽ", "Đi thẳng 2 đoạn phố, bên kia đường đối diện công viên", "Phải đi Grab mới tới", "Cách 5 đoạn phố"],
           "ans": 1,
           "line_idx": 5,
-          "explain": "Lễ tân nói 'write our hotel address on a card so you can show the driver on your way back'."
+          "explain": "Lễ tân hướng dẫn 'Walk straight down two blocks... directly across the street from the park'."
+        },
+        {
+          "q": "Quán cà phê bánh ngọt nằm cách quán phở bao xa?",
+          "options": ["Ngay cạnh cửa sảnh", "Quá thêm 1 đoạn phố (one block past it)", "Trong công viên", "Ở Quận 3"],
+          "ans": 1,
+          "line_idx": 7,
+          "explain": "Lễ tân nói 'a great coffee shop one block past it'."
         }
       ]
     }

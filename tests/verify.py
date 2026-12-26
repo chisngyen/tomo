@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end verification and desktop/mobile screenshots for Obsidian-style Front Desk English."""
+"""End-to-end verification and desktop/mobile screenshots for Front Desk English v4 (3 tabs, illustrations, 4-episode rounds)."""
 
 from __future__ import annotations
 
@@ -50,6 +50,14 @@ def assert_no_overflow(page, label: str) -> None:
         raise AssertionError(f"Horizontal overflow at {label}: {info}")
 
 
+def assert_images_loaded(page, label: str) -> None:
+    broken = page.evaluate(
+        "() => Array.from(document.querySelectorAll('img')).filter(i => !i.complete || i.naturalWidth === 0).map(i => i.src)"
+    )
+    if broken:
+        raise AssertionError(f"Broken images at {label}: {broken}")
+
+
 def main() -> int:
     res = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_site.py")], check=False)
     if res.returncode != 0:
@@ -78,34 +86,63 @@ def main() -> int:
                 else None,
             )
 
-            # 1. Từ vựng -> Từ cốt lõi (flip, grade, check off-tick)
+            # 1. Từ vựng -> verify exact 3 tabs + gliding slider + 4x2 illustrated unit grid
             page.goto(base_url, wait_until="networkidle")
             page.wait_for_selector(".ak-stage")
+            nav_count = page.locator(".ng-nav .ng-ntab").count()
+            assert nav_count == 3, f"Expected 3 nav tabs, got {nav_count}"
             page.click("[data-v-flip]")
             page.wait_for_selector(".ak-ans")
+            page.wait_for_timeout(320)
             assert_no_overflow(page, "desktop-vocab")
+            assert_images_loaded(page, "desktop-vocab")
             page.screenshot(path=str(SHOTS / "desktop-01-vocab.png"))
             page.click('[data-v-grade="1"]')
             page.locator('.rt-head [data-toggle-set-done="u01"]').click()
 
-            # 2. Collocation + Điền từ trong khung phải
+            # Check contextual NATO inside Unit 3
+            page.locator('[data-voc-sel="u03"]').click()
+            page.click('[data-voc-pane="nato"]')
+            page.wait_for_selector(".nato-grid")
+
+            # 2. Collocation + Điền từ
             page.click('[data-voc-kind="colloc"]')
             page.click('[data-voc-pane="quiz"]')
             page.wait_for_selector(".rt-qz")
+            page.wait_for_timeout(280)
             assert_no_overflow(page, "desktop-colloc")
             page.screenshot(path=str(SHOTS / "desktop-02-colloc.png"))
 
-            # 3. Ôn tổng hợp (14-day chart + 3-tier bar)
+            # 3. Ôn tổng hợp
             page.click('[data-voc-kind="mix"]')
             page.wait_for_selector(".rt-plan")
+            page.wait_for_timeout(280)
             assert_no_overflow(page, "desktop-mix")
             page.screenshot(path=str(SHOTS / "desktop-03-mix.png"))
 
-            # 4. Luyện nghe (Apple Podcasts layout)
+            # 4. Luyện nghe (4 episodes in Đợt 1, Vietnamese hidden by default, cover + avatars loaded)
             page.locator('.ng-nav [data-tab="listen"]').click()
             page.wait_for_selector("#ng-box")
+            page.wait_for_timeout(350)
+            card_count = page.locator(".ld-cards .ng-card").count()
+            assert card_count == 4, f"Expected 4 episode cards per round, got {card_count}"
+            vi_count_default = page.locator(".ng-vi").count()
+            assert vi_count_default == 0, f"Expected Vietnamese translation OFF by default, got {vi_count_default}"
             assert_no_overflow(page, "desktop-listen")
+            assert_images_loaded(page, "desktop-listen")
             page.screenshot(path=str(SHOTS / "desktop-04-listen.png"))
+            page.screenshot(path=str(SHOTS / "desktop-04-listen-full.png"), full_page=True)
+
+            # Cycle word chip & toggle Dịch & switch to Đợt 2
+            page.locator(".ng-w").first.click()
+            page.wait_for_timeout(150)
+            page.click('[data-d-vi="1"]')
+            assert page.locator(".ng-vi").count() > 0, "Expected Vietnamese translation after clicking Dịch"
+            page.click('[data-d-round="2"]')
+            page.wait_for_timeout(320)
+            assert page.locator(".ld-cards .ng-card").count() == 4, "Expected 4 cards in Đợt 2"
+            assert_images_loaded(page, "desktop-listen-round2")
+
             page.click('[data-d-pane="quiz"]')
             page.click('[data-d-quiz="0"][data-d-opt="1"]')
             page.wait_for_selector(".ng-qex")
@@ -115,22 +152,19 @@ def main() -> int:
             page.wait_for_selector(".sp-guest")
             page.click("[data-sp-reveal]")
             page.wait_for_selector(".sp-compare")
+            page.wait_for_timeout(300)
             assert_no_overflow(page, "desktop-speak")
+            assert_images_loaded(page, "desktop-speak")
             page.screenshot(path=str(SHOTS / "desktop-05-speak.png"))
 
-            # 6. Tra nhanh + NATO
-            page.locator('.ng-nav [data-tab="lookup"]').click()
-            page.fill("#lookup-search", "cọc")
-            page.wait_for_selector(".rt-w")
-            assert_no_overflow(page, "desktop-lookup")
-            page.screenshot(path=str(SHOTS / "desktop-06-lookup.png"))
-
-            # 7. Dark mode on Vocab
-            page.locator('.ng-nav [data-tab="vocab"]').click()
-            page.click('[data-voc-kind="word"]')
+            # 6. Dark mode on Listening
+            page.locator('.ng-nav [data-tab="listen"]').click()
+            page.click('[data-d-round="1"]')
+            page.click('[data-d-vi="1"]')
             page.click("[data-toggle-theme]")
             page.wait_for_selector('html[data-theme="dark"]')
-            page.screenshot(path=str(SHOTS / "desktop-07-dark.png"))
+            page.wait_for_timeout(300)
+            page.screenshot(path=str(SHOTS / "desktop-06-dark.png"))
             d_ctx.close()
 
             # ===== MOBILE 390x844 =====
@@ -152,21 +186,28 @@ def main() -> int:
 
             mpage.goto(base_url, wait_until="networkidle")
             mpage.wait_for_selector(".bottom-nav")
+            assert mpage.locator(".bottom-nav .bnav-btn").count() == 3, "Expected 3 mobile bottom tabs"
             mpage.click("[data-v-flip]")
             mpage.wait_for_selector(".ak-ans")
+            mpage.wait_for_timeout(300)
             assert_no_overflow(mpage, "mobile-vocab")
+            assert_images_loaded(mpage, "mobile-vocab")
             mpage.screenshot(path=str(SHOTS / "mobile-01-vocab.png"))
 
             mpage.locator('.bottom-nav [data-tab="listen"]').click()
             mpage.wait_for_selector("#ng-box")
+            mpage.wait_for_timeout(350)
             assert_no_overflow(mpage, "mobile-listen")
+            assert_images_loaded(mpage, "mobile-listen")
             mpage.screenshot(path=str(SHOTS / "mobile-02-listen.png"))
 
             mpage.locator('.bottom-nav [data-tab="speak"]').click()
             mpage.wait_for_selector(".sp-guest")
             mpage.click("[data-sp-reveal]")
             mpage.wait_for_selector(".sp-compare")
+            mpage.wait_for_timeout(300)
             assert_no_overflow(mpage, "mobile-speak")
+            assert_images_loaded(mpage, "mobile-speak")
             mpage.screenshot(path=str(SHOTS / "mobile-03-speak.png"))
 
             m_ctx.close()

@@ -257,43 +257,49 @@
       "id": "u05-d1",
       "tag": "Cơ bản · A2",
       "title": "Khách gọi xin thêm gối, ổ cắm và đặt báo thức",
-      "context": "Buổi tối khách ở phòng 408 gọi xuống quầy xin thêm gối, mượn ổ cắm chuyển đổi và đặt cuộc gọi báo thức sáng mai.",
+      "context": "Khách phòng 408 gọi xuống quầy xin thêm gối, mượn ổ cắm chuyển đổi, bàn ủi và đặt báo thức; lặp tự nhiên mọi từ trọng tâm qua hai lượt trao đổi.",
       "accent_note": "Lễ tân giọng Mỹ · Khách giọng Anh",
       "voices": {
         "R": "en-US-JennyNeural",
         "G": "en-GB-SoniaNeural"
       },
       "rate": "-8%",
-      "focus_terms": ["pillow", "adapter", "send someone up", "right away", "set a wake-up call", "anything else I can assist with"],
+      "focus_terms": ["pillow", "adapter", "send someone up", "right away", "wake-up call", "free of charge"],
       "lines": [
-        {"sp": "R", "en": "Good evening, Front Desk, Linh speaking. How may I help you?", "vi": "Chào buổi tối, bộ phận lễ tân, em Linh xin nghe. Em có thể giúp gì ạ?"},
-        {"sp": "G", "en": "Hi Linh, this is room 408. Could I request two extra pillows and a UK power adapter, please?", "vi": "Chào Linh, tôi ở phòng 408. Cho tôi xin thêm hai cái gối và một ổ cắm chuyển đổi chuẩn Anh nhé?"},
-        {"sp": "R", "en": "Certainly, madam. Two extra pillows and a universal adapter for room 408, free of charge. I'll send someone up right away.", "vi": "Dạ vâng thưa chị. Hai gối thêm và một ổ cắm chuyển đổi đa năng cho phòng 408, hoàn toàn miễn phí ạ. Em sẽ cho người mang lên ngay."},
-        {"sp": "G", "en": "Thank you so much. Also, I have an early tour tomorrow. Could you set a wake-up call for 6:15 AM?", "vi": "Cảm ơn bạn nhiều nhé. Ngoài ra sáng mai tôi có tour sớm. Bạn đặt cuộc gọi báo thức lúc 6 giờ 15 sáng giúp tôi được không?"},
-        {"sp": "R", "en": "Of course. Let me confirm: a wake-up call for room 408 at 6:15 AM tomorrow. Is there anything else I can assist you with tonight?", "vi": "Dạ được ạ. Em xác nhận lại: cuộc gọi báo thức cho phòng 408 lúc 6 giờ 15 sáng mai. Tối nay chị còn cần em hỗ trợ thêm gì nữa không ạ?"},
-        {"sp": "G", "en": "No, that's everything. Good night!", "vi": "Không, thế là đủ rồi. Chúc ngủ ngon nhé!"}
+        {"sp": "R", "en": "Good evening, Front Desk, Linh speaking. How may I assist you?", "vi": "Chào buổi tối, bộ phận lễ tân, em Linh xin nghe. Em có thể hỗ trợ gì ạ?"},
+        {"sp": "G", "en": "Hi Linh, this is room 408. Could I get an extra pillow and a UK power adapter, please?", "vi": "Chào Linh, tôi ở phòng 408. Cho tôi xin thêm một cái gối và một ổ cắm chuyển đổi chuẩn Anh nhé?"},
+        {"sp": "R", "en": "Certainly, madam. Do you prefer a soft pillow or a firmer one? And we have universal adapters ready at the desk.", "vi": "Dạ vâng thưa chị. Chị thích gối mềm hay gối cứng hơn ạ? Quầy bên em có sẵn ổ cắm chuyển đổi đa năng rồi ạ."},
+        {"sp": "G", "en": "A soft pillow would be lovely, thank you. Is there any fee to borrow the power adapter?", "vi": "Cho tôi gối mềm nhé, cảm ơn bạn. Mượn ổ cắm chuyển đổi có tính phí gì không?"},
+        {"sp": "R", "en": "Not at all, extra pillows and adapters are completely free of charge. I will send someone up to room 408 right away.", "vi": "Không ạ, gối thêm và ổ cắm chuyển đổi đều hoàn toàn miễn phí. Em sẽ cho nhân viên mang lên phòng 408 ngay lập tức."},
+        {"sp": "G", "en": "That's wonderful. Also, could housekeeping make up my room tomorrow morning while I'm at breakfast?", "vi": "Tuyệt quá. Với lại sáng mai lúc tôi đi ăn sáng, buồng phòng vào dọn phòng giúp tôi được không?"},
+        {"sp": "R", "en": "Of course, I will note that for housekeeping right away, and they can refill your toiletries free of charge too.", "vi": "Dạ được ạ, em ghi chú báo buồng phòng ngay, và các bạn cũng sẽ bổ sung đồ dùng phòng tắm miễn phí cho chị luôn."},
+        {"sp": "G", "en": "Thank you so much. One more thing: I have an early tour tomorrow, so could I request a wake-up call for 6:15 AM?", "vi": "Cảm ơn bạn nhiều nhé. Thêm một việc nữa: sáng mai tôi có tour sớm, cho tôi đặt cuộc gọi báo thức lúc 6 giờ 15 sáng được không?"},
+        {"sp": "R", "en": "No problem at all. I have set your wake-up call for room 408 at 6:15 tomorrow morning.", "vi": "Không vấn đề gì ạ. Em đã cài cuộc gọi báo thức cho phòng 408 lúc 6 giờ 15 sáng mai rồi ạ."},
+        {"sp": "G", "en": "Wait, could I also borrow an iron? My blouse got wrinkled in my suitcase.", "vi": "Khoan đã, cho tôi mượn thêm cái bàn ủi được không? Áo sơ mi của tôi bị nhăn trong vali mất rồi."},
+        {"sp": "R", "en": "Certainly! I will send someone up with an iron and ironing board along with your pillow and adapter. Is there anything else I can assist you with tonight?", "vi": "Dạ vâng ạ! Em sẽ cho nhân viên mang bàn ủi và cầu là lên cùng với gối và ổ cắm cho mình. Tối nay chị còn cần em hỗ trợ thêm gì nữa không ạ?"},
+        {"sp": "G", "en": "No, that covers everything. Thank you so much, Linh, and good night!", "vi": "Không, thế là đủ hết rồi. Cảm ơn Linh rất nhiều, chúc ngủ ngon nhé!"}
       ],
       "quiz": [
         {
-          "q": "Khách phòng 408 yêu cầu mang lên những đồ gì?",
-          "options": ["2 khăn tắm và bàn ủi", "2 cái gối và 1 ổ cắm chuyển đổi", "1 chăn thêm và nước suối", "1 giường phụ và bàn ủi"],
+          "q": "Khách phòng 408 yêu cầu gửi lên những món đồ nào?",
+          "options": ["2 khăn tắm và chăn thêm", "Gối mềm, ổ cắm chuyển đổi và bàn ủi kèm cầu là", "Giường phụ và túi giặt ủi", "Bàn chải đánh răng và báo giấy"],
           "ans": 1,
-          "line_idx": 1,
-          "explain": "Khách xin 'two extra pillows and a UK power adapter'."
+          "line_idx": 10,
+          "explain": "Cuối cuộc gọi lễ tân chốt gửi lên bàn ủi, cầu là cùng gối mềm và ổ cắm chuyển đổi."
         },
         {
           "q": "Khách đặt cuộc gọi báo thức vào lúc mấy giờ?",
           "options": ["6:00 sáng", "6:15 sáng", "6:30 sáng", "6:50 sáng"],
           "ans": 1,
-          "line_idx": 3,
-          "explain": "Khách nhờ đặt báo thức 'for 6:15 AM'."
+          "line_idx": 7,
+          "explain": "Khách nhờ đặt báo thức 'a wake-up call for 6:15 AM'."
         },
         {
-          "q": "Khách có phải trả thêm phí cho gối và ổ cắm không?",
-          "options": ["Có, 5 đô", "Phải cọc 10 đô", "Không, miễn phí (free of charge)", "Chỉ miễn phí gối"],
+          "q": "Khách có phải trả thêm phí cho gối và ổ cắm chuyển đổi không?",
+          "options": ["Có, 5 đô", "Phải cọc 10 đô", "Không, hoàn toàn miễn phí (free of charge)", "Chỉ miễn phí gối"],
           "ans": 2,
-          "line_idx": 2,
-          "explain": "Lễ tân xác nhận rõ 'free of charge'."
+          "line_idx": 4,
+          "explain": "Lễ tân xác nhận rõ 'extra pillows and adapters are completely free of charge'."
         }
       ]
     },
@@ -301,42 +307,48 @@
       "id": "u05-d2",
       "tag": "Thực chiến · B1",
       "title": "Xin trả phòng trễ lúc 4 giờ chiều và đặt xe ra sân bay",
-      "context": "Khách có chuyến bay tối nên muốn giữ phòng đến 4 giờ chiều; lễ tân báo rõ mức phụ thu nửa ngày và sắp xếp xe đón sân bay.",
+      "context": "Khách bay tối muốn giữ phòng tới 4 giờ chiều, hỏi thêm giặt nhanh và xe sân bay; luyện lặp lại cách báo phụ thu, gia hạn và đặt xe.",
       "accent_note": "Lễ tân giọng Mỹ · Khách giọng Úc",
       "voices": {
         "R": "en-US-AndrewNeural",
         "G": "en-AU-WilliamNeural"
       },
       "rate": "+0%",
-      "focus_terms": ["late check-out", "free of charge", "additional charge", "arrange an airport transfer", "store your luggage"],
+      "focus_terms": ["late check-out", "free of charge", "additional charge", "extend your stay", "arrange an airport transfer", "laundry"],
       "lines": [
-        {"sp": "G", "en": "Morning! My flight back to Sydney isn't until 8 PM tonight. Is it possible to get a late check-out around 4 PM?", "vi": "Chào buổi sáng! Chuyến bay về Sydney của tôi tận 8 giờ tối nay mới cất cánh. Tôi có thể trả phòng trễ tầm 4 giờ chiều được không?"},
-        {"sp": "R", "en": "Good morning, Mr. Reid. Let me check our arrivals for room 902. We can extend your check-out until 1 PM free of charge, or until 4 PM for an additional charge of 40 dollars, which is half a night's rate.", "vi": "Chào buổi sáng anh Reid. Để em kiểm tra lịch nhận phòng của phòng 902 nhé. Bên em hỗ trợ anh giữ phòng đến 1 giờ trưa miễn phí, hoặc đến 4 giờ chiều với phụ thu 40 đô, tương đương nửa đêm phòng ạ."},
-        {"sp": "G", "en": "40 dollars to stay until 4 PM sounds fair, especially so I can shower before the flight. Let's do that.", "vi": "40 đô để ở tới 4 giờ chiều cũng hợp lý, nhất là tôi có thể tắm rửa trước khi bay. Chốt phương án đó nhé."},
-        {"sp": "R", "en": "Wonderful! I have updated your room key so it works until 4 PM. Would you also like me to arrange an airport transfer for you?", "vi": "Tuyệt vời ạ! Em vừa cập nhật thẻ phòng để hoạt động tới 4 giờ chiều rồi. Anh có muốn em đặt luôn xe đưa ra sân bay không ạ?"},
-        {"sp": "G", "en": "Yes please, what time should I leave to avoid traffic?", "vi": "Có chứ, mấy giờ xuất phát thì tránh được kẹt xe nhỉ?"},
-        {"sp": "R", "en": "Since traffic gets heavy around 5 PM, I recommend leaving at 4:30 PM. A private sedan is 18 dollars and can be added to your room bill.", "vi": "Vì tầm 5 giờ chiều đường bắt đầu đông, em khuyên anh nên xuất phát lúc 4:30 chiều ạ. Xe sedan riêng giá 18 đô và có thể cộng thẳng vào hóa đơn phòng."}
+        {"sp": "G", "en": "Good morning! My flight back to Sydney isn't until 8 PM tonight. Is it possible to request a late check-out around 4 PM?", "vi": "Chào buổi sáng! Chuyến bay về Sydney của tôi tận 8 giờ tối nay mới cất cánh. Tôi có thể xin trả phòng trễ tầm 4 giờ chiều được không?"},
+        {"sp": "R", "en": "Good morning, Mr. Reid. Let me check our arrivals for room 902. We can offer a late check-out until 1 PM free of charge.", "vi": "Chào buổi sáng anh Reid. Để em kiểm tra lịch nhận phòng của phòng 902 nhé. Bên em hỗ trợ anh trả phòng trễ tới 1 giờ trưa miễn phí ạ."},
+        {"sp": "G", "en": "One o'clock is a bit early since I want to shower before the airport. How much would it cost to stay until 4 PM?", "vi": "1 giờ trưa hơi sớm vì tôi muốn tắm rửa trước khi ra sân bay. Ở tới 4 giờ chiều thì tốn bao nhiêu?"},
+        {"sp": "R", "en": "Keeping the room until 4 PM carries an additional charge of 40 dollars, which is half a night's rate. Or if you decide to extend your stay for another full night, the room is still available.", "vi": "Giữ phòng tới 4 giờ chiều có phụ thu 40 đô, tương đương nửa đêm phòng ạ. Hoặc nếu anh muốn gia hạn thêm trọn một đêm nữa thì phòng vẫn còn trống."},
+        {"sp": "G", "en": "Forty dollars sounds very fair, no need for another full night. By the way, is there an additional charge for express laundry this morning?", "vi": "40 đô nghe rất hợp lý, không cần ở thêm cả đêm đâu. À, sáng nay giặt ủi nhanh có phụ thu thêm không?"},
+        {"sp": "R", "en": "Yes, express laundry has a 50 percent surcharge, and if you leave your laundry bag before 10 AM, it will be back by 3 PM.", "vi": "Dạ có, giặt nhanh phụ thu 50%, và nếu anh gửi túi đồ giặt trước 10 giờ sáng thì 3 giờ chiều đồ sẽ trả về phòng ạ."},
+        {"sp": "G", "en": "Perfect, that gives me plenty of time to pack. I'll send the bag down in ten minutes.", "vi": "Chuẩn luôn, vậy tôi có dư thời gian xếp đồ. 10 phút nữa tôi gửi túi đồ xuống nhé."},
+        {"sp": "R", "en": "Great, I have updated your key card until 4 PM. Should your plans change and you want to extend your stay after all, just let us know before noon.", "vi": "Tuyệt vời, em đã cập nhật thẻ phòng hoạt động tới 4 giờ chiều ạ. Nếu kế hoạch thay đổi và anh vẫn muốn gia hạn ở thêm, cứ báo quầy trước 12 giờ trưa nhé."},
+        {"sp": "G", "en": "Will do. Could you also arrange an airport transfer for me later today?", "vi": "Được rồi. Chiều nay bạn đặt luôn xe đưa ra sân bay giúp tôi nhé?"},
+        {"sp": "R", "en": "Of course, I would be happy to arrange an airport transfer. Since traffic gets heavy around 5 PM, I suggest leaving at 4:30 PM.", "vi": "Dạ vâng, em rất sẵn lòng sắp xếp xe sân bay cho anh ạ. Vì tầm 5 giờ chiều đường hay kẹt xe, em khuyên mình xuất phát lúc 4 giờ 30 chiều."},
+        {"sp": "G", "en": "4:30 sounds smart. How much is the private car?", "vi": "4 giờ 30 hợp lý đấy. Xe riêng giá bao nhiêu vậy?"},
+        {"sp": "R", "en": "A private sedan is 18 dollars, and you can also store your luggage in the lobby free of charge if you finish packing early.", "vi": "Xe sedan riêng giá 18 đô ạ, và anh cũng có thể gửi hành lý ở sảnh hoàn toàn miễn phí nếu xếp đồ xong sớm."}
       ],
       "quiz": [
         {
-          "q": "Nếu khách muốn ở miễn phí thêm, khách được giữ phòng tới mấy giờ?",
+          "q": "Nếu khách muốn giữ phòng thêm miễn phí, khách được ở tới mấy giờ?",
           "options": ["12 giờ trưa", "1 giờ trưa", "2 giờ chiều", "4 giờ chiều"],
           "ans": 1,
           "line_idx": 1,
-          "explain": "Lễ tân báo 'extend your check-out until 1 PM free of charge'."
+          "explain": "Lễ tân báo 'offer a late check-out until 1 PM free of charge'."
         },
         {
-          "q": "Khách chọn phương án nào và phí là bao nhiêu?",
-          "options": ["Ở đến 1 giờ trưa, miễn phí", "Ở đến 4 giờ chiều, phụ thu 40 đô", "Ở thêm 1 đêm, 80 đô", "Gửi hành lý ở sảnh"],
-          "ans": 1,
-          "line_idx": 2,
-          "explain": "Khách đồng ý trả 40 đô để giữ phòng tới 4 giờ chiều."
+          "q": "Muốn nhận lại đồ giặt nhanh trước 3 giờ chiều, khách cần gửi túi đồ trước mấy giờ?",
+          "options": ["8 giờ sáng", "9 giờ sáng", "10 giờ sáng", "12 giờ trưa"],
+          "ans": 2,
+          "line_idx": 5,
+          "explain": "Lễ tân nói rõ 'leave your laundry bag before 10 AM, it will be back by 3 PM'."
         },
         {
           "q": "Lễ tân khuyên xe sân bay đón lúc mấy giờ và vì sao?",
-          "options": ["4:00 chiều vì sân bay xa", "4:30 chiều để tránh kẹt xe lúc 5 giờ", "5:30 chiều cho dư thời gian", "6:00 chiều vì đường vắng"],
+          "options": ["4:00 chiều vì sân bay xa", "4:30 chiều để tránh kẹt xe tầm 5 giờ", "5:30 chiều cho dư thời gian", "6:00 chiều vì đường vắng"],
           "ans": 1,
-          "line_idx": 5,
+          "line_idx": 9,
           "explain": "Lễ tân khuyên 'leaving at 4:30 PM' vì 'traffic gets heavy around 5 PM'."
         }
       ]

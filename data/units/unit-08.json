@@ -257,44 +257,49 @@
       "id": "u08-d1",
       "tag": "Cơ bản · A2",
       "title": "Check-out suôn sẻ, thanh toán thẻ và gửi hành lý",
-      "context": "Khách trả phòng lúc 11 giờ trưa, thanh toán tiền giặt ủi bằng thẻ, gửi vali đến 5 giờ chiều và nhận lời chào tạm biệt.",
+      "context": "Khách trả phòng 712, rà hóa đơn tiền giặt ủi, trả bằng thẻ, hỏi lệnh mở cọc và gửi vali đến 5 giờ chiều; lặp tự nhiên các cụm thanh toán.",
       "accent_note": "Lễ tân giọng Mỹ · Khách giọng Anh",
       "voices": {
         "R": "en-US-JennyNeural",
         "G": "en-GB-SoniaNeural"
       },
       "rate": "-8%",
-      "focus_terms": ["how was your stay", "minibar", "review your bill", "settle the bill", "release the hold", "luggage tag", "have a safe flight"],
+      "focus_terms": ["minibar", "review your bill", "pay by card", "settle the bill", "release the hold", "luggage tag"],
       "lines": [
         {"sp": "R", "en": "Good morning, Ms. Bennett! Checking out of room 712 today? How was your stay with us?", "vi": "Chào buổi sáng chị Bennett! Hôm nay chị trả phòng 712 ạ? Kỳ nghỉ của chị tại khách sạn thế nào ạ?"},
-        {"sp": "G", "en": "Good morning! It was wonderful, thank you. The staff were so helpful and breakfast was delicious.", "vi": "Chào buổi sáng! Tuyệt lắm, cảm ơn bạn. Nhân viên rất nhiệt tình và bữa sáng cũng ngon nữa."},
-        {"sp": "R", "en": "I'm so glad to hear that! Did you have anything from the minibar this morning?", "vi": "Em vui quá khi nghe vậy! Sáng nay chị có dùng thêm gì trong minibar không ạ?"},
-        {"sp": "G", "en": "No, nothing from the minibar, just the laundry service from yesterday.", "vi": "Không, tôi không dùng minibar, chỉ có đồ giặt ủi hôm qua thôi."},
-        {"sp": "R", "en": "Great. Please review your bill: your room was prepaid, so the remaining balance is 14 dollars for laundry, including service charge and tax. How would you like to settle the bill?", "vi": "Dạ vâng. Chị xem qua hóa đơn nhé: tiền phòng đã trả trước, nên phần còn lại là 14 đô tiền giặt ủi đã gồm phí dịch vụ và thuế. Chị muốn thanh toán bằng cách nào ạ?"},
-        {"sp": "G", "en": "I'll pay by card, please. Also, can I store my suitcase here until 5 PM?", "vi": "Cho tôi trả bằng thẻ nhé. À, tôi gửi vali ở đây đến 5 giờ chiều được không?"},
-        {"sp": "R", "en": "Certainly! Your payment is complete, and I've released the 50-dollar hold on your card. Here is your printed receipt and your luggage tag. Have a safe flight later today, and we hope to welcome you back soon!", "vi": "Dạ được ạ! Thanh toán đã xong và em đã mở lại khoản tạm giữ 50 đô trên thẻ rồi. Em gửi chị biên lai in và thẻ giữ hành lý ạ. Chúc chị lát nữa có chuyến bay an toàn và hẹn sớm đón chị quay lại nhé!"}
+        {"sp": "G", "en": "Good morning! It was wonderful, thank you. Everyone was so helpful and breakfast was delicious.", "vi": "Chào buổi sáng! Tuyệt lắm, cảm ơn bạn. Mọi người rất nhiệt tình và bữa sáng cũng ngon nữa."},
+        {"sp": "R", "en": "I'm delighted to hear that! Before we finalize check-out, did you have anything from the minibar this morning?", "vi": "Em rất vui khi nghe vậy ạ! Trước khi chốt trả phòng, sáng nay chị có dùng thêm gì trong minibar không ạ?"},
+        {"sp": "G", "en": "No, nothing from the minibar at all, just the laundry service from yesterday.", "vi": "Không, tôi không dùng minibar đâu, chỉ có dịch vụ giặt ủi hôm qua thôi."},
+        {"sp": "R", "en": "Great. Please take a moment to review your bill. Your room was prepaid, so the balance is 14 dollars for laundry, including service charge and tax.", "vi": "Dạ vâng. Chị xem rà soát hóa đơn giúp em nhé. Tiền phòng đã trả trước nên số dư là 14 đô tiền giặt ủi, đã gồm phí dịch vụ và thuế."},
+        {"sp": "G", "en": "Everything looks right to me. Can I pay by card to settle the bill?", "vi": "Mọi thứ đều chính xác rồi. Tôi thanh toán hóa đơn bằng thẻ được không?"},
+        {"sp": "R", "en": "Of course, you can pay by card or Apple Pay whenever you're ready to settle the bill. I'll also email a PDF copy so you can review your bill anytime.", "vi": "Dạ được ạ, chị có thể trả bằng thẻ hoặc Apple Pay lúc nào sẵn sàng thanh toán. Em cũng sẽ gửi bản PDF qua email để chị xem lại hóa đơn bất cứ lúc nào."},
+        {"sp": "G", "en": "Thanks! What about the 50-dollar deposit hold from check-in? When do you release the hold?", "vi": "Cảm ơn nhé! Còn khoản tạm giữ cọc 50 đô lúc nhận phòng thì sao? Khi nào bên bạn mở lại khoản cọc đó?"},
+        {"sp": "R", "en": "I will release the hold on your card right now, and here is your printed receipt plus the release slip for your records.", "vi": "Em lệnh mở khóa khoản tạm giữ trên thẻ ngay bây giờ ạ, đây là biên lai in kèm phiếu hủy cọc để chị giữ đối chiếu."},
+        {"sp": "G", "en": "Wonderful. Could I store my suitcase here until 5 PM? Do I get a luggage tag?", "vi": "Tuyệt vời. Tôi gửi vali ở đây đến 5 giờ chiều được không? Tôi sẽ nhận thẻ giữ hành lý đúng không?"},
+        {"sp": "R", "en": "Yes, our bellboy will attach a matching luggage tag to your suitcase and hand you this claim ticket. Have a safe flight later today, and we hope to welcome you back soon!", "vi": "Dạ đúng ạ, nhân viên hành lý sẽ gắn thẻ hành lý khớp mã lên vali và gửi chị cuống thẻ nhận đồ. Chúc chị lát nữa bay bình an và hẹn sớm đón chị quay lại ạ!"},
+        {"sp": "G", "en": "Thank you so much! See you next time!", "vi": "Cảm ơn bạn rất nhiều! Hẹn gặp lại nhé!"}
       ],
       "quiz": [
         {
           "q": "Khoản 14 đô còn lại trên hóa đơn của chị Bennett là tiền gì?",
-          "options": ["Tiền minibar", "Tiền giặt ủi hôm qua", "Tiền bữa sáng", "Phí trả phòng trễ"],
+          "options": ["Tiền minibar", "Tiền giặt ủi hôm qua đã gồm phí dịch vụ và thuế", "Tiền bữa sáng", "Phí trả phòng trễ"],
           "ans": 1,
           "line_idx": 4,
-          "explain": "Lễ tân nói rõ 'the remaining balance is 14 dollars for laundry, including service charge and tax'."
+          "explain": "Lễ tân báo 'the balance is 14 dollars for laundry, including service charge and tax'."
         },
         {
           "q": "Chị Bennett chọn hình thức thanh toán nào?",
-          "options": ["Tiền mặt VND", "Tiền mặt USD", "Thanh toán bằng thẻ", "Chuyển khoản ngân hàng"],
+          "options": ["Tiền mặt VND", "Tiền mặt USD", "Thanh toán bằng thẻ (pay by card)", "Chuyển khoản ngân hàng"],
           "ans": 2,
           "line_idx": 5,
-          "explain": "Chị nói 'I'll pay by card, please'."
+          "explain": "Chị hỏi 'Can I pay by card to settle the bill?'."
         },
         {
-          "q": "Chị Bennett cần gửi vali lại quầy đến mấy giờ?",
+          "q": "Chị Bennett gửi vali lại quầy đến mấy giờ?",
           "options": ["2 giờ chiều", "4 giờ chiều", "5 giờ chiều", "8 giờ tối"],
           "ans": 2,
-          "line_idx": 5,
-          "explain": "Chị hỏi 'can I store my suitcase here until 5 PM?'."
+          "line_idx": 9,
+          "explain": "Chị hỏi 'Could I store my suitcase here until 5 PM?'."
         }
       ]
     },
@@ -302,42 +307,48 @@
       "id": "u08-d2",
       "tag": "Thực chiến · B1",
       "title": "Xử lý nhầm phí minibar và giải thích thời gian mở cọc thẻ",
-      "context": "Khách thấy trên hóa đơn có khoản minibar 12 đô mà mình không dùng, đồng thời hỏi khi nào khoản cọc thẻ quay về tài khoản.",
+      "context": "Khách thấy khoản minibar 12 đô bị nhập nhầm trên bảng kê, cần xuất hóa đơn công ty và hỏi rõ ngày làm việc mở cọc thẻ.",
       "accent_note": "Lễ tân giọng Mỹ · Khách giọng Ấn Độ",
       "voices": {
         "R": "en-US-AndrewNeural",
         "G": "en-IN-PrabhatNeural"
       },
       "rate": "+0%",
-      "focus_terms": ["discrepancy", "remove a charge", "release the hold", "working days", "issue an invoice", "call a taxi"],
+      "focus_terms": ["folio", "discrepancy", "issue an invoice", "release the hold", "working days", "call a taxi"],
       "lines": [
-        {"sp": "G", "en": "Excuse me, I just reviewed my folio and there's a 12-dollar minibar charge from last night. I didn't touch the minibar at all.", "vi": "Xin lỗi, tôi vừa xem bảng kê hóa đơn và thấy có khoản minibar 12 đô tối qua. Tôi chẳng đụng gì vào minibar cả."},
-        {"sp": "R", "en": "Let me look into this discrepancy right away, Mr. Patel. Just a moment... Ah, I see! That charge was posted to room 514 instead of room 541 by mistake. I sincerely apologize.", "vi": "Để em kiểm tra ngay khoản chênh lệch này nhé anh Patel. Xin đợi một giây... À, em thấy rồi! Khoản đó bị nhập nhầm sang phòng 514 thay vì phòng 541 ạ. Em chân thành xin lỗi anh."},
-        {"sp": "G", "en": "Oh, I'm glad I checked! Could you take that off and issue an invoice for my company?", "vi": "Ồ, may mà tôi xem kỹ! Bạn gỡ khoản đó xuống và xuất hóa đơn cho công ty tôi nhé?"},
-        {"sp": "R", "en": "Already done! I have removed the 12-dollar charge, so your balance is now zero. Here is your updated invoice with your company details.", "vi": "Em xong ngay rồi ạ! Em đã xóa khoản 12 đô nên số dư của anh hiện là 0 đồng. Đây là hóa đơn mới kèm thông tin công ty anh ạ."},
-        {"sp": "G", "en": "Great. One quick question: when will the 50-dollar deposit hold disappear from my credit card app?", "vi": "Tốt rồi. Hỏi nhanh một câu: bao giờ khoản tạm giữ 50 đô biến mất trên app thẻ tín dụng của tôi nhỉ?"},
-        {"sp": "R", "en": "I've released the hold on our side right now, and here is the release slip. Depending on your international bank, it usually takes 3 to 7 working days to reflect on your statement. Would you like me to call a taxi to the airport?", "vi": "Bên em đã lệnh mở cọc ngay bây giờ rồi, đây là phiếu xác nhận mở cọc ạ. Tùy ngân hàng quốc tế của anh, thường mất khoảng 3 đến 7 ngày làm việc để cập nhật trên sao kê. Anh có cần em gọi taxi ra sân bay không ạ?"}
+        {"sp": "G", "en": "Excuse me, I just checked my folio and there's a 12-dollar minibar charge from last night. I didn't touch the minibar at all.", "vi": "Xin lỗi, tôi vừa xem bảng kê hóa đơn và thấy có khoản minibar 12 đô tối qua. Tôi chẳng đụng gì vào minibar cả."},
+        {"sp": "R", "en": "Let me look into this discrepancy right away, Mr. Patel. Just a moment while I pull up your folio.", "vi": "Để em kiểm tra ngay khoản chênh lệch này nhé anh Patel. Anh đợi một giây để em mở lại bảng kê phòng mình."},
+        {"sp": "G", "en": "Sure, take your time. I just want to clear up the discrepancy before my flight.", "vi": "Được, cứ từ từ kiểm tra. Tôi chỉ muốn làm rõ khoản chênh lệch này trước khi ra sân bay thôi."},
+        {"sp": "R", "en": "Ah, I see what happened! That charge was posted to room 514 instead of room 541 by mistake. I sincerely apologize and have removed it immediately.", "vi": "À, em thấy nguyên nhân rồi! Khoản đó bị nhập nhầm sang phòng 514 thay vì phòng 541 ạ. Em chân thành xin lỗi và vừa xóa ngay rồi."},
+        {"sp": "G", "en": "Oh, I'm glad I checked! Could you issue an invoice for my company with the updated zero balance?", "vi": "Ồ, may mà tôi xem kỹ! Bạn xuất hóa đơn cho công ty tôi với số dư 0 đồng mới cập nhật nhé?"},
+        {"sp": "R", "en": "Already done! Let me issue an invoice with your company name and tax code, and I'll email a PDF copy as well.", "vi": "Em xong ngay rồi ạ! Để em xuất hóa đơn công ty kèm tên và mã số thuế, rồi gửi thêm bản PDF vào email anh nữa."},
+        {"sp": "G", "en": "Thank you. One quick question: when will you release the hold on my 50-dollar deposit? It still shows pending in my banking app.", "vi": "Cảm ơn bạn. Hỏi nhanh một câu: bao giờ bên bạn mở khoản tạm giữ cọc 50 đô? Trên app ngân hàng của tôi vẫn thấy đang treo."},
+        {"sp": "R", "en": "I will release the hold on our terminal right now and print the cancellation slip as proof.", "vi": "Em lệnh mở cọc trên máy quẹt thẻ ngay bây giờ và in phiếu hủy cọc làm bằng chứng cho anh nhé."},
+        {"sp": "G", "en": "How many working days does it normally take for the app to update?", "vi": "Thường mất mấy ngày làm việc thì app ngân hàng cập nhật lại nhỉ?"},
+        {"sp": "R", "en": "Depending on your international bank, it usually takes 3 to 7 working days to reflect on your statement.", "vi": "Tùy ngân hàng quốc tế của anh, thường mất khoảng 3 đến 7 ngày làm việc để hiện cập nhật trên sao kê ạ."},
+        {"sp": "G", "en": "Got it, that's clear. Could you also call a taxi to the airport for me?", "vi": "Hiểu rồi, rõ ràng quá. Bạn gọi giúp tôi một chiếc taxi ra sân bay luôn nhé?"},
+        {"sp": "R", "en": "Of course, Mr. Patel! I will call a taxi right away; it should arrive at the main entrance in three minutes. Have a safe flight home!", "vi": "Dạ vâng anh Patel! Em gọi taxi ngay đây ạ, xe sẽ tới sảnh chính sau ba phút. Chúc anh có chuyến bay về nhà an toàn!"}
       ],
       "quiz": [
         {
           "q": "Vì sao hóa đơn của anh Patel bị dính khoản minibar 12 đô?",
           "options": ["Khách quên mình đã uống nước", "Nhập nhầm số phòng 514 thay vì 541", "Phí dịch vụ của khách sạn", "Khách chưa đóng cửa tủ lạnh"],
           "ans": 1,
-          "line_idx": 1,
+          "line_idx": 3,
           "explain": "Lễ tân phát hiện 'posted to room 514 instead of room 541 by mistake'."
         },
         {
-          "q": "Sau khi xóa khoản nhầm, anh Patel cần trả thêm bao nhiêu tiền?",
-          "options": ["12 đô", "50 đô", "0 đồng (balance is zero)", "5 đô phí hóa đơn"],
-          "ans": 2,
-          "line_idx": 3,
-          "explain": "Lễ tân xác nhận 'your balance is now zero'."
+          "q": "Anh Patel nhờ lễ tân xuất thêm loại giấy tờ nào?",
+          "options": ["Biên lai giấy viết tay", "Hóa đơn công ty kèm tên công ty, mã số thuế và gửi bản PDF qua email", "Bản sao hộ chiếu", "Phiếu giảm giá lần sau"],
+          "ans": 1,
+          "line_idx": 5,
+          "explain": "Lễ tân xác nhận 'issue an invoice with your company name and tax code, and I'll email a PDF copy as well'."
         },
         {
-          "q": "Khoản tạm giữ 50 đô thường mất bao lâu để hiện cập nhật trên sao kê ngân hàng quốc tế?",
+          "q": "Khoản tạm giữ 50 đô thường mất bao lâu để cập nhật trên sao kê ngân hàng quốc tế?",
           "options": ["Ngay lập tức trong 5 phút", "1 ngày", "3 đến 7 ngày làm việc", "30 ngày"],
           "ans": 2,
-          "line_idx": 5,
+          "line_idx": 9,
           "explain": "Lễ tân giải thích rõ 'usually takes 3 to 7 working days to reflect on your statement'."
         }
       ]
