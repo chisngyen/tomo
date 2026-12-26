@@ -266,7 +266,7 @@
       "rate": "-8%",
       "focus_terms": ["surname", "spell your last name", "confirmation number", "hyphen", "flight number", "double-check the dates"],
       "lines": [
-        {"sp": "R", "en": "Saigon Harbor Hotel, Front Desk. How may I assist you?", "vi": "Khách sạn Saigon Harbor, bộ phận lễ tân xin nghe. Em có thể hỗ trợ gì ạ?"},
+        {"sp": "R", "en": "Good morning, Bcons Front Desk. How can I help you?", "vi": "Chào buổi sáng, lễ tân Bcons xin nghe. Em có thể giúp gì ạ?"},
         {"sp": "G", "en": "Hi, I'm calling to book an airport pickup for tomorrow evening. My surname is Schmidt.", "vi": "Chào bạn, tôi gọi để đặt xe đón sân bay tối mai. Họ của tôi là Schmidt."},
         {"sp": "R", "en": "Certainly, Mr. Schmidt. Could you spell your last name for me so I pull up the right booking?", "vi": "Dạ vâng anh Schmidt. Anh vui lòng đánh vần họ giúp em để tìm đúng đơn nhé ạ?"},
         {"sp": "G", "en": "Of course, my surname is spelled S-C-H-M-I-D-T. People always mix up the D and T at the end.", "vi": "Tất nhiên, họ tôi đánh vần là S-C-H-M-I-D-T. Mọi người hay nhầm chữ D và T ở cuối lắm."},

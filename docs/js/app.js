@@ -905,59 +905,29 @@
 
         <div class="ng-r">
           <div class="ng-rh">
-            <div class="ng-tabs">
-              <button class="ng-tab ${S.listenPane === "lines" ? "is-on" : ""}" data-d-pane="lines">Lời thoại</button>
-              <button class="ng-tab ${S.listenPane === "quiz" ? "is-on" : ""}" data-d-pane="quiz">Nghe hiểu (${cur.quiz.length})</button>
+            <div class="ng-ttl">Lời thoại</div>
+            <div style="display:flex;gap:6px">
+              <button class="ng-btn ${S.listenHide ? "is-on" : ""}" data-d-hide="1">${S.listenHide ? "Hiện lời" : "Ẩn lời"}</button>
+              <button class="ng-btn ${S.listenVi ? "is-on" : ""}" data-d-vi="1">Dịch</button>
             </div>
-            ${S.listenPane === "lines" ? `
-              <div style="display:flex;gap:6px">
-                <button class="ng-btn ${S.listenHide ? "is-on" : ""}" data-d-hide="1">${S.listenHide ? "Hiện lời" : "Ẩn lời"}</button>
-                <button class="ng-btn ${S.listenVi ? "is-on" : ""}" data-d-vi="1">Dịch</button>
-              </div>
-            ` : ""}
           </div>
 
           <div class="ng-box-wrap">
-            ${S.listenPane === "lines" ? `
-              <div class="ng-box ${S.listenHide ? "is-hide" : ""}" id="ng-box">
-                ${cur.lines.map((ln, idx) => {
-                  const isR = ln.sp === "R";
-                  const peek = !!S.listenPeek[`${cur.id}-${idx}`];
-                  return `
-                    <div class="ng-ln is-${ln.sp} ${ds.index === idx ? "is-on" : ""} ${peek ? "is-peek" : ""}" data-line-idx="${idx}">
-                      <img class="ng-ava-img" src="${esc(isR ? avas.R : avas.G)}" alt="">
-                      <div class="ng-bb">
-                        <div class="ng-tx">${highlightDialogue(ln.en, cur.focus_terms)}</div>
-                        ${S.listenVi && (!S.listenHide || peek) ? `<div class="ng-vi">${esc(ln.vi)}</div>` : ""}
-                      </div>
+            <div class="ng-box ${S.listenHide ? "is-hide" : ""}" id="ng-box">
+              ${cur.lines.map((ln, idx) => {
+                const isR = ln.sp === "R";
+                const peek = !!S.listenPeek[`${cur.id}-${idx}`];
+                return `
+                  <div class="ng-ln is-${ln.sp} ${ds.index === idx ? "is-on" : ""} ${peek ? "is-peek" : ""}" data-line-idx="${idx}">
+                    <img class="ng-ava-img" src="${esc(isR ? avas.R : avas.G)}" alt="">
+                    <div class="ng-bb">
+                      <div class="ng-tx">${highlightDialogue(ln.en, cur.focus_terms)}</div>
+                      ${S.listenVi && (!S.listenHide || peek) ? `<div class="ng-vi">${esc(ln.vi)}</div>` : ""}
                     </div>
-                  `;
-                }).join("")}
-              </div>
-            ` : `
-              <div class="ng-box">
-                <div class="ng-quiz">
-                  ${cur.quiz.map((q, qi) => {
-                    const picked = pickedMap[qi];
-                    return `
-                      <div class="ng-qcard">
-                        <div class="ng-qq">${qi + 1}. ${esc(q.q)}</div>
-                        ${q.options.map((opt, oi) => {
-                          const cls = picked !== undefined ? (oi === q.ans ? "is-ok" : oi === picked ? "is-err" : "") : "";
-                          return `<button class="ng-qopt ${cls}" data-d-quiz="${qi}" data-d-opt="${oi}" ${picked !== undefined ? "disabled" : ""}>${esc(opt)}</button>`;
-                        }).join("")}
-                        ${picked !== undefined ? `
-                          <div class="ng-qex">
-                            <span>${esc(q.explain)}</span>
-                            <button class="ng-btn" data-d-evidence="${q.line_idx}">Nghe câu bằng chứng</button>
-                          </div>
-                        ` : ""}
-                      </div>
-                    `;
-                  }).join("")}
-                </div>
-              </div>
-            `}
+                  </div>
+                `;
+              }).join("")}
+            </div>
           </div>
         </div>
       </div>

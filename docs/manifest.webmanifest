@@ -1,7 +1,7 @@
 {
-  "name": "Lobi - Tiếng Anh Lễ Tân",
+  "name": "Lobi - Lễ Tân Bcons",
   "short_name": "Lobi",
-  "description": "App học tiếng Anh lễ tân khách sạn trình độ A2-B1: từ vựng, collocation, bài nghe 2 vai và phản xạ quầy.",
+  "description": "App luyện giao tiếp tiếng Anh lễ tân Bcons cơ bản: từ vựng, cụm câu, bài nghe và luyện nói.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -266,18 +266,18 @@
       "rate": "-8%",
       "focus_terms": ["pillow", "adapter", "send someone up", "right away", "wake-up call", "free of charge"],
       "lines": [
-        {"sp": "R", "en": "Good evening, Front Desk, Linh speaking. How may I assist you?", "vi": "Chào buổi tối, bộ phận lễ tân, em Linh xin nghe. Em có thể hỗ trợ gì ạ?"},
+        {"sp": "R", "en": "Good evening, Bcons Front Desk, Linh speaking. How can I help you?", "vi": "Chào buổi tối, lễ tân Bcons, em Linh xin nghe. Em có thể giúp gì ạ?"},
         {"sp": "G", "en": "Hi Linh, this is room 408. Could I get an extra pillow and a UK power adapter, please?", "vi": "Chào Linh, tôi ở phòng 408. Cho tôi xin thêm một cái gối và một ổ cắm chuyển đổi chuẩn Anh nhé?"},
-        {"sp": "R", "en": "Certainly, madam. Do you prefer a soft pillow or a firmer one? And we have universal adapters ready at the desk.", "vi": "Dạ vâng thưa chị. Chị thích gối mềm hay gối cứng hơn ạ? Quầy bên em có sẵn ổ cắm chuyển đổi đa năng rồi ạ."},
-        {"sp": "G", "en": "A soft pillow would be lovely, thank you. Is there any fee to borrow the power adapter?", "vi": "Cho tôi gối mềm nhé, cảm ơn bạn. Mượn ổ cắm chuyển đổi có tính phí gì không?"},
-        {"sp": "R", "en": "Not at all, extra pillows and adapters are completely free of charge. I will send someone up to room 408 right away.", "vi": "Không ạ, gối thêm và ổ cắm chuyển đổi đều hoàn toàn miễn phí. Em sẽ cho nhân viên mang lên phòng 408 ngay lập tức."},
-        {"sp": "G", "en": "That's wonderful. Also, could housekeeping make up my room tomorrow morning while I'm at breakfast?", "vi": "Tuyệt quá. Với lại sáng mai lúc tôi đi ăn sáng, buồng phòng vào dọn phòng giúp tôi được không?"},
-        {"sp": "R", "en": "Of course, I will note that for housekeeping right away, and they can refill your toiletries free of charge too.", "vi": "Dạ được ạ, em ghi chú báo buồng phòng ngay, và các bạn cũng sẽ bổ sung đồ dùng phòng tắm miễn phí cho chị luôn."},
-        {"sp": "G", "en": "Thank you so much. One more thing: I have an early tour tomorrow, so could I request a wake-up call for 6:15 AM?", "vi": "Cảm ơn bạn nhiều nhé. Thêm một việc nữa: sáng mai tôi có tour sớm, cho tôi đặt cuộc gọi báo thức lúc 6 giờ 15 sáng được không?"},
-        {"sp": "R", "en": "No problem at all. I have set your wake-up call for room 408 at 6:15 tomorrow morning.", "vi": "Không vấn đề gì ạ. Em đã cài cuộc gọi báo thức cho phòng 408 lúc 6 giờ 15 sáng mai rồi ạ."},
-        {"sp": "G", "en": "Wait, could I also borrow an iron? My blouse got wrinkled in my suitcase.", "vi": "Khoan đã, cho tôi mượn thêm cái bàn ủi được không? Áo sơ mi của tôi bị nhăn trong vali mất rồi."},
-        {"sp": "R", "en": "Certainly! I will send someone up with an iron and ironing board along with your pillow and adapter. Is there anything else I can assist you with tonight?", "vi": "Dạ vâng ạ! Em sẽ cho nhân viên mang bàn ủi và cầu là lên cùng với gối và ổ cắm cho mình. Tối nay chị còn cần em hỗ trợ thêm gì nữa không ạ?"},
-        {"sp": "G", "en": "No, that covers everything. Thank you so much, Linh, and good night!", "vi": "Không, thế là đủ hết rồi. Cảm ơn Linh rất nhiều, chúc ngủ ngon nhé!"}
+        {"sp": "R", "en": "Sure, madam. Do you like a soft pillow or a firmer one? And we have universal adapters right here at the desk.", "vi": "Dạ được chị. Chị thích gối mềm hay gối cứng hơn ạ? Quầy bên em có sẵn ổ cắm chuyển đổi đa năng rồi ạ."},
+        {"sp": "G", "en": "A soft pillow would be great, thanks. Is there any fee to borrow the power adapter?", "vi": "Cho tôi gối mềm nhé, cảm ơn bạn. Mượn ổ cắm chuyển đổi có tính phí gì không?"},
+        {"sp": "R", "en": "Not at all, extra pillows and adapters are free of charge. I'll send someone up to room 408 right away.", "vi": "Không ạ, gối thêm và ổ cắm chuyển đổi đều miễn phí. Em sẽ cho người mang lên phòng 408 ngay."},
+        {"sp": "G", "en": "That's great. Also, could housekeeping clean my room tomorrow morning while I'm at breakfast?", "vi": "Tuyệt quá. Với lại sáng mai lúc tôi đi ăn sáng, buồng phòng vào dọn phòng giúp tôi được không?"},
+        {"sp": "R", "en": "Sure, I'll tell housekeeping right away, and they can refill your toiletries free of charge too.", "vi": "Dạ được ạ, em báo buồng phòng ngay, và các bạn cũng bổ sung đồ phòng tắm miễn phí cho chị luôn."},
+        {"sp": "G", "en": "Thanks so much. One more thing: I have an early trip tomorrow, so could I get a wake-up call for 6:15 AM?", "vi": "Cảm ơn bạn nhiều nhé. Thêm một việc nữa: sáng mai tôi đi sớm, cho tôi đặt cuộc gọi báo thức lúc 6 giờ 15 sáng được không?"},
+        {"sp": "R", "en": "No problem. I've set your wake-up call for room 408 at 6:15 tomorrow morning.", "vi": "Không vấn đề gì ạ. Em đã cài cuộc gọi báo thức cho phòng 408 lúc 6 giờ 15 sáng mai rồi ạ."},
+        {"sp": "G", "en": "Wait, could I also borrow an iron? My shirt got wrinkled in my bag.", "vi": "Khoan đã, cho tôi mượn thêm cái bàn ủi được không? Áo tôi bị nhăn trong vali mất rồi."},
+        {"sp": "R", "en": "Sure! I'll send someone up with an iron along with your pillow and adapter. Anything else I can help with tonight?", "vi": "Dạ được ạ! Em sẽ cho người mang bàn ủi lên cùng gối và ổ cắm cho mình. Tối nay chị còn cần em giúp gì nữa không ạ?"},
+        {"sp": "G", "en": "No, that's everything. Thanks so much, Linh, and good night!", "vi": "Không, thế là đủ hết rồi. Cảm ơn Linh nhiều nhé, chúc ngủ ngon!"}
       ],
       "quiz": [
         {

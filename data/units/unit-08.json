@@ -266,18 +266,18 @@
       "rate": "-8%",
       "focus_terms": ["minibar", "review your bill", "pay by card", "settle the bill", "release the hold", "luggage tag"],
       "lines": [
-        {"sp": "R", "en": "Good morning, Ms. Bennett! Checking out of room 712 today? How was your stay with us?", "vi": "Chào buổi sáng chị Bennett! Hôm nay chị trả phòng 712 ạ? Kỳ nghỉ của chị tại khách sạn thế nào ạ?"},
-        {"sp": "G", "en": "Good morning! It was wonderful, thank you. Everyone was so helpful and breakfast was delicious.", "vi": "Chào buổi sáng! Tuyệt lắm, cảm ơn bạn. Mọi người rất nhiệt tình và bữa sáng cũng ngon nữa."},
-        {"sp": "R", "en": "I'm delighted to hear that! Before we finalize check-out, did you have anything from the minibar this morning?", "vi": "Em rất vui khi nghe vậy ạ! Trước khi chốt trả phòng, sáng nay chị có dùng thêm gì trong minibar không ạ?"},
-        {"sp": "G", "en": "No, nothing from the minibar at all, just the laundry service from yesterday.", "vi": "Không, tôi không dùng minibar đâu, chỉ có dịch vụ giặt ủi hôm qua thôi."},
-        {"sp": "R", "en": "Great. Please take a moment to review your bill. Your room was prepaid, so the balance is 14 dollars for laundry, including service charge and tax.", "vi": "Dạ vâng. Chị xem rà soát hóa đơn giúp em nhé. Tiền phòng đã trả trước nên số dư là 14 đô tiền giặt ủi, đã gồm phí dịch vụ và thuế."},
-        {"sp": "G", "en": "Everything looks right to me. Can I pay by card to settle the bill?", "vi": "Mọi thứ đều chính xác rồi. Tôi thanh toán hóa đơn bằng thẻ được không?"},
-        {"sp": "R", "en": "Of course, you can pay by card or Apple Pay whenever you're ready to settle the bill. I'll also email a PDF copy so you can review your bill anytime.", "vi": "Dạ được ạ, chị có thể trả bằng thẻ hoặc Apple Pay lúc nào sẵn sàng thanh toán. Em cũng sẽ gửi bản PDF qua email để chị xem lại hóa đơn bất cứ lúc nào."},
-        {"sp": "G", "en": "Thanks! What about the 50-dollar deposit hold from check-in? When do you release the hold?", "vi": "Cảm ơn nhé! Còn khoản tạm giữ cọc 50 đô lúc nhận phòng thì sao? Khi nào bên bạn mở lại khoản cọc đó?"},
-        {"sp": "R", "en": "I will release the hold on your card right now, and here is your printed receipt plus the release slip for your records.", "vi": "Em lệnh mở khóa khoản tạm giữ trên thẻ ngay bây giờ ạ, đây là biên lai in kèm phiếu hủy cọc để chị giữ đối chiếu."},
-        {"sp": "G", "en": "Wonderful. Could I store my suitcase here until 5 PM? Do I get a luggage tag?", "vi": "Tuyệt vời. Tôi gửi vali ở đây đến 5 giờ chiều được không? Tôi sẽ nhận thẻ giữ hành lý đúng không?"},
-        {"sp": "R", "en": "Yes, our bellboy will attach a matching luggage tag to your suitcase and hand you this claim ticket. Have a safe flight later today, and we hope to welcome you back soon!", "vi": "Dạ đúng ạ, nhân viên hành lý sẽ gắn thẻ hành lý khớp mã lên vali và gửi chị cuống thẻ nhận đồ. Chúc chị lát nữa bay bình an và hẹn sớm đón chị quay lại ạ!"},
-        {"sp": "G", "en": "Thank you so much! See you next time!", "vi": "Cảm ơn bạn rất nhiều! Hẹn gặp lại nhé!"}
+        {"sp": "R", "en": "Good morning, Ms. Bennett! Checking out of room 712 today? How was your stay at Bcons?", "vi": "Chào buổi sáng chị Bennett! Hôm nay chị trả phòng 712 ạ? Thời gian chị ở Bcons thế nào ạ?"},
+        {"sp": "G", "en": "Good morning! It was really nice, thank you. Everyone was so helpful and breakfast was great.", "vi": "Chào buổi sáng! Thoải mái lắm, cảm ơn bạn. Mọi người rất nhiệt tình và bữa sáng cũng ngon nữa."},
+        {"sp": "R", "en": "So glad to hear that! Before we finish check-out, did you take anything from the minibar this morning?", "vi": "Em vui quá khi nghe vậy ạ! Trước khi xong thủ tục trả phòng, sáng nay chị có dùng gì trong minibar không ạ?"},
+        {"sp": "G", "en": "No, nothing from the minibar at all, just the laundry from yesterday.", "vi": "Không, tôi không dùng minibar đâu, chỉ có đồ giặt hôm qua thôi."},
+        {"sp": "R", "en": "Great. Please review your bill here. Your room was already paid, so it's just 14 dollars for laundry, including tax.", "vi": "Dạ vâng. Chị xem qua hóa đơn giúp em nhé. Tiền phòng đã trả trước nên chỉ còn 14 đô tiền giặt ủi, đã gồm thuế."},
+        {"sp": "G", "en": "Everything looks right to me. Can I pay by card to settle the bill?", "vi": "Mọi thứ đều đúng rồi. Tôi thanh toán hóa đơn bằng thẻ được không?"},
+        {"sp": "R", "en": "Sure, you can pay by card or Apple Pay to settle the bill. I'll also email a copy so you can review your bill anytime.", "vi": "Dạ được ạ, chị có thể trả bằng thẻ hoặc Apple Pay để thanh toán. Em cũng gửi bản mềm qua email để chị xem lại hóa đơn bất cứ lúc nào."},
+        {"sp": "G", "en": "Thanks! What about the 50-dollar deposit hold from check-in? When do you release the hold?", "vi": "Cảm ơn nhé! Còn khoản tạm giữ 50 đô lúc nhận phòng thì sao? Khi nào bên bạn mở lại?"},
+        {"sp": "R", "en": "I'll release the hold on your card right now. Here is your printed receipt and the slip for your records.", "vi": "Em lệnh mở lại khoản tạm giữ trên thẻ ngay bây giờ ạ. Đây là biên lai in kèm phiếu hủy cọc cho chị giữ đối chiếu."},
+        {"sp": "G", "en": "Great. Could I leave my suitcase here until 5 PM? Do I get a luggage tag?", "vi": "Tuyệt. Tôi gửi vali ở đây đến 5 giờ chiều được không? Tôi sẽ lấy thẻ giữ hành lý đúng không?"},
+        {"sp": "R", "en": "Yes, our staff will put a matching luggage tag on your bag and give you this ticket. Have a safe flight, and hope to see you again at Bcons!", "vi": "Dạ đúng ạ, nhân viên sẽ gắn thẻ hành lý khớp mã lên vali và gửi chị cuống thẻ. Chúc chị bay bình an và hẹn gặp lại chị ở Bcons nhé!"},
+        {"sp": "G", "en": "Thank you so much! See you next time!", "vi": "Cảm ơn bạn nhiều nhé! Hẹn gặp lại!"}
       ],
       "quiz": [
         {

@@ -157,7 +157,7 @@ def main() -> int:
         "version": 2,
         "meta": {
             "app_name": "Lobi",
-            "tagline": "Tiếng Anh lễ tân khách sạn A2-B1",
+            "tagline": "Tiếng Anh lễ tân Bcons",
             "units_count": len(units),
             **totals,
         },

@@ -130,15 +130,12 @@ def main() -> int:
             page.screenshot(path=str(SHOTS / "desktop-04-listen.png"))
             page.screenshot(path=str(SHOTS / "desktop-04-listen-full.png"), full_page=True)
 
-            # Cycle word chip & toggle Dịch
+            # Cycle word chip & toggle Dịch (no Nghe hiểu quiz tab!)
+            assert page.locator('[data-d-pane="quiz"]').count() == 0, "Expected Nghe hiểu tab removed"
             page.locator(".ng-w").first.click()
             page.wait_for_timeout(150)
             page.click('[data-d-vi="1"]')
             assert page.locator(".ng-vi").count() > 0, "Expected Vietnamese translation after clicking Dịch"
-
-            page.click('[data-d-pane="quiz"]')
-            page.click('[data-d-quiz="0"][data-d-opt="1"]')
-            page.wait_for_selector(".ng-qex")
 
             # 5. Luyện nói (capture before-reveal prompt+hint AND after-reveal conversation!)
             page.locator('.ng-nav [data-tab="speak"]').click()
@@ -157,7 +154,6 @@ def main() -> int:
 
             # 6. Dark mode on Listening
             page.locator('.ng-nav [data-tab="listen"]').click()
-            page.click('[data-d-pane="lines"]')
             page.click('[data-d-vi="1"]')
             page.click("[data-toggle-theme]")
             page.wait_for_selector('html[data-theme="dark"]')

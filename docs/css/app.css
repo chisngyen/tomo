@@ -1112,6 +1112,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
   background: color-mix(in srgb, var(--text) 2.2%, transparent);
 }
 .ng-rh { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; flex: none; }
+.ng-ttl { font-size: 15px; font-weight: 700; color: var(--text); }
 .ng-tabs { display: inline-flex; gap: 4px; }
 .ng-tab {
   height: 34px;

@@ -194,7 +194,7 @@
     {
       "id": "u04-c06",
       "phrase": "connect to the Wi-Fi",
-      "gap_sentence": "To ___ to the Wi-Fi, select HarborGuest and enter your room number.",
+      "gap_sentence": "To ___ to the Wi-Fi, select BconsGuest and enter your room number.",
       "answer": "connect",
       "options": ["connect", "join", "open", "enter"],
       "pattern": "động từ + giới từ",
@@ -377,13 +377,13 @@
       "rec_voice": "en-US-AndrewNeural",
       "guest_en": "I'm trying to get online, but I can't find the Wi-Fi network.",
       "guest_vi": "Tôi đang muốn lên mạng nhưng không thấy tên Wi-Fi đâu cả.",
-      "avoid_en": "Connect Wi-Fi HarborGuest, password room number.",
+      "avoid_en": "Connect Wi-Fi BconsGuest, password room number.",
       "avoid_why": "Đọc cụt thiếu động từ hướng dẫn từng bước làm khách dễ nhầm.",
-      "model_en": "Please select the free Wi-Fi 'HarborGuest', then enter your room number and last name.",
-      "model_vi": "Anh chọn Wi-Fi miễn phí 'HarborGuest', rồi nhập số phòng và họ của mình nhé ạ.",
+      "model_en": "Please select the free Wi-Fi 'BconsGuest', then enter your room number and last name.",
+      "model_vi": "Anh chọn Wi-Fi miễn phí 'BconsGuest', rồi nhập số phòng và họ của mình nhé ạ.",
       "choices": [
-        {"en": "Use HarborGuest and your name.", "ok": false, "why": "Thiếu thông tin số phòng và giọng hơi cộc."},
-        {"en": "Please select the free Wi-Fi 'HarborGuest', then enter your room number and last name.", "ok": true, "why": "Hướng dẫn 2 bước rõ ràng, ngắn gọn rất dễ nhớ."},
+        {"en": "Use BconsGuest and your name.", "ok": false, "why": "Thiếu thông tin số phòng và giọng hơi cộc."},
+        {"en": "Please select the free Wi-Fi 'BconsGuest', then enter your room number and last name.", "ok": true, "why": "Hướng dẫn 2 bước rõ ràng, ngắn gọn rất dễ nhớ."},
         {"en": "Maybe Wi-Fi is broken, try again later.", "ok": false, "why": "Chưa hướng dẫn khách cách đăng nhập đã đổ cho mạng hỏng."}
       ]
     },
