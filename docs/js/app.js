@@ -1,79 +1,84 @@
-/* Front Desk English v2 - Flat 4-Tab Study App (Từ vựng | Luyện nghe | Luyện nói | Tra nhanh) */
+/* Front Desk English - Obsidian-Faithful UI (roots.js + anki.js + nghe.js) */
 (() => {
   const Store = window.FDStore;
   const AudioCtl = window.FDAudio;
 
-  const SHORT_NAMES = {
-    u01: "1. Đặt phòng",
-    u02: "2. Nhận phòng",
-    u03: "3. Đánh vần",
-    u04: "4. Chỉ đường",
-    u05: "5. Yêu cầu phòng",
-    u06: "6. Phàn nàn",
-    u07: "7. Khẩn cấp",
-    u08: "8. Trả phòng"
+  const TAB_NAME = {
+    u01: "Đặt phòng",
+    u02: "Nhận phòng",
+    u03: "Đánh vần",
+    u04: "Chỉ đường",
+    u05: "Yêu cầu phòng",
+    u06: "Phàn nàn",
+    u07: "Khẩn cấp",
+    u08: "Trả phòng"
   };
 
   let DATA = null;
   let route = { tab: "vocab" }; // vocab | listen | speak | lookup
 
-  let state = {
-    // Shared selected hotel topic (u01..u08), plus "due" and "custom" in vocab tab
-    topic: "u01",
-    vocabTopic: "u01", // "due" | "u01".."u08" | "custom"
-    vocabMode: "cards", // "cards" | "type" | "colloc"
-    vocabFilter: "all", // "all" | "word" | "colloc"
-    vocabQueue: [],
-    vocabFlipped: false,
-    vocabTyped: "",
-    vocabTypeRes: null,
-    vocabHint: false,
-    collocIdx: 0,
-    collocPicked: null,
-    collocScore: 0,
+  const S = {
+    // Từ vựng (giống roots.js)
+    vocKind: "word",      // mix | word | colloc | custom
+    vocSel: "u01",        // u01..u08
+    vocWay: "flip",       // flip | type
+    vocAllMode: false,    // Ôn cả bộ (gồm cả từ bỏ tick)
+    vocPane: "list",      // list | quiz (Điền từ trong khung phải)
+    vocHideMean: false,
+    vocQueue: [],
+    vocFlipped: false,
+    vocTyped: "",
+    vocTypeRes: null,
+    vocHint: false,
+    qzQueue: [],
+    qzPick: null,
+    openMixSets: {},
 
-    // Listening
-    listenLevel: 0, // 0 = A2 cơ bản, 1 = B1 thực chiến
-    hideLines: false,
-    showVi: true,
-    peeked: {},
-    quizPicked: {},
+    // Luyện nghe (giống nghe.js)
+    listenId: "u01-d1",
+    listenPane: "lines",  // lines | quiz
+    listenFilter: "all",  // all | a2 | b1 | todo | done
+    listenHide: false,
+    listenVi: true,
+    listenPeek: {},
+    listenQuizPicked: {},
     dState: { time: 0, duration: 0, paused: true, index: -1, loopIndex: -1 },
 
-    // Speaking (Roleplay)
-    speakMode: "self", // "self" | "choice"
+    // Luyện nói (phản xạ quầy)
+    speakUnit: "u01",
     speakIdx: 0,
+    speakMode: "self",    // self | choice
     speakHideGuest: false,
     speakRevealed: false,
     speakPicked: null,
 
-    // Lookup
-    lookupMode: "phrases", // "phrases" | "nato"
-    lookupQuery: "",
+    // Tra nhanh
+    lookupMode: "phrases", // phrases | nato
+    lookupQ: "",
     speller: ""
   };
 
   let dPlayer = null;
-  let playingClip = null;
+  let playingUrl = null;
   let toastTimer = 0;
 
-  const ICONS = {
-    bell: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16"/><path d="M6 18a6 6 0 0 1 12 0"/><path d="M12 8v2"/><path d="M10 8h4"/></svg>',
-    book: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
-    ear: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
-    mic: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
-    search: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
-    vol: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9.5 9.5 0 0 1 0 14"/></svg>',
-    play: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
-    pause: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.5" height="14" rx="1.5"/><rect x="13.5" y="5" width="4.5" height="14" rx="1.5"/></svg>',
-    prev: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
-    next: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
-    loop: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>',
-    check: '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  const IC = {
+    bell: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16"/><path d="M6 18a6 6 0 0 1 12 0"/><path d="M12 8v2"/><path d="M10 8h4"/></svg>',
+    book: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+    ear: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
+    mic: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    search: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+    spk: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+    play: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5A.8.8 0 0 0 8 5.2z"/></svg>',
+    pause: '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4.5" width="4.2" height="15" rx="1.4"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4"/></svg>',
+    prev: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6l-7 6 7 6zM6.5 6v12"/></svg>',
+    next: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l7 6-7 6zM17.5 6v12"/></svg>',
+    loop: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l3 3-3 3M4 11V9.5A3.5 3.5 0 0 1 7.5 6H20M7 21l-3-3 3-3M20 13v1.5a3.5 3.5 0 0 1-3.5 3.5H4"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 12.5l3.8 3.8 7.2-8"/></svg>',
     sun: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',
     moon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
     gear: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 .99-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51.99H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
-    trash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>'
+    trash: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>'
   };
 
   function esc(s) {
@@ -84,25 +89,24 @@
       .replace(/"/g, "&quot;");
   }
 
-  function fmtTime(sec) {
+  function mm(sec) {
     const t = Math.max(0, Math.floor(sec || 0));
     return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
   }
 
-  function showToast(msg) {
+  function toast(msg) {
     const el = document.getElementById("toast");
     if (!el) return;
     el.textContent = msg;
     el.classList.add("is-show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove("is-show"), 2200);
+    toastTimer = setTimeout(() => el.classList.remove("is-show"), 2000);
   }
 
   function applyTheme() {
-    const t = Store.get().theme;
-    document.documentElement.setAttribute("data-theme", t);
-    const meta = document.getElementById("meta-theme-color");
-    if (meta) meta.setAttribute("content", t === "dark" ? "#000000" : "#f2f2f7");
+    const dark = Store.get().theme === "dark";
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    document.getElementById("meta-theme-color")?.setAttribute("content", dark ? "#161618" : "#ffffff");
   }
 
   function getUnit(uid) {
@@ -124,139 +128,176 @@
     return out;
   }
 
-  function unitCards(u) {
-    const list = [];
-    for (const v of u.vocab) {
-      list.push({
-        id: v.id,
-        kind: "word",
-        en: v.w,
-        ipa: v.ipa,
-        vi: v.vi,
-        note: v.note,
-        trap: "",
-        ex: v.ex,
-        ex_vi: v.ex_vi,
-        audio: v.audio,
-        ex_audio: v.ex_audio
-      });
-    }
-    for (const c of u.collocations) {
-      list.push({
-        id: c.id,
-        kind: "colloc",
-        en: c.phrase,
-        ipa: "",
-        vi: c.vi,
-        note: "",
-        trap: c.avoid,
-        ex: c.ex,
-        ex_vi: c.ex_vi,
-        audio: c.audio,
-        ex_audio: c.ex_audio,
-        gap_sentence: c.gap_sentence,
-        answer: c.answer,
-        options: c.options
-      });
-    }
-    return list;
+  function highlightInSentence(text, word) {
+    const safe = esc(text);
+    const clean = String(word || "").replace(/\.\.\./g, "").trim();
+    if (!clean || clean.length < 2) return safe;
+    const pat = clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
+    const re = new RegExp(`\\b(${pat}\\w*)\\b`, "gi");
+    return safe.replace(re, '<mark class="rt-ex-hl">$1</mark>');
   }
 
-  function allCards() {
+  function highlightDialogue(text, terms) {
+    let html = esc(text);
+    const sorted = (terms || [])
+      .map((t) => t.replace(/\.\.\./g, "").trim())
+      .filter((t) => t.length >= 3)
+      .sort((a, b) => b.length - a.length);
+    if (!sorted.length) return html;
+    const pat = sorted.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"));
+    return html.replace(new RegExp(`\\b(${pat.join("|")})\\b`, "gi"), "<em>$1</em>");
+  }
+
+  /* ==================== DATA HELPERS ==================== */
+
+  function allDialogues() {
     const out = [];
     for (const u of DATA.units) {
-      for (const item of unitCards(u)) {
-        out.push({ ...item, unitId: u.id, unitShort: SHORT_NAMES[u.id] });
-      }
-    }
-    for (const mw of Store.get().myWords) {
-      out.push({
-        id: mw.id,
-        kind: "custom",
-        unitId: "custom",
-        unitShort: "Tự thêm",
-        en: mw.w,
-        ipa: "",
-        vi: mw.vi,
-        note: mw.note,
-        trap: "",
-        ex: "",
-        ex_vi: "",
-        audio: "",
-        ex_audio: ""
+      u.dialogues.forEach((d, idx) => {
+        out.push({
+          ...d,
+          unitId: u.id,
+          unitName: TAB_NAME[u.id],
+          levelKey: idx === 0 ? "a2" : "b1",
+          levelLbl: idx === 0 ? "Cơ bản A2" : "Thực chiến B1"
+        });
       });
     }
     return out;
   }
 
-  function dueCards() {
-    const st = Store.get();
-    const list = allCards().filter((c) => Store.isDue(c.id));
-    list.sort((a, b) => {
-      const ra = st.srs[a.id] || {};
-      const rb = st.srs[b.id] || {};
-      if ((rb.lapses || 0) !== (ra.lapses || 0)) return (rb.lapses || 0) - (ra.lapses || 0);
-      return String(ra.due || "").localeCompare(String(rb.due || ""));
-    });
-    return list;
-  }
-
-  function activeVocabList() {
-    if (state.vocabTopic === "due") return dueCards();
-    if (state.vocabTopic === "custom") return allCards().filter((c) => c.kind === "custom");
-    const u = getUnit(state.vocabTopic);
-    const items = unitCards(u);
-    if (state.vocabFilter === "word") return items.filter((x) => x.kind === "word");
-    if (state.vocabFilter === "colloc") return items.filter((x) => x.kind === "colloc");
-    return items;
-  }
-
-  function activeCollocs() {
-    if (state.vocabTopic === "due" || state.vocabTopic === "custom") {
-      const all = [];
-      for (const u of DATA.units) {
-        for (const c of u.collocations) all.push(c);
-      }
-      return shuffle(all, Store.todayStr()).slice(0, 10);
+  function wordLookupMap() {
+    const map = new Map();
+    for (const u of DATA.units) {
+      for (const v of u.vocab) map.set(v.w.toLowerCase(), v.vi);
+      for (const c of u.collocations) map.set(c.phrase.toLowerCase(), c.vi);
     }
-    return getUnit(state.vocabTopic).collocations;
+    return map;
   }
 
-  function resetVocabSession() {
-    const items = activeVocabList();
-    state.vocabQueue = items.map((x) => x.id);
-    state.vocabFlipped = false;
-    state.vocabTyped = "";
-    state.vocabTypeRes = null;
-    state.vocabHint = false;
-    state.collocIdx = 0;
-    state.collocPicked = null;
-    state.collocScore = 0;
+  function cardsForSet(kind, uid) {
+    if (kind === "custom") {
+      return Store.get().myWords.map((mw) => ({
+        id: mw.id, kind: "custom", en: mw.w, ipa: "", vi: mw.vi,
+        note: mw.note, trap: "", ex: "", ex_vi: "", audio: "", ex_audio: ""
+      }));
+    }
+    const u = getUnit(uid);
+    if (kind === "word") {
+      return u.vocab.map((v) => ({
+        id: v.id, kind: "word", pos: v.pos, en: v.w, ipa: v.ipa, vi: v.vi,
+        note: v.note, trap: "", ex: v.ex, ex_vi: v.ex_vi, audio: v.audio, ex_audio: v.ex_audio
+      }));
+    }
+    return u.collocations.map((c) => ({
+      id: c.id, kind: "colloc", pos: c.pattern, en: c.phrase, ipa: "", vi: c.vi,
+      note: "", trap: c.avoid, ex: c.ex, ex_vi: c.ex_vi, audio: c.audio, ex_audio: c.ex_audio,
+      gap_sentence: c.gap_sentence, answer: c.answer, options: c.options
+    }));
+  }
+
+  function allStudyCards() {
+    const out = [];
+    for (const u of DATA.units) {
+      for (const c of cardsForSet("word", u.id)) out.push({ ...c, unitId: u.id, setName: TAB_NAME[u.id] });
+      for (const c of cardsForSet("colloc", u.id)) out.push({ ...c, unitId: u.id, setName: TAB_NAME[u.id] });
+    }
+    for (const c of cardsForSet("custom", "custom")) out.push({ ...c, unitId: "custom", setName: "Tự thêm" });
+    return out;
+  }
+
+  function learnedMixSets() {
+    const sets = [];
+    for (const u of DATA.units) {
+      const st = Store.getUnitSteps(u.id);
+      if (st.vocab) {
+        sets.push({
+          key: `word:${u.id}`, kind: "word", kindShort: "Từ", unitId: u.id,
+          name: TAB_NAME[u.id], cards: cardsForSet("word", u.id)
+        });
+      }
+      if (st.colloc) {
+        sets.push({
+          key: `colloc:${u.id}`, kind: "colloc", kindShort: "Cụm", unitId: u.id,
+          name: TAB_NAME[u.id], cards: cardsForSet("colloc", u.id)
+        });
+      }
+    }
+    const custom = cardsForSet("custom", "custom");
+    if (custom.length) {
+      sets.push({ key: "custom:my", kind: "custom", kindShort: "Tự thêm", unitId: "custom", name: "Từ ngoài quầy", cards: custom });
+    }
+    return sets;
+  }
+
+  function totalDueCount() {
+    const all = allStudyCards();
+    return all.filter((c) => Store.isDue(c.id)).length;
+  }
+
+  function currentVocabScope() {
+    if (S.vocKind === "mix") {
+      const sets = learnedMixSets();
+      if (sets.length) return sets.flatMap((s) => s.cards);
+      return allStudyCards().filter((c) => Store.isDue(c.id));
+    }
+    return cardsForSet(S.vocKind, S.vocSel);
+  }
+
+  function buildVocabQueue() {
+    const scope = currentVocabScope();
+    const st = Store.get();
+    let pool = S.vocAllMode ? scope.slice() : scope.filter((c) => !Store.isOff(c.id));
+    if (S.vocKind === "mix" && !S.vocAllMode) {
+      const due = pool.filter((c) => Store.isDue(c.id));
+      pool = due;
+    }
+    // Sort hardest / due first (matching Obsidian hard_first)
+    pool.sort((a, b) => {
+      const la = st.srs[a.id]?.lapses || 0;
+      const lb = st.srs[b.id]?.lapses || 0;
+      if (lb !== la) return lb - la;
+      const da = Store.isDue(a.id) ? 0 : 1;
+      const db = Store.isDue(b.id) ? 0 : 1;
+      return da - db;
+    });
+    S.vocQueue = pool.map((c) => c.id);
+    S.vocFlipped = false;
+    S.vocTyped = "";
+    S.vocTypeRes = null;
+    S.vocHint = false;
+  }
+
+  function buildQuizQueue() {
+    if (S.vocKind !== "colloc") { S.qzQueue = []; S.qzPick = null; return; }
+    const cols = getUnit(S.vocSel).collocations.filter((c) => !Store.isOff(c.id));
+    const base = cols.length ? cols : getUnit(S.vocSel).collocations;
+    S.qzQueue = shuffle(base, `${S.vocSel}-${Store.todayStr()}`).map((c) => ({
+      ...c,
+      opts: shuffle(c.options, c.id)
+    }));
+    S.qzPick = null;
   }
 
   function stopDialogue() {
-    if (dPlayer) {
-      dPlayer.destroy();
-      dPlayer = null;
-    }
-    state.dState = { time: 0, duration: 0, paused: true, index: -1, loopIndex: -1 };
+    if (dPlayer) { dPlayer.destroy(); dPlayer = null; }
+    S.dState = { time: 0, duration: 0, paused: true, index: -1, loopIndex: -1 };
   }
 
-  function loadDialogue(unitId, levelIdx) {
+  function loadDialogueById(did, autoplay = false) {
     stopDialogue();
-    const u = getUnit(unitId);
-    const d = u.dialogues[levelIdx] || u.dialogues[0];
-    state.listenLevel = levelIdx;
-    state.peeked = {};
-    if (!d) return;
+    const list = allDialogues();
+    const d = list.find((x) => x.id === did) || list[0];
+    S.listenId = d.id;
+    S.listenPeek = {};
     dPlayer = AudioCtl.createDialogueController();
     const speed = Store.get().speed || 1;
-    state.dState = { time: 0, duration: d.duration || 0, paused: true, index: -1, loopIndex: -1 };
+    S.dState = { time: 0, duration: d.duration || 0, paused: true, index: -1, loopIndex: -1 };
     dPlayer.load(d.audio, d.lines, speed, (st) => {
-      const prevIdx = state.dState.index;
-      const prevPaused = state.dState.paused;
-      const prevLoop = state.dState.loopIndex;
-      state.dState = {
+      const prevIdx = S.dState.index;
+      const prevPaused = S.dState.paused;
+      const prevLoop = S.dState.loopIndex;
+      S.dState = {
         time: st.time,
         duration: st.duration || d.duration || 0,
         paused: st.paused,
@@ -265,39 +306,38 @@
       };
       syncDialogueDom(prevIdx !== st.index, prevPaused !== st.paused, prevLoop !== st.loopIndex);
     });
+    if (autoplay) dPlayer.toggle();
   }
 
-  function syncDialogueDom(idxChanged, pausedChanged, loopChanged) {
-    const fill = document.getElementById("d-seek-fill");
-    const nowEl = document.getElementById("d-time-now");
-    const durEl = document.getElementById("d-time-dur");
-    const ds = state.dState;
+  function syncDialogueDom(idxChg, pChg, lChg) {
+    const ds = S.dState;
+    const fill = document.getElementById("ng-fill");
+    const now = document.getElementById("ng-now");
+    const dur = document.getElementById("ng-dur");
     if (fill && ds.duration > 0) fill.style.width = `${Math.min(100, (ds.time / ds.duration) * 100)}%`;
-    if (nowEl) nowEl.textContent = fmtTime(ds.time);
-    if (durEl && ds.duration > 0) durEl.textContent = fmtTime(ds.duration);
-
-    if (pausedChanged) {
-      const btn = document.getElementById("d-play-btn");
-      if (btn) {
-        btn.innerHTML = ds.paused ? ICONS.play : ICONS.pause;
-        btn.setAttribute("aria-label", ds.paused ? "Phát" : "Tạm dừng");
+    if (now) now.textContent = mm(ds.time);
+    if (dur && ds.duration > 0) dur.textContent = mm(ds.duration);
+    if (pChg) {
+      const pb = document.getElementById("ng-play-btn");
+      if (pb) {
+        pb.innerHTML = ds.paused ? IC.play : IC.pause;
+        pb.setAttribute("aria-label", ds.paused ? "Phát" : "Tạm dừng");
       }
     }
-    if (loopChanged) {
-      const lb = document.getElementById("d-loop-btn");
-      if (lb) lb.classList.toggle("is-on", ds.loopIndex >= 0);
+    if (lChg) {
+      document.getElementById("ng-loop-btn")?.classList.toggle("is-on", ds.loopIndex >= 0);
     }
-    if (idxChanged) {
-      const box = document.getElementById("d-transcript");
+    if (idxChg) {
+      const box = document.getElementById("ng-box");
       if (box) {
-        box.querySelectorAll(".bubble-row").forEach((row) => {
-          const i = Number(row.dataset.lineIdx);
+        box.querySelectorAll(".ng-ln").forEach((el) => {
+          const i = Number(el.dataset.lineIdx);
           const on = i === ds.index;
-          row.classList.toggle("is-active", on);
+          el.classList.toggle("is-on", on);
           if (on && !ds.paused) {
-            const top = row.offsetTop - box.offsetTop;
-            if (top < box.scrollTop + 36 || top + row.offsetHeight > box.scrollTop + box.clientHeight - 36) {
-              box.scrollTo({ top: Math.max(0, top - 80), behavior: "smooth" });
+            const top = el.offsetTop - box.offsetTop;
+            if (top < box.scrollTop + 40 || top + el.offsetHeight > box.scrollTop + box.clientHeight - 40) {
+              box.scrollTo({ top: Math.max(0, top - 85), behavior: "smooth" });
             }
           }
         });
@@ -305,555 +345,693 @@
     }
   }
 
-  function switchTab(tab) {
-    if (tab !== "listen") stopDialogue();
-    AudioCtl.stopClip();
-    route.tab = tab;
-    if (tab === "vocab") {
-      if (!state.vocabQueue.length && state.vocabTopic !== "custom") resetVocabSession();
-    } else if (tab === "listen") {
-      loadDialogue(state.topic, state.listenLevel);
-    } else if (tab === "speak") {
-      state.speakPicked = null;
-      state.speakRevealed = false;
+  /* ==================== CLOCK & RING RENDERERS ==================== */
+
+  function ringHtml(on, attrs = "", big = false) {
+    return `<button class="rt-ring ${on ? "is-on" : ""} ${big ? "is-big" : ""}" ${attrs} aria-pressed="${on}">${IC.check}</button>`;
+  }
+
+  function clockHtml(clk, sm = false) {
+    if (!clk) return "";
+    if (clk.due > 0) {
+      if (sm) return `<span class="rt-clk-dot" title="Còn ${clk.due} thẻ cần ôn hôm nay"></span>`;
+      return `<span class="rt-clk is-due" title="Còn ${clk.due} thẻ cần ôn hôm nay">${clk.due}</span>`;
     }
-    const h = `#${tab}`;
-    if (window.location.hash !== h) history.replaceState(null, "", h);
-    render();
-    window.scrollTo({ top: 0, behavior: "instant" });
+    const deg = Math.round(clk.pct * 360);
+    const tip = clk.empty ? "Đã học" : `${clk.k === 1 ? "Ngày mai" : `${clk.k} ngày nữa`} ôn lại`;
+    return `<span class="rt-clk is-pie ${sm ? "is-sm" : ""} ${clk.soon ? "is-soon" : ""}" style="--clk-deg:${deg}deg" title="${esc(tip)}"></span>`;
   }
 
-  function audioBtn(url, text, label = "Nghe") {
-    const on = url && playingClip === url;
-    return `<button class="btn-icon ${on ? "is-playing" : ""}" data-play="${esc(url)}" data-say="${esc(text)}" aria-label="${esc(label)}" title="${esc(label)}">${ICONS.vol}</button>`;
-  }
+  /* ==================== TAB 1: TỪ VỰNG ==================== */
 
-  function highlightTerms(text, terms) {
-    let html = esc(text);
-    if (!terms || !terms.length) return html;
-    const sorted = terms
-      .map((t) => t.replace(/\.\.\./g, "").trim())
-      .filter((t) => t.length >= 3)
-      .sort((a, b) => b.length - a.length);
-    if (!sorted.length) return html;
-    const pat = sorted.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"));
-    return html.replace(new RegExp(`\\b(${pat.join("|")})\\b`, "gi"), "<mark>$1</mark>");
-  }
+  function renderPlan() {
+    const allIds = allStudyCards().map((c) => c.id);
+    const plan = Store.buildPlan(allIds);
+    const top = Math.max(1, ...plan.days);
+    const now = new Date();
+    const barsHtml = plan.days.map((n, i) => {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+      const cls = i === 0 ? "is-now" : n > 0 ? "is-has" : "";
+      const h = n ? Math.max(10, Math.round(62 * Math.sqrt(n / top))) : 2;
+      const wd = i === 0 ? "Nay" : (d.getDay() ? `T${d.getDay() + 1}` : "CN");
+      const dm = d.getDate() === 1 ? `${d.getDate()}/${d.getMonth() + 1}` : String(d.getDate());
+      return `
+        <div class="rt-pl-b ${cls}" title="${dm}: ${n} thẻ">
+          <div class="rt-pl-n">${n || ""}</div>
+          <div class="rt-pl-i" style="height:${h}px"></div>
+          <div class="rt-pl-d">${wd}</div>
+          <div class="rt-pl-dt">${dm}</div>
+        </div>
+      `;
+    }).join("");
 
-  function isTopicDoneFor(tab, uid) {
-    const s = Store.getUnitSteps(uid);
-    if (tab === "vocab") return !!(s.vocab || s.colloc);
-    if (tab === "listen") return !!s.listen;
-    if (tab === "speak") return !!s.roleplay;
-    return false;
-  }
+    const [vung, dang, can] = plan.tiers;
+    const tot = vung + dang + can;
+    const due0 = plan.days[0] || 0;
+    const nextSum = plan.days.slice(1).reduce((a, b) => a + b, 0);
 
-  function renderTopicStrip(forTab) {
-    const due = dueCards().length;
-    const selected = forTab === "vocab" ? state.vocabTopic : state.topic;
     return `
-      <div class="topic-strip" role="tablist" aria-label="Chọn chủ đề lễ tân">
-        ${forTab === "vocab" && due > 0 ? `
-          <button class="topic-pill is-due-tab ${selected === "due" ? "is-active" : ""}" data-topic="due">
-            Cần ôn (${due})
-          </button>
-        ` : ""}
-        ${DATA.units.map((u) => {
-          const done = isTopicDoneFor(forTab, u.id);
-          return `
-            <button class="topic-pill ${selected === u.id ? "is-active" : ""}" data-topic="${esc(u.id)}">
-              <span class="status-ring ${done ? "is-done" : ""}">${done ? ICONS.check : ""}</span>
-              <span>${esc(SHORT_NAMES[u.id])}</span>
-            </button>
-          `;
-        }).join("")}
-        ${forTab === "vocab" ? `
-          <button class="topic-pill ${selected === "custom" ? "is-active" : ""}" data-topic="custom">
-            Tự thêm
-          </button>
-        ` : ""}
+      <div class="rt-plan">
+        <div class="rt-pl-c">
+          <div class="rt-tra-h">Lịch ôn 14 ngày tới</div>
+          <div class="rt-pl-bars">${barsHtml}</div>
+          <div class="rt-pl-s">${due0 ? `Hôm nay ${due0} thẻ` : "Hôm nay hết thẻ"}${nextSum ? `, 13 ngày tới ${nextSum} thẻ.` : "."}</div>
+        </div>
+        <div class="rt-pl-c">
+          <div class="rt-tra-h">Độ vững từ đang ôn</div>
+          <div class="rt-pl-hero">
+            <span class="rt-pl-big">${vung}</span>
+            <span class="rt-pl-unit">/ ${tot} từ vững</span>
+          </div>
+          <div class="rt-pl-stack">
+            ${vung ? `<div class="rt-pl-st is-ok" style="flex:${vung}"></div>` : ""}
+            ${dang ? `<div class="rt-pl-st is-mid" style="flex:${dang}"></div>` : ""}
+            ${can ? `<div class="rt-pl-st is-now" style="flex:${can}"></div>` : ""}
+          </div>
+          <div class="rt-pl-leg">
+            <div class="rt-pl-li"><span class="rt-pl-dot is-ok"></span>Vững (≥7 ngày) <b>${vung}</b></div>
+            <div class="rt-pl-li"><span class="rt-pl-dot is-mid"></span>Đang nhớ <b>${dang}</b></div>
+            <div class="rt-pl-li"><span class="rt-pl-dot is-now"></span>Cần ôn <b>${can}</b></div>
+          </div>
+        </div>
       </div>
     `;
   }
 
-  /* ==================== TAB 1: TỪ VỰNG (WORDS + COLLOCATIONS + SRS + CUSTOM) ==================== */
+  function renderVocabLeft() {
+    const byId = Object.fromEntries(allStudyCards().map((c) => [c.id, c]));
+    const cur = S.vocQueue.length ? byId[S.vocQueue[0]] : null;
+    const countLabel = S.vocQueue.length ? `Còn ${S.vocQueue.length}` : "";
 
-  function renderVocabTab() {
-    if (state.vocabTopic === "custom") {
-      const list = Store.get().myWords;
-      return `
-        ${renderTopicStrip("vocab")}
-        <div class="card">
-          <div class="list-title" style="margin-bottom:10px">Lưu từ gặp lúc đi làm</div>
-          <form id="custom-word-form" class="form-row">
-            <input class="field" name="w" required placeholder="Từ hoặc cụm tiếng Anh">
-            <input class="field" name="vi" required placeholder="Nghĩa tiếng Việt">
-            <input class="field" name="note" placeholder="Ghi chú (không bắt buộc)">
-            <button class="btn btn-primary" type="submit">Lưu</button>
-          </form>
+    let stageHtml = "";
+    let footHtml = "";
+
+    if (!cur) {
+      const emptyMsg = S.vocKind === "mix"
+        ? (learnedMixSets().length ? "Hôm nay đã ôn hết thẻ đến hạn" : "Chưa có bộ nào được đánh dấu đã học")
+        : S.vocKind === "custom"
+          ? "Chưa có từ ngoài quầy nào"
+          : "Xong lượt ôn bộ này";
+      const subMsg = S.vocKind === "mix" && !learnedMixSets().length
+        ? "Mở một bộ bên Từ cốt lõi hoặc Collocation rồi bấm vòng tròn đã học, hệ thống sẽ tự gom vào đây."
+        : "Bấm Ôn cả bộ để ôn lại toàn bộ kể cả các từ chưa đến hạn.";
+      stageHtml = `
+        <div class="ak-msg">
+          <div class="ak-msg-t">${emptyMsg}</div>
+          <div class="ak-msg-s">${subMsg}</div>
+          ${S.vocKind !== "custom" ? `<button class="ak-more" data-voc-all="1">${S.vocKind === "mix" && !learnedMixSets().length ? "Mở Từ cốt lõi" : "Ôn cả bộ"}</button>` : ""}
         </div>
-        ${list.length ? `
-          <div class="card">
-            <div class="list-scroll" style="max-height:none">
-              ${list.map((mw) => `
-                <div class="item-row" style="cursor:default">
-                  ${audioBtn("", mw.w, "Đọc từ")}
-                  <div class="item-main">
-                    <div class="item-en">${esc(mw.w)}</div>
-                    <div class="item-vi">${esc(mw.vi)}${mw.note ? `, ${esc(mw.note)}` : ""}</div>
+      `;
+    } else if (S.vocWay === "flip") {
+      const nextIvl = Store.formatInterval(Store.nextGoodInterval(cur.id));
+      stageHtml = `
+        <div class="ak-stage" data-v-flip="1">
+          <div class="ak-word">${esc(cur.en)}</div>
+          ${cur.ipa ? `<div class="ak-ipa">${esc(cur.ipa)}</div>` : ""}
+          ${S.vocFlipped ? `
+            <div class="ak-ans">
+              <div class="ak-mean">${esc(cur.vi)}</div>
+              ${cur.pos ? `<span class="ak-tag">${esc(cur.pos)}</span>` : ""}
+              ${cur.trap ? `<div class="ak-tag is-trap">${esc(cur.trap)}</div>` : ""}
+              ${cur.note ? `<div class="ak-msg-s" style="margin:0">${esc(cur.note)}</div>` : ""}
+              ${cur.ex ? `
+                <div class="ak-lit">
+                  <button class="ak-spk ${playingUrl === cur.ex_audio ? "is-playing" : ""}" data-play="${esc(cur.ex_audio)}" data-say="${esc(cur.ex)}" aria-label="Nghe câu mẫu">${IC.spk}</button>
+                  <div>
+                    <div class="ak-lit-en">${highlightInSentence(cur.ex, cur.en)}</div>
+                    <div class="ak-lit-vi">${esc(cur.ex_vi)}</div>
                   </div>
-                  <button class="btn-icon" data-del-custom="${esc(mw.id)}" aria-label="Xóa">${ICONS.trash}</button>
                 </div>
-              `).join("")}
+              ` : ""}
             </div>
+          ` : ""}
+        </div>
+      `;
+      footHtml = S.vocFlipped ? `
+        <div class="ak-foot">
+          <div class="ak-rate">
+            <button class="ak-e e1" data-v-grade="0">
+              <span class="ak-el">Quên</span>
+              <span class="ak-iv">lặp lại</span>
+              <span class="ak-kbd">1</span>
+            </button>
+            <button class="ak-e e3" data-v-grade="1">
+              <span class="ak-el">Nhớ</span>
+              <span class="ak-iv">${esc(nextIvl)}</span>
+              <span class="ak-kbd">2</span>
+            </button>
           </div>
-        ` : ""}
+        </div>
+      ` : `
+        <div class="ak-foot">
+          <button class="ak-show" data-v-flip="1">Hiện đáp án <span class="ak-kbd">Space</span></button>
+        </div>
+      `;
+    } else {
+      const res = S.vocTypeRes;
+      const hint = S.vocHint
+        ? cur.en.split(" ").map((p) => p[0] + "_".repeat(Math.max(1, p.length - 1))).join(" ")
+        : "";
+      stageHtml = `
+        <form id="v-type-form" class="rt-go-s">
+          <div class="rt-go-q">${esc(cur.vi)}</div>
+          ${cur.note ? `<div class="ak-msg-s" style="margin:0">${esc(cur.note)}</div>` : ""}
+          <input class="rt-go-i ${res ? (res.ok ? "is-ok" : "is-wrong") : ""}" id="v-type-input"
+            autocomplete="off" autocapitalize="off" spellcheck="false"
+            placeholder="Gõ tiếng Anh..." value="${esc(S.vocTyped)}" ${res ? "disabled" : ""}>
+          ${hint && !res ? `<div style="font-size:18px;font-weight:700;letter-spacing:0.06em;color:var(--dv-now)">${esc(hint)}</div>` : ""}
+          ${res ? `
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-size:22px;font-weight:800;color:${res.ok ? "var(--dv-done)" : "var(--dv-now)"}">${esc(cur.en)}</span>
+              <button class="ak-spk" type="button" data-play="${esc(cur.audio)}" data-say="${esc(cur.en)}" aria-label="Nghe">${IC.spk}</button>
+            </div>
+            ${cur.ex ? `<div class="ak-lit"><div class="ak-lit-en">${highlightInSentence(cur.ex, cur.en)}</div></div>` : ""}
+          ` : ""}
+        </form>
+      `;
+      footHtml = `
+        <div class="ak-foot">
+          <div class="rt-go-f">
+            ${res
+              ? `<button class="ak-show" data-v-type-next="1">Từ tiếp <span class="ak-kbd">Enter</span></button>`
+              : `<button class="rt-go-b" type="button" data-v-hint="1">Gợi ý</button>
+                 <button class="ak-show" type="submit" form="v-type-form">Kiểm tra <span class="ak-kbd">Enter</span></button>`
+            }
+          </div>
+        </div>
       `;
     }
 
-    const items = activeVocabList();
-    const byId = Object.fromEntries(allCards().map((x) => [x.id, x]));
-    const isUnit = state.vocabTopic.startsWith("u");
-    const u = isUnit ? getUnit(state.vocabTopic) : null;
-    const unitDone = isUnit && isTopicDoneFor("vocab", u.id);
-    const masked = state.vocabMode === "type" || state.vocabMode === "colloc";
+    return `
+      <div class="ak" tabindex="0">
+        <div class="ak-head">
+          <div class="ak-ttl">
+            <div class="ak-seg">
+              <button class="${S.vocWay === "flip" ? "is-on" : ""}" data-v-way="flip">Lật thẻ</button>
+              <button class="${S.vocWay === "type" ? "is-on" : ""}" data-v-way="type">Gõ từ</button>
+            </div>
+          </div>
+          ${S.vocKind !== "custom" ? `<button class="ak-all ${S.vocAllMode ? "is-on" : ""}" data-voc-all-toggle="1">Ôn cả bộ</button>` : ""}
+          ${cur ? `<button class="ak-spk ${playingUrl === cur.audio ? "is-playing" : ""}" data-play="${esc(cur.audio)}" data-say="${esc(cur.en)}" aria-label="Nghe phát âm">${IC.spk}</button>` : ""}
+          <div class="ak-cnt">${countLabel}</div>
+        </div>
+        ${stageHtml}
+        ${footHtml}
+      </div>
+    `;
+  }
 
-    let leftBody = "";
-    let rightCount = "";
+  function renderWordRows(cards) {
+    return cards.map((c) => {
+      const off = Store.isOff(c.id);
+      const sub = c.kind === "colloc"
+        ? (c.trap || c.ex)
+        : (c.ipa ? `${c.ipa}  ${c.ex ? c.ex : ""}` : c.note);
+      return `
+        <div class="rt-w ${off ? "is-off" : ""}" data-toggle-off="${esc(c.id)}" title="Bấm để bật hoặc tắt ôn từ này">
+          <div class="rt-wt">
+            <span class="rt-ck" aria-hidden="true"></span>
+            <div class="rt-word">${esc(c.en)}</div>
+            <div class="rt-vi">${esc(c.vi)}</div>
+            <button class="rt-spk ${playingUrl === c.audio ? "is-playing" : ""}" data-play="${esc(c.audio)}" data-say="${esc(c.en)}" aria-label="Nghe ${esc(c.en)}">${IC.spk}</button>
+            ${c.kind === "custom" ? `<button class="rt-spk" data-del-custom="${esc(c.id)}" aria-label="Xóa">${IC.trash}</button>` : ""}
+          </div>
+          ${sub ? `<div class="rt-f">${c.kind === "word" && c.ex ? `${esc(c.ipa)}  ${highlightInSentence(c.ex, c.en)}` : esc(sub)}</div>` : ""}
+        </div>
+      `;
+    }).join("");
+  }
 
-    if (state.vocabMode === "colloc") {
-      const colList = activeCollocs();
-      const idx = state.collocIdx;
-      rightCount = `${Math.min(idx + 1, colList.length)}/${colList.length}`;
-      if (idx >= colList.length) {
-        leftBody = `
-          <div class="done-stage">
-            <div class="done-title">Xong bài điền cụm (${state.collocScore}/${colList.length})</div>
-            <div class="row wrap" style="justify-content:center;margin-top:4px">
-              <button class="btn btn-primary" data-colloc-restart="1">Làm lại</button>
-              <button class="btn" data-tab="listen">Sang Luyện nghe</button>
+  function renderCollocQuizPane() {
+    if (!S.qzQueue.length) {
+      return `
+        <div class="rt-qz">
+          <div class="rt-qz-cau">Xong lượt điền cụm</div>
+          <button class="rt-srcb is-on" data-qz-restart="1" style="height:34px;padding:0 16px">Làm lượt mới</button>
+        </div>
+      `;
+    }
+    const q = S.qzQueue[0];
+    const done = S.qzPick !== null;
+    const shown = done
+      ? q.gap_sentence.replace("___", q.answer)
+      : q.gap_sentence.replace("___", "____");
+    return `
+      <div class="rt-qz">
+        <div class="rt-qz-n">Còn ${S.qzQueue.length}</div>
+        <div class="rt-qz-cau">${esc(shown)}</div>
+        <div class="rt-qz-goi">${esc(q.vi)}</div>
+        <div class="rt-qz-o">
+          ${q.opts.map((opt) => {
+            const cls = done ? (opt === q.answer ? "is-ok" : opt === S.qzPick ? "is-no" : "") : "";
+            return `<button class="rt-qz-b ${cls}" data-qz-pick="${esc(opt)}" ${done ? "disabled" : ""}>${esc(opt)}</button>`;
+          }).join("")}
+        </div>
+        ${done ? `<div class="ak-msg-s" style="max-width:400px">${esc(q.avoid)}</div>` : ""}
+        ${done && S.qzPick !== q.answer ? `<button class="rt-srcb is-on" data-qz-next="1" style="height:34px;padding:0 18px">Tiếp</button>` : ""}
+      </div>
+    `;
+  }
+
+  function renderVocabRight() {
+    if (S.vocKind === "custom") {
+      const cards = cardsForSet("custom", "custom");
+      return `
+        <div class="rt-card ${S.vocHideMean && S.vocWay === "flip" ? "is-masked" : ""}">
+          <div class="rt-head">
+            <div class="rt-title">
+              <span class="rt-g">Từ ngoài quầy</span>
+              <span class="rt-m">tự thêm khi gặp lúc đi làm</span>
             </div>
           </div>
-        `;
-      } else {
-        const cur = colList[idx];
-        const picked = state.collocPicked;
-        const opts = shuffle(cur.options, cur.id);
-        const blankTxt = picked ? cur.answer : "______";
-        const blankCls = picked ? (picked === cur.answer ? "is-ok" : "is-err") : "";
-        const sentenceHtml = esc(cur.gap_sentence).replace("___", `<span class="cloze-blank ${blankCls}">${esc(blankTxt)}</span>`);
-        leftBody = `
-          <div class="card-stage" style="cursor:default;align-items:stretch">
-            <div class="card-vi" style="text-align:left;font-size:15px">${esc(cur.vi)}</div>
-            <div class="cloze-sentence">${sentenceHtml}</div>
-            <div class="opt-grid">
-              ${opts.map((opt) => {
-                let cls = "";
-                if (picked) {
-                  if (opt === cur.answer) cls = "is-ok";
-                  else if (opt === picked) cls = "is-err";
-                }
-                return `<button class="opt-btn ${cls}" data-colloc-pick="${esc(opt)}" ${picked ? "disabled" : ""}>${esc(opt)}</button>`;
-              }).join("")}
+          <form id="custom-word-form" class="form-grid">
+            <input class="field" name="w" required placeholder="Từ tiếng Anh">
+            <input class="field" name="vi" required placeholder="Nghĩa tiếng Việt">
+            <input class="field" name="note" placeholder="Ghi chú">
+            <button class="rt-srcb is-on" type="submit" style="height:38px;padding:0 16px">Lưu</button>
+          </form>
+          <div class="rt-words">${cards.length ? renderWordRows(cards) : `<div class="ak-msg"><div class="ak-msg-s">Thêm từ bạn gặp thực tế, thẻ sẽ tự hiện bên trái để ôn.</div></div>`}</div>
+        </div>
+      `;
+    }
+
+    if (S.vocKind === "mix") {
+      const sets = learnedMixSets();
+      return `
+        <div class="rt-card">
+          <div class="rt-head">
+            <div class="rt-title">
+              <span class="rt-g">Ôn tổng hợp</span>
+              <span class="rt-m">${sets.length ? `${sets.length} bộ đã học` : "các bộ bạn tick đã học sẽ gom ở đây"}</span>
             </div>
-            ${picked ? `
-              <div class="card-back">
-                <div class="card-trap">${esc(cur.avoid)}</div>
-                <div class="card-ex">
-                  ${audioBtn(cur.ex_audio, cur.ex)}
-                  <div>
-                    <div class="card-ex-en">${esc(cur.ex)}</div>
-                    <div class="card-ex-vi">${esc(cur.ex_vi)}</div>
+          </div>
+          <div class="rt-mix-list">
+            ${sets.length ? sets.map((s) => {
+              const clk = Store.deckClock(s.cards.map((c) => c.id));
+              const lbl = clk.due ? `Còn ${clk.due}` : clk.k > 0 ? (clk.k === 1 ? "Mai" : `${clk.k} ngày nữa`) : "";
+              const open = !!S.openMixSets[s.key];
+              return `
+                <div class="rt-mix-item ${open ? "is-open" : ""}">
+                  <div class="rt-mix-row" data-mix-toggle="${esc(s.key)}">
+                    <span class="rt-kind-tag k-${s.kind === "colloc" ? "col" : s.kind}">${esc(s.kindShort)}</span>
+                    <span class="rt-mix-name">${esc(s.name)}</span>
+                    <span class="rt-mix-due ${clk.due ? "" : clk.soon ? "is-soon" : "is-later"}">
+                      ${lbl ? clockHtml(clk, true) : ""}${esc(lbl)}
+                    </span>
+                    <button class="rt-mix-open" data-mix-open-kind="${s.kind}" data-mix-open-u="${esc(s.unitId)}">Mở</button>
                   </div>
+                  ${open ? `<div style="padding-left:6px">${renderWordRows(s.cards)}</div>` : ""}
                 </div>
-              </div>
-            ` : ""}
-          </div>
-          ${picked ? `<button class="btn btn-primary btn-lg" style="width:100%" data-colloc-next="1">Câu tiếp</button>` : ""}
-        `;
-      }
-    } else {
-      const q = state.vocabQueue;
-      rightCount = `Còn ${q.length}`;
-      const cur = q.length ? byId[q[0]] : null;
-      if (!cur) {
-        leftBody = `
-          <div class="done-stage">
-            <div class="done-title">Đã xong lượt này</div>
-            <div class="done-sub">${state.vocabTopic === "due" ? "Hết thẻ đến hạn hôm nay." : "Toàn bộ từ và cụm đã được lưu vào lịch ôn nhắc lại."}</div>
-            <div class="row wrap" style="justify-content:center;margin-top:4px">
-              <button class="btn btn-primary" data-vocab-restart="1">Ôn lại lượt này</button>
-              <button class="btn" data-vocab-mode="colloc">Điền cụm Collocation</button>
-              <button class="btn" data-tab="listen">Sang Luyện nghe</button>
-            </div>
-          </div>
-        `;
-      } else if (state.vocabMode === "cards") {
-        leftBody = `
-          <div class="card-stage" data-v-flip="1">
-            ${audioBtn(cur.audio, cur.en, "Nghe phát âm")}
-            <div class="card-word">${esc(cur.en)}</div>
-            ${cur.ipa ? `<div class="card-ipa">${esc(cur.ipa)}</div>` : ""}
-            ${state.vocabFlipped ? `
-              <div class="card-back">
-                <div class="card-vi">${esc(cur.vi)}</div>
-                ${cur.trap ? `<div class="card-trap">${esc(cur.trap)}</div>` : ""}
-                ${cur.note ? `<div class="card-note">${esc(cur.note)}</div>` : ""}
-                ${cur.ex ? `
-                  <div class="card-ex">
-                    ${audioBtn(cur.ex_audio, cur.ex, "Nghe câu mẫu")}
-                    <div>
-                      <div class="card-ex-en">${esc(cur.ex)}</div>
-                      <div class="card-ex-vi">${esc(cur.ex_vi)}</div>
-                    </div>
-                  </div>
-                ` : ""}
-              </div>
-            ` : ""}
-          </div>
-          ${state.vocabFlipped ? `
-            <div class="grade-row">
-              <button class="grade-btn btn-err-soft" data-v-grade="0">Quên</button>
-              <button class="grade-btn btn-ok" data-v-grade="1">Nhớ</button>
-            </div>
-          ` : `
-            <button class="btn btn-primary btn-lg" style="width:100%" data-v-flip="1">Xem nghĩa</button>
-          `}
-        `;
-      } else {
-        const res = state.vocabTypeRes;
-        const hint = state.vocabHint
-          ? cur.en.split(" ").map((p) => p[0] + "_".repeat(Math.max(1, p.length - 1))).join(" ")
-          : "";
-        leftBody = `
-          <div class="card-stage" style="cursor:default">
-            <div class="card-vi" style="font-size:21px">${esc(cur.vi)}</div>
-            ${cur.note ? `<div class="card-note" style="width:100%">${esc(cur.note)}</div>` : ""}
-            ${hint ? `<div class="card-ipa" style="font-weight:700;color:var(--accent-text)">${esc(hint)}</div>` : ""}
-            <form id="v-type-form" style="width:100%;display:flex;gap:8px;margin-top:4px">
-              <input class="type-input" id="v-type-input" autocomplete="off" autocapitalize="off" spellcheck="false"
-                placeholder="Gõ tiếng Anh..." value="${esc(state.vocabTyped)}" ${res ? "disabled" : ""}>
-              ${res ? "" : `<button class="btn btn-primary" type="submit">Kiểm tra</button>`}
-            </form>
-            ${res ? `
-              <div class="card-back">
-                <div class="row-between wrap">
-                  <strong style="color:${res.ok ? "var(--ok)" : "var(--err)"}">${res.ok ? "Đúng" : "Chưa đúng"}</strong>
-                  <div class="row">
-                    <strong>${esc(cur.en)}</strong>
-                    ${audioBtn(cur.audio, cur.en)}
-                  </div>
-                </div>
-                ${cur.ex ? `
-                  <div class="card-ex">
-                    ${audioBtn(cur.ex_audio, cur.ex)}
-                    <div>
-                      <div class="card-ex-en">${esc(cur.ex)}</div>
-                      <div class="card-ex-vi">${esc(cur.ex_vi)}</div>
-                    </div>
-                  </div>
-                ` : ""}
-              </div>
-            ` : `
-              <div class="row wrap" style="justify-content:center">
-                <button class="btn btn-sm" type="button" data-v-hint="1">Gợi ý</button>
-                <button class="btn btn-sm" type="button" data-play="${esc(cur.audio)}" data-say="${esc(cur.en)}">Nghe phát âm</button>
+              `;
+            }).join("") : `
+              <div class="ak-msg">
+                <div class="ak-msg-s">Khi học xong một chủ đề, bấm vòng tròn góc trên phải để chốt vào Ôn tổng hợp.</div>
               </div>
             `}
           </div>
-          ${res ? `<button class="btn btn-primary btn-lg" style="width:100%" data-v-type-next="1">Từ tiếp</button>` : ""}
-        `;
-      }
+        </div>
+      `;
+    }
+
+    const u = getUnit(S.vocSel);
+    const stepKey = S.vocKind === "word" ? "vocab" : "colloc";
+    const isDone = !!Store.getUnitSteps(u.id)[stepKey];
+    const cards = cardsForSet(S.vocKind, u.id);
+    const hasQuiz = S.vocKind === "colloc";
+    const activePane = hasQuiz ? S.vocPane : "list";
+    const maskOn = S.vocHideMean && S.vocWay === "flip" && activePane === "list";
+
+    return `
+      <div class="rt-card ${maskOn ? "is-masked" : ""}">
+        <div class="rt-head">
+          <div class="rt-title">
+            <span class="rt-g">${esc(u.title)}</span>
+            <span class="rt-m">${esc(u.subtitle)}</span>
+          </div>
+          <div class="rt-btns">
+            ${ringHtml(isDone, `data-toggle-set-done="${esc(u.id)}" title="${isDone ? "Đã học, bấm để bỏ" : "Bấm khi đã học xong"}"`, true)}
+          </div>
+        </div>
+
+        <div class="rt-srcbar">
+          ${hasQuiz ? `
+            <button class="rt-srcb ${activePane === "list" ? "is-on" : ""}" data-voc-pane="list">Danh sách</button>
+            <button class="rt-srcb ${activePane === "quiz" ? "is-on" : ""}" data-voc-pane="quiz">Điền từ</button>
+          ` : ""}
+          ${S.vocWay === "flip" && activePane === "list" ? `
+            <button class="rt-srcb rt-mask ${S.vocHideMean ? "is-on" : ""}" data-toggle-mask="1">${S.vocHideMean ? "Hiện nghĩa" : "Ẩn nghĩa"}</button>
+          ` : ""}
+        </div>
+
+        ${activePane === "quiz" ? renderCollocQuizPane() : `<div class="rt-words">${renderWordRows(cards)}</div>`}
+      </div>
+    `;
+  }
+
+  function renderVocabPage() {
+    const due = totalDueCount();
+    const kinds = [
+      ["mix", due > 0 ? `Ôn tổng hợp (${due})` : "Ôn tổng hợp"],
+      ["word", "Từ cốt lõi"],
+      ["colloc", "Collocation"],
+      ["custom", "Tự thêm"]
+    ];
+
+    let stripHtml = "";
+    if (S.vocKind === "word" || S.vocKind === "colloc") {
+      const stepKey = S.vocKind === "word" ? "vocab" : "colloc";
+      stripHtml = `
+        <div class="rt-tabs">
+          ${DATA.units.map((u) => {
+            const done = !!Store.getUnitSteps(u.id)[stepKey];
+            const cards = cardsForSet(S.vocKind, u.id);
+            const clk = done ? Store.deckClock(cards.map((c) => c.id)) : null;
+            return `
+              <div class="rt-tab ${S.vocSel === u.id ? "is-sel" : ""}" data-voc-sel="${esc(u.id)}" role="button" tabindex="0">
+                <div class="rt-tab-g">${esc(TAB_NAME[u.id])}</div>
+                ${done ? clockHtml(clk, false) : ringHtml(false, `data-toggle-set-done="${esc(u.id)}" title="Đánh dấu đã học"`)}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
     }
 
     return `
-      ${renderTopicStrip("vocab")}
-      <div class="study-grid">
-        <div class="study-card">
-          <div class="row-between wrap">
-            <div class="seg">
-              <button class="seg-btn ${state.vocabMode === "cards" ? "is-active" : ""}" data-vocab-mode="cards">Lật thẻ</button>
-              <button class="seg-btn ${state.vocabMode === "type" ? "is-active" : ""}" data-vocab-mode="type">Gõ từ</button>
-              <button class="seg-btn ${state.vocabMode === "colloc" ? "is-active" : ""}" data-vocab-mode="colloc">Điền cụm</button>
-            </div>
-            <span class="count-tag ${state.vocabTopic === "due" ? "is-warn" : ""}">${rightCount}</span>
-          </div>
-          ${leftBody}
+      <div class="rt ${S.vocWay === "type" ? "is-typing-mode" : ""}">
+        <div class="rt-kinds">
+          ${kinds.map(([id, label]) => `<button class="${S.vocKind === id ? "is-on" : ""}" data-voc-kind="${id}">${esc(label)}</button>`).join("")}
         </div>
+        ${stripHtml}
+        <div class="rt-grid">
+          ${renderVocabLeft()}
+          ${renderVocabRight()}
+        </div>
+        ${S.vocKind === "mix" ? renderPlan() : ""}
+      </div>
+    `;
+  }
 
-        <div class="list-panel ${masked ? "is-masked" : ""}">
-          <div class="list-head">
-            <div class="list-title">${u ? esc(u.title) : "Thẻ cần ôn hôm nay"}</div>
-            ${isUnit ? `
-              <button class="status-ring is-big ${unitDone ? "is-done" : ""}" data-toggle-done="vocab"
-                aria-label="${unitDone ? "Bỏ đánh dấu đã học" : "Đánh dấu đã học"}" title="${unitDone ? "Đã học" : "Đánh dấu đã học"}">
-                ${unitDone ? ICONS.check : ""}
-              </button>
-            ` : ""}
-          </div>
-          ${isUnit ? `
-            <div class="seg" style="align-self:flex-start">
-              <button class="seg-btn ${state.vocabFilter === "all" ? "is-active" : ""}" data-v-filter="all">Tất cả</button>
-              <button class="seg-btn ${state.vocabFilter === "word" ? "is-active" : ""}" data-v-filter="word">Từ đơn</button>
-              <button class="seg-btn ${state.vocabFilter === "colloc" ? "is-active" : ""}" data-v-filter="colloc">Collocation</button>
+  /* ==================== TAB 2: LUYỆN NGHE (EXACT nghe.js) ==================== */
+
+  function renderListenPage() {
+    const list = allDialogues();
+    const cur = list.find((d) => d.id === S.listenId) || list[0];
+    const st = Store.get();
+    const speed = st.speed || 1;
+    const ds = S.dState;
+    const done = !!st.dialogDone[cur.id];
+    const meanings = wordLookupMap();
+    const pickedMap = S.listenQuizPicked[cur.id] || {};
+
+    const filters = [
+      ["all", "Tất cả", () => true],
+      ["a2", "Cơ bản A2", (d) => d.levelKey === "a2"],
+      ["b1", "Thực chiến B1", (d) => d.levelKey === "b1"],
+      ["todo", "Chưa nghe", (d) => !st.dialogDone[d.id]],
+      ["done", "Đã nghe", (d) => !!st.dialogDone[d.id]]
+    ];
+    const filtered = list.filter(filters.find((f) => f[0] === S.listenFilter)[2]);
+
+    return `
+      <div class="ng-play">
+        <div class="ng-l">
+          <div class="ng-head">
+            <div>
+              <div class="ng-eye">
+                <span class="ng-sec-lbl ${done ? "is-ok" : ""}">${done ? "Đã nghe" : "Đang nghe"}</span>
+                <span class="ng-chip">${esc(cur.unitName)}</span>
+                <span class="ng-chip">${esc(cur.levelLbl)}</span>
+              </div>
+              <div class="ng-spot-t">${esc(cur.title)}</div>
+              <div class="ng-spot-sub">${esc(cur.context)}</div>
             </div>
-          ` : ""}
-          <div class="list-scroll">
-            ${items.map((it) => {
-              const st = Store.cardStatus(it.id);
+            ${ringHtml(done, `data-toggle-d-done="${esc(cur.id)}" title="${done ? "Đã nghe" : "Đánh dấu đã nghe"}"`, true)}
+          </div>
+
+          <div class="ng-bar" id="ng-bar" role="slider" aria-label="Tiến độ">
+            <i id="ng-fill" style="width:${ds.duration > 0 ? Math.min(100, (ds.time / ds.duration) * 100) : 0}%"></i>
+          </div>
+          <div class="ng-tm">
+            <span id="ng-now">${mm(ds.time)}</span>
+            <span id="ng-dur">${mm(ds.duration || cur.duration)}</span>
+          </div>
+
+          <div class="ng-ctl">
+            <button class="ng-ic ${ds.loopIndex >= 0 ? "is-on" : ""}" id="ng-loop-btn" data-d-loop="1" title="Lặp câu này" aria-label="Lặp câu này">${IC.loop}</button>
+            <button class="ng-ic" data-d-jump="-1" title="Câu trước" aria-label="Câu trước">${IC.prev}</button>
+            <button class="ng-ic is-main" id="ng-play-btn" data-d-toggle="1" aria-label="${ds.paused ? "Phát" : "Tạm dừng"}">${ds.paused ? IC.play : IC.pause}</button>
+            <button class="ng-ic" data-d-jump="1" title="Câu sau" aria-label="Câu sau">${IC.next}</button>
+            <button class="ng-ic" data-d-speed="1" title="Tốc độ">${String(speed).replace(".", ",")}x</button>
+          </div>
+
+          <div class="ng-w-sec">
+            <span>Từ trong bài</span>
+            <span>${cur.focus_terms.length} từ</span>
+          </div>
+          <div class="ng-words">
+            ${cur.focus_terms.map((term) => {
+              const m = meanings.get(term.toLowerCase()) || "";
               return `
-                <button class="item-row" data-play="${esc(it.audio)}" data-say="${esc(it.en)}">
-                  <span class="dot is-${st}"></span>
-                  <div class="item-main">
-                    <div class="row wrap" style="gap:6px">
-                      <span class="item-en">${esc(it.en)}</span>
-                      ${it.kind === "colloc" ? `<span class="item-kind">Cụm</span>` : ""}
-                    </div>
-                    <div class="item-vi">${esc(it.vi)}</div>
-                  </div>
-                  <span class="btn-icon ${playingClip === it.audio ? "is-playing" : ""}" aria-hidden="true">${ICONS.vol}</span>
+                <button class="ng-w" data-d-term="${esc(term)}" title="Bấm nhảy tới câu dùng từ này">
+                  <b>${esc(term)}</b>
+                  ${m ? `<span>${esc(m)}</span>` : ""}
                 </button>
               `;
             }).join("")}
           </div>
         </div>
-      </div>
-    `;
-  }
 
-  /* ==================== TAB 2: LUYỆN NGHE ==================== */
-
-  function renderListenTab() {
-    const u = getUnit(state.topic);
-    const d = u.dialogues[state.listenLevel] || u.dialogues[0];
-    const st = Store.get();
-    const speed = st.speed || 1;
-    const ds = state.dState;
-    const pickedMap = state.quizPicked[d.id] || {};
-    const done = !!st.dialogDone[d.id];
-
-    return `
-      ${renderTopicStrip("listen")}
-      <div class="listen-grid">
-        <div class="player-panel">
-          <div class="row-between">
-            <div class="seg">
-              <button class="seg-btn ${state.listenLevel === 0 ? "is-active" : ""}" data-d-level="0">Cơ bản A2</button>
-              <button class="seg-btn ${state.listenLevel === 1 ? "is-active" : ""}" data-d-level="1">Thực chiến B1</button>
+        <div class="ng-r">
+          <div class="ng-rh">
+            <div class="ng-tabs">
+              <button class="ng-tab ${S.listenPane === "lines" ? "is-on" : ""}" data-d-pane="lines">Lời thoại</button>
+              <button class="ng-tab ${S.listenPane === "quiz" ? "is-on" : ""}" data-d-pane="quiz">Nghe hiểu (${cur.quiz.length})</button>
             </div>
-            <button class="status-ring is-big ${done ? "is-done" : ""}" data-toggle-dialog-done="${esc(d.id)}"
-              aria-label="${done ? "Đã nghe" : "Đánh dấu đã nghe"}" title="${done ? "Đã nghe" : "Đánh dấu đã nghe"}">
-              ${done ? ICONS.check : ""}
-            </button>
+            ${S.listenPane === "lines" ? `
+              <div style="display:flex;gap:6px">
+                <button class="ng-btn ${S.listenHide ? "is-on" : ""}" data-d-hide="1">${S.listenHide ? "Hiện lời" : "Ẩn lời"}</button>
+                <button class="ng-btn ${S.listenVi ? "is-on" : ""}" data-d-vi="1">Dịch</button>
+              </div>
+            ` : ""}
           </div>
 
-          <div>
-            <div class="list-title">${esc(d.title)}</div>
-            <div class="item-vi" style="margin-top:3px">${esc(d.context)}</div>
-          </div>
-
-          <div>
-            <div class="seek-bar" id="d-seek-bar" role="slider" aria-label="Tiến độ bài nghe">
-              <div class="seek-fill" id="d-seek-fill" style="width:${ds.duration > 0 ? Math.min(100, (ds.time / ds.duration) * 100) : 0}%"></div>
-            </div>
-            <div class="time-row">
-              <span id="d-time-now">${fmtTime(ds.time)}</span>
-              <span id="d-time-dur">${fmtTime(ds.duration || d.duration)}</span>
-            </div>
-          </div>
-
-          <div class="transport">
-            <button class="btn-icon ${ds.loopIndex >= 0 ? "is-on" : ""}" id="d-loop-btn" data-d-loop="1" title="Lặp câu này" aria-label="Lặp câu này">${ICONS.loop}</button>
-            <button class="btn-icon" data-d-jump="-1" title="Câu trước" aria-label="Câu trước">${ICONS.prev}</button>
-            <button class="btn-icon is-main" id="d-play-btn" data-d-toggle="1" aria-label="${ds.paused ? "Phát" : "Tạm dừng"}">${ds.paused ? ICONS.play : ICONS.pause}</button>
-            <button class="btn-icon" data-d-jump="1" title="Câu sau" aria-label="Câu sau">${ICONS.next}</button>
-            <button class="speed-btn" data-d-speed="1" title="Đổi tốc độ">${String(speed).replace(".", ",")}x</button>
-          </div>
-
-          <div class="chip-wrap">
-            ${d.focus_terms.map((t) => `<button class="term-chip" data-d-term="${esc(t)}">${esc(t)}</button>`).join("")}
-          </div>
-        </div>
-
-        <div class="transcript-panel">
-          <div class="row-between wrap">
-            <div class="list-title">Lời thoại</div>
-            <div class="row">
-              <button class="btn btn-sm ${state.hideLines ? "btn-primary" : ""}" data-d-hide="1">${state.hideLines ? "Hiện lời" : "Ẩn lời"}</button>
-              <button class="btn btn-sm ${state.showVi ? "btn-primary" : ""}" data-d-vi="1">${state.showVi ? "Ẩn dịch" : "Hiện dịch"}</button>
-            </div>
-          </div>
-
-          <div class="transcript-box ${state.hideLines ? "is-hide-lines" : ""}" id="d-transcript">
-            ${d.lines.map((ln, idx) => {
-              const isR = ln.sp === "R";
-              const peek = !!state.peeked[`${d.id}-${idx}`];
-              return `
-                <div class="bubble-row is-${ln.sp} ${ds.index === idx ? "is-active" : ""} ${peek ? "is-peek" : ""}" data-line-idx="${idx}">
-                  <div class="bubble-sp">${isR ? "Lễ tân" : "Khách"}</div>
-                  <div class="bubble">
-                    <div class="bubble-en">${highlightTerms(ln.en, d.focus_terms)}</div>
-                    ${state.showVi && (!state.hideLines || peek) ? `<div class="bubble-vi">${esc(ln.vi)}</div>` : ""}
-                  </div>
-                </div>
-              `;
-            }).join("")}
-          </div>
-
-          <div class="list-title" style="margin-top:4px">Nghe hiểu</div>
-          <div class="quiz-list">
-            ${d.quiz.map((q, qi) => {
-              const picked = pickedMap[qi];
-              return `
-                <div class="quiz-card">
-                  <div class="quiz-q">${qi + 1}. ${esc(q.q)}</div>
-                  <div class="quiz-opts">
-                    ${q.options.map((opt, oi) => {
-                      let cls = "";
-                      if (picked !== undefined) {
-                        if (oi === q.ans) cls = "is-ok";
-                        else if (oi === picked) cls = "is-err";
-                      }
-                      return `<button class="quiz-opt ${cls}" data-d-quiz="${qi}" data-d-opt="${oi}" ${picked !== undefined ? "disabled" : ""}>${esc(opt)}</button>`;
-                    }).join("")}
-                  </div>
-                  ${picked !== undefined ? `
-                    <div class="quiz-explain">
-                      <span>${esc(q.explain)}</span>
-                      <button class="btn btn-sm" data-d-evidence="${q.line_idx}">Nghe lại câu này</button>
+          <div class="ng-box-wrap">
+            ${S.listenPane === "lines" ? `
+              <div class="ng-box ${S.listenHide ? "is-hide" : ""}" id="ng-box">
+                ${cur.lines.map((ln, idx) => {
+                  const isR = ln.sp === "R";
+                  const peek = !!S.listenPeek[`${cur.id}-${idx}`];
+                  return `
+                    <div class="ng-ln is-${ln.sp} ${ds.index === idx ? "is-on" : ""} ${peek ? "is-peek" : ""}" data-line-idx="${idx}">
+                      <div class="ng-ava" title="${isR ? "Lễ tân" : "Khách"}">${isR ? "LT" : "K"}</div>
+                      <div class="ng-bb">
+                        <div class="ng-tx">${highlightDialogue(ln.en, cur.focus_terms)}</div>
+                        ${S.listenVi && (!S.listenHide || peek) ? `<div class="ng-vi">${esc(ln.vi)}</div>` : ""}
+                      </div>
                     </div>
-                  ` : ""}
-                </div>
-              `;
-            }).join("")}
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  /* ==================== TAB 3: LUYỆN NÓI (PHẢN XẠ TẠI QUẦY) ==================== */
-
-  function renderSpeakTab() {
-    const u = getUnit(state.topic);
-    const items = u.roleplays;
-    const idx = Math.max(0, Math.min(items.length - 1, state.speakIdx));
-    const cur = items[idx];
-    const isSelf = state.speakMode === "self";
-    const choices = shuffle(cur.choices, cur.id);
-    const done = !!Store.get().roleDone[cur.id];
-
-    return `
-      ${renderTopicStrip("speak")}
-      <div class="speak-shell">
-        <div class="study-card">
-          <div class="row-between wrap">
-            <div class="seg">
-              <button class="seg-btn ${isSelf ? "is-active" : ""}" data-s-mode="self">Tự nói</button>
-              <button class="seg-btn ${!isSelf ? "is-active" : ""}" data-s-mode="choice">Chọn câu</button>
-            </div>
-            <div class="pager">
-              <button class="btn-icon" data-s-jump="-1" aria-label="Tình huống trước">${ICONS.prev}</button>
-              <span class="pager-num">${idx + 1}/${items.length}</span>
-              <button class="btn-icon" data-s-jump="1" aria-label="Tình huống sau">${ICONS.next}</button>
-            </div>
-          </div>
-
-          <div style="font-size:15.5px;font-weight:700">${esc(cur.situation)}</div>
-
-          <div class="guest-card">
-            <div class="row-between wrap">
-              <div class="row">
-                ${audioBtn(cur.guest_audio, cur.guest_en, "Nghe khách nói")}
-                <strong style="font-size:13.5px">Khách nói</strong>
+                  `;
+                }).join("")}
               </div>
-              <button class="btn btn-sm" data-s-hide="1">${state.speakHideGuest ? "Hiện chữ" : "Ẩn chữ"}</button>
-            </div>
-            <div class="guest-quote ${state.speakHideGuest ? "is-blur" : ""}">${esc(cur.guest_en)}</div>
-            ${state.speakHideGuest ? "" : `<div class="item-vi">${esc(cur.guest_vi)}</div>`}
-          </div>
-
-          ${isSelf ? `
-            ${!state.speakRevealed ? `
-              <button class="btn btn-primary btn-lg" style="width:100%" data-s-reveal="1">Xem và nghe câu mẫu</button>
             ` : `
-              <div class="compare-grid">
-                <div class="compare-box is-avoid">
-                  <span class="compare-label">Đừng nói</span>
-                  <div style="font-weight:600">${esc(cur.avoid_en)}</div>
-                  <div class="item-vi">${esc(cur.avoid_why)}</div>
+              <div class="ng-box">
+                <div class="ng-quiz">
+                  ${cur.quiz.map((q, qi) => {
+                    const picked = pickedMap[qi];
+                    return `
+                      <div class="ng-qcard">
+                        <div class="ng-qq">${qi + 1}. ${esc(q.q)}</div>
+                        ${q.options.map((opt, oi) => {
+                          const cls = picked !== undefined ? (oi === q.ans ? "is-ok" : oi === picked ? "is-err" : "") : "";
+                          return `<button class="ng-qopt ${cls}" data-d-quiz="${qi}" data-d-opt="${oi}" ${picked !== undefined ? "disabled" : ""}>${esc(opt)}</button>`;
+                        }).join("")}
+                        ${picked !== undefined ? `
+                          <div class="ng-qex">
+                            <span>${esc(q.explain)}</span>
+                            <button class="ng-btn" data-d-evidence="${q.line_idx}">Nghe câu bằng chứng</button>
+                          </div>
+                        ` : ""}
+                      </div>
+                    `;
+                  }).join("")}
                 </div>
-                <div class="compare-box is-model">
-                  <div class="row-between">
-                    <span class="compare-label">Câu chuẩn lễ tân</span>
-                    ${audioBtn(cur.model_audio, cur.model_en, "Nghe câu chuẩn")}
-                  </div>
-                  <div style="font-weight:600">${esc(cur.model_en)}</div>
-                  <div class="item-vi">${esc(cur.model_vi)}</div>
-                </div>
-              </div>
-              <div class="grade-row">
-                <button class="grade-btn btn-err-soft" data-s-grade="0">Còn khựng</button>
-                <button class="grade-btn btn-ok" data-s-grade="1">${done ? "Vẫn chắc" : "Nói được"}</button>
               </div>
             `}
-          ` : `
-            <div class="choice-stack">
-              ${choices.map((ch, ci) => {
-                let cls = "";
-                if (state.speakPicked !== null) {
-                  if (ch.ok) cls = "is-ok";
-                  else if (ci === state.speakPicked) cls = "is-err";
-                }
-                return `
-                  <button class="role-choice ${cls}" data-s-pick="${ci}" ${state.speakPicked !== null ? "disabled" : ""}>
-                    <div>${esc(ch.en)}</div>
-                    ${state.speakPicked !== null ? `<span class="role-why">${esc(ch.why)}</span>` : ""}
-                  </button>
-                `;
-              }).join("")}
-            </div>
-            ${state.speakPicked !== null ? `
-              <div class="compare-box is-model">
-                <div class="row-between">
-                  <span class="compare-label">Nghe lại câu chuẩn</span>
-                  ${audioBtn(cur.model_audio, cur.model_en, "Nghe câu chuẩn")}
-                </div>
-                <div style="font-weight:600">${esc(cur.model_en)}</div>
-                <div class="item-vi">${esc(cur.model_vi)}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ld-pills">
+        ${filters.map(([k, lbl, fn]) => `
+          <button class="ld-pill ${S.listenFilter === k ? "is-on" : ""}" data-d-filter="${k}">
+            <span>${lbl}</span><span class="ld-pill-n">${list.filter(fn).length}</span>
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="ld-cards">
+        ${filtered.map((d) => {
+          const isCur = d.id === cur.id;
+          const isD = !!st.dialogDone[d.id];
+          return `
+            <button class="ng-card ${isCur ? "is-cur" : ""} ${isD ? "is-done" : ""}" data-pick-dialogue="${esc(d.id)}">
+              <div class="ng-ctop">
+                <span class="ng-cmeta ${isD ? "is-ok" : ""}">${esc(d.unitName)}  ${esc(d.levelLbl)}</span>
+                <span class="ng-cmeta">${mm(d.duration)}</span>
               </div>
-              <button class="btn btn-primary btn-lg" style="width:100%" data-s-jump="1">Tình huống tiếp</button>
+              <div class="ng-ctitle">${esc(d.title)}</div>
+              <div class="ng-cwords">${esc(d.focus_terms.slice(0, 4).join(", "))}</div>
+            </button>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  /* ==================== TAB 3: LUYỆN NÓI ==================== */
+
+  function renderSpeakPage() {
+    const u = getUnit(S.speakUnit);
+    const items = u.roleplays;
+    const idx = Math.max(0, Math.min(items.length - 1, S.speakIdx));
+    const cur = items[idx];
+    const isSelf = S.speakMode === "self";
+    const choices = shuffle(cur.choices, cur.id);
+    const st = Store.get();
+    const unitDone = !!Store.getUnitSteps(u.id).roleplay;
+
+    return `
+      <div class="rt-tabs">
+        ${DATA.units.map((unit) => {
+          const done = !!Store.getUnitSteps(unit.id).roleplay;
+          return `
+            <div class="rt-tab ${S.speakUnit === unit.id ? "is-sel" : ""}" data-sp-unit="${esc(unit.id)}" role="button" tabindex="0">
+              <div class="rt-tab-g">${esc(TAB_NAME[unit.id])}</div>
+              ${ringHtml(done, `data-sp-unit-done="${esc(unit.id)}" title="${done ? "Đã luyện xong" : "Đánh dấu xong"}"`)}
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      <div class="rt-grid">
+        <div class="ak">
+          <div class="ak-head">
+            <div class="ak-ttl">
+              <div class="ak-seg">
+                <button class="${isSelf ? "is-on" : ""}" data-sp-mode="self">Tự nói</button>
+                <button class="${!isSelf ? "is-on" : ""}" data-sp-mode="choice">Chọn câu</button>
+              </div>
+            </div>
+            <button class="ak-all ${S.speakHideGuest ? "is-on" : ""}" data-sp-hide="1">${S.speakHideGuest ? "Hiện lời khách" : "Ẩn lời khách"}</button>
+            <div class="ak-cnt">${idx + 1}/${items.length}</div>
+          </div>
+
+          <div class="ak-stage" style="cursor:default;align-items:stretch;padding:14px 18px">
+            <div style="font-size:14px;font-weight:600;color:var(--muted);text-align:left;margin-bottom:8px">${esc(cur.situation)}</div>
+            <div class="sp-guest">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                <span style="font-size:12px;font-weight:700;color:var(--muted)">Khách nói</span>
+                <button class="ak-spk ${playingUrl === cur.guest_audio ? "is-playing" : ""}" data-play="${esc(cur.guest_audio)}" data-say="${esc(cur.guest_en)}" aria-label="Nghe khách nói">${IC.spk}</button>
+              </div>
+              <div class="sp-quote ${S.speakHideGuest ? "is-blur" : ""}">${esc(cur.guest_en)}</div>
+              ${S.speakHideGuest ? "" : `<div class="ak-lit-vi">${esc(cur.guest_vi)}</div>`}
+            </div>
+
+            ${isSelf && S.speakRevealed ? `
+              <div class="sp-compare">
+                <div class="sp-box is-no">
+                  <span class="sp-lbl">Đừng nói</span>
+                  <div style="font-weight:600;font-size:14px">${esc(cur.avoid_en)}</div>
+                  <div class="ak-lit-vi">${esc(cur.avoid_why)}</div>
+                </div>
+                <div class="sp-box is-ok">
+                  <div style="display:flex;align-items:center;justify-content:space-between">
+                    <span class="sp-lbl">Câu chuẩn lễ tân</span>
+                    <button class="ak-spk ${playingUrl === cur.model_audio ? "is-playing" : ""}" data-play="${esc(cur.model_audio)}" data-say="${esc(cur.model_en)}" aria-label="Nghe câu chuẩn">${IC.spk}</button>
+                  </div>
+                  <div style="font-weight:600;font-size:14px">${esc(cur.model_en)}</div>
+                  <div class="ak-lit-vi">${esc(cur.model_vi)}</div>
+                </div>
+              </div>
             ` : ""}
-          `}
+
+            ${!isSelf ? `
+              <div class="sp-choices">
+                ${choices.map((ch, ci) => {
+                  const cls = S.speakPicked !== null ? (ch.ok ? "is-ok" : ci === S.speakPicked ? "is-no" : "") : "";
+                  return `
+                    <button class="sp-opt ${cls}" data-sp-pick="${ci}" ${S.speakPicked !== null ? "disabled" : ""}>
+                      ${esc(ch.en)}
+                      ${S.speakPicked !== null ? `<span class="sp-why">${esc(ch.why)}</span>` : ""}
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            ` : ""}
+          </div>
+
+          <div class="ak-foot">
+            ${isSelf ? (S.speakRevealed ? `
+              <div class="ak-rate">
+                <button class="ak-e e1" data-sp-grade="0"><span class="ak-el">Còn khựng</span></button>
+                <button class="ak-e e3" data-sp-grade="1"><span class="ak-el">Nói được</span></button>
+              </div>
+            ` : `<button class="ak-show" data-sp-reveal="1">Xem và nghe câu mẫu</button>`) : (S.speakPicked !== null ? `
+              <button class="ak-show" data-sp-next="1">Tình huống tiếp</button>
+            ` : "")}
+          </div>
+        </div>
+
+        <div class="rt-card">
+          <div class="rt-head">
+            <div class="rt-title">
+              <span class="rt-g">${esc(u.title)}</span>
+              <span class="rt-m">4 tình huống tại quầy</span>
+            </div>
+            ${ringHtml(unitDone, `data-sp-unit-done="${esc(u.id)}"`, true)}
+          </div>
+          <div class="rt-words">
+            ${items.map((r, ri) => {
+              const rDone = !!st.roleDone[r.id];
+              return `
+                <div class="rt-w" style="${ri === idx ? "background:var(--dv-hover)" : ""}" data-sp-idx="${ri}">
+                  <div class="rt-wt">
+                    ${ringHtml(rDone, `data-sp-row-done="${esc(r.id)}"`)}
+                    <div class="rt-vi" style="font-weight:${ri === idx ? "700" : "500"}">${esc(r.situation)}</div>
+                    <button class="rt-spk" data-play="${esc(r.model_audio)}" data-say="${esc(r.model_en)}" aria-label="Nghe câu chuẩn">${IC.spk}</button>
+                  </div>
+                  <div class="rt-f">${esc(r.model_en)}</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
         </div>
       </div>
     `;
   }
 
-  /* ==================== TAB 4: TRA NHANH & BẢNG NATO ==================== */
+  /* ==================== TAB 4: TRA NHANH ==================== */
 
-  function renderLookupTab() {
-    if (state.lookupMode === "nato") {
-      const natoMap = Object.fromEntries(DATA.nato.items.map((x) => [x.letter, x]));
-      const chars = state.speller.toUpperCase().replace(/[^A-Z0-9]/g, "").split("");
+  function renderLookupPage() {
+    if (S.lookupMode === "nato") {
+      const map = Object.fromEntries(DATA.nato.items.map((x) => [x.letter, x]));
+      const chars = S.speller.toUpperCase().replace(/[^A-Z0-9]/g, "").split("");
       return `
-        <div class="row-between wrap">
-          <div class="seg">
-            <button class="seg-btn" data-l-mode="phrases">Câu mẫu quầy</button>
-            <button class="seg-btn is-active" data-l-mode="nato">Đánh vần NATO</button>
-          </div>
+        <div class="rt-kinds">
+          <button data-l-mode="phrases">Câu mẫu quầy</button>
+          <button class="is-on" data-l-mode="nato">Đánh vần NATO</button>
         </div>
 
-        <div class="card">
-          <div class="row wrap">
+        <div style="background:var(--dv-card);border-radius:var(--dv-r-card);padding:16px 18px">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <input class="field" id="speller-input" style="max-width:340px;font-weight:700;letter-spacing:0.06em"
-              placeholder="Gõ tên khách hoặc mã đặt phòng (vd: SCHMIDT)" value="${esc(state.speller)}">
-            ${chars.length ? `<button class="btn btn-primary" data-spell-play="1">Đọc từng chữ</button>` : ""}
+              placeholder="Gõ họ khách hoặc mã booking (vd: SCHMIDT)" value="${esc(S.speller)}">
+            ${chars.length ? `<button class="ng-tab is-on" data-spell-play="1" style="height:38px;padding:0 16px">Đọc từng chữ</button>` : ""}
           </div>
           ${chars.length ? `
-            <div class="speller-result">
+            <div class="speller-row">
               ${chars.map((ch) => {
-                const it = natoMap[ch];
+                const it = map[ch];
                 return it
                   ? `<button class="speller-chip" data-play="${esc(it.audio)}" data-say="${esc(it.sample)}"><b>${ch}</b> ${esc(it.word)}</button>`
                   : `<span class="speller-chip"><b>${ch}</b></span>`;
@@ -868,7 +1046,7 @@
               <span class="nato-letter">${esc(it.letter)}</span>
               <div>
                 <div style="font-size:14px;font-weight:700">${esc(it.word)}</div>
-                <div class="item-vi" style="font-size:11.5px">${esc(it.ipa)}</div>
+                <div style="font-size:11.5px;color:var(--muted)">${esc(it.ipa)}</div>
               </div>
             </button>
           `).join("")}
@@ -876,91 +1054,95 @@
       `;
     }
 
-    const q = state.lookupQuery.trim().toLowerCase();
+    const q = S.lookupQ.trim().toLowerCase();
     const hits = [];
     for (const u of DATA.units) {
       for (const r of u.roleplays) {
-        const hay = `${r.situation} ${r.model_en} ${r.model_vi} ${u.title}`.toLowerCase();
-        if (!q || hay.includes(q)) hits.push({ en: r.model_en, vi: r.model_vi, tag: "Câu mẫu", audio: r.model_audio });
+        if (!q || `${r.situation} ${r.model_en} ${r.model_vi} ${u.title}`.toLowerCase().includes(q)) {
+          hits.push({ en: r.model_en, vi: r.model_vi, tag: "Câu mẫu", k: "custom", audio: r.model_audio });
+        }
       }
       for (const c of u.collocations) {
-        const hay = `${c.phrase} ${c.vi} ${c.ex} ${c.ex_vi}`.toLowerCase();
-        if (!q || hay.includes(q)) hits.push({ en: c.phrase, vi: c.vi, tag: "Collocation", audio: c.audio });
+        if (!q || `${c.phrase} ${c.vi} ${c.ex} ${c.ex_vi}`.toLowerCase().includes(q)) {
+          hits.push({ en: c.phrase, vi: c.vi, tag: "Cụm", k: "col", audio: c.audio });
+        }
       }
       for (const v of u.vocab) {
-        const hay = `${v.w} ${v.vi} ${v.ex} ${v.ex_vi}`.toLowerCase();
-        if (!q || hay.includes(q)) hits.push({ en: v.w, vi: v.vi, tag: "Từ vựng", audio: v.audio });
+        if (!q || `${v.w} ${v.vi} ${v.ex} ${v.ex_vi}`.toLowerCase().includes(q)) {
+          hits.push({ en: v.w, vi: v.vi, tag: "Từ", k: "word", audio: v.audio });
+        }
       }
     }
 
-    const shown = hits.slice(0, 50);
     return `
-      <div class="row wrap">
-        <input class="search-input" id="lookup-search"
-          placeholder="Tìm theo tiếng Việt hoặc Anh (cọc, máy lạnh, sớm, hóa đơn)..." value="${esc(state.lookupQuery)}">
-        <div class="seg">
-          <button class="seg-btn is-active" data-l-mode="phrases">Câu mẫu quầy</button>
-          <button class="seg-btn" data-l-mode="nato">Đánh vần NATO</button>
-        </div>
+      <div class="rt-kinds">
+        <button class="is-on" data-l-mode="phrases">Câu mẫu quầy</button>
+        <button data-l-mode="nato">Đánh vần NATO</button>
       </div>
 
-      <div class="card">
-        <div class="list-scroll" style="max-height:none">
-          ${shown.length ? shown.map((it) => `
-            <button class="item-row" data-play="${esc(it.audio)}" data-say="${esc(it.en)}">
-              <span class="btn-icon ${playingClip === it.audio ? "is-playing" : ""}" aria-hidden="true">${ICONS.vol}</span>
-              <div class="item-main">
-                <div class="item-en">${esc(it.en)}</div>
-                <div class="item-vi">${esc(it.vi)}</div>
+      <div style="margin-bottom:12px">
+        <input class="search-bar" id="lookup-search" placeholder="Gõ tiếng Việt hoặc Anh (cọc, máy lạnh, sớm, hóa đơn)..." value="${esc(S.lookupQ)}">
+      </div>
+
+      <div class="rt-card" style="height:auto;max-height:none">
+        <div class="rt-words" style="padding:6px 0">
+          ${hits.slice(0, 50).map((it) => `
+            <div class="rt-w" data-play="${esc(it.audio)}" data-say="${esc(it.en)}">
+              <div class="rt-wt">
+                <span class="rt-kind-tag k-${it.k}">${esc(it.tag)}</span>
+                <div class="rt-vi" style="font-weight:700">${esc(it.en)}</div>
+                <button class="rt-spk ${playingUrl === it.audio ? "is-playing" : ""}" data-play="${esc(it.audio)}" data-say="${esc(it.en)}" aria-label="Nghe">${IC.spk}</button>
               </div>
-              <span class="item-kind">${esc(it.tag)}</span>
-            </button>
-          `).join("") : `<div style="padding:18px;text-align:center;color:var(--sub)">Không có kết quả khớp.</div>`}
+              <div class="rt-f" style="margin-left:76px">${esc(it.vi)}</div>
+            </div>
+          `).join("") || `<div class="ak-msg"><div class="ak-msg-s">Không có mục nào khớp.</div></div>`}
         </div>
       </div>
     `;
   }
 
-  /* ==================== CHROME & RENDER ==================== */
+  /* ==================== MAIN SHELL ==================== */
 
   function render() {
     if (!DATA) return;
-    const due = dueCards().length;
-    const isDark = Store.get().theme === "dark";
+    const due = totalDueCount();
+    const dark = Store.get().theme === "dark";
     const tabs = [
-      ["vocab", "Từ vựng", ICONS.book, due],
-      ["listen", "Luyện nghe", ICONS.ear, 0],
-      ["speak", "Luyện nói", ICONS.mic, 0],
-      ["lookup", "Tra nhanh", ICONS.search, 0]
+      ["vocab", "Từ vựng", IC.book, due],
+      ["listen", "Luyện nghe", IC.ear, 0],
+      ["speak", "Luyện nói", IC.mic, 0],
+      ["lookup", "Tra nhanh", IC.search, 0]
     ];
 
     let body = "";
-    if (route.tab === "vocab") body = renderVocabTab();
-    else if (route.tab === "listen") body = renderListenTab();
-    else if (route.tab === "speak") body = renderSpeakTab();
-    else body = renderLookupTab();
+    if (route.tab === "vocab") body = renderVocabPage();
+    else if (route.tab === "listen") body = renderListenPage();
+    else if (route.tab === "speak") body = renderSpeakPage();
+    else body = renderLookupPage();
 
-    const prevScroll = document.getElementById("d-transcript")?.scrollTop ?? 0;
+    const prevTr = document.getElementById("ng-box")?.scrollTop ?? 0;
+    const prevList = document.querySelector(".rt-words, .rt-mix-list")?.scrollTop ?? 0;
+
     document.getElementById("app").innerHTML = `
       <header class="topbar">
         <div class="topbar-inner">
           <div class="brand">
-            <div class="brand-mark">${ICONS.bell}</div>
+            <div class="brand-mark">${IC.bell}</div>
             <div class="brand-title">Front Desk</div>
           </div>
 
-          <nav class="top-nav" aria-label="Mục chính">
-            ${tabs.map(([id, label, icon, badge]) => `
-              <button class="top-tab ${route.tab === id ? "is-active" : ""}" data-tab="${id}">
-                ${icon}<span>${label}</span>
-                ${badge > 0 ? `<span class="tab-due">${badge > 99 ? "99+" : badge}</span>` : ""}
+          <nav class="ng-nav" aria-label="Mục chính">
+            ${tabs.map(([id, lbl, ic, badge]) => `
+              <button class="ng-ntab ${route.tab === id ? "is-on" : ""}" data-tab="${id}">
+                ${ic}<span>${lbl}</span>
+                ${badge > 0 ? `<span class="nav-due">${badge > 99 ? "99+" : badge}</span>` : ""}
               </button>
             `).join("")}
           </nav>
 
           <div class="top-actions">
-            <button class="btn-icon" data-toggle-theme="1" aria-label="Đổi nền sáng tối">${isDark ? ICONS.sun : ICONS.moon}</button>
-            <button class="btn-icon" data-open-settings="1" aria-label="Sao lưu và cài app">${ICONS.gear}</button>
+            <button class="ic-btn" data-toggle-theme="1" aria-label="Đổi nền sáng tối">${dark ? IC.sun : IC.moon}</button>
+            <button class="ic-btn" data-open-settings="1" aria-label="Sao lưu và cài app">${IC.gear}</button>
           </div>
         </div>
       </header>
@@ -968,94 +1150,86 @@
       <main class="main">${body}</main>
 
       <nav class="bottom-nav" aria-label="Điều hướng điện thoại">
-        ${tabs.map(([id, label, icon, badge]) => `
-          <button class="bnav-btn ${route.tab === id ? "is-active" : ""}" data-tab="${id}">
-            ${icon}<span>${label}</span>
+        ${tabs.map(([id, lbl, ic, badge]) => `
+          <button class="bnav-btn ${route.tab === id ? "is-on" : ""}" data-tab="${id}">
+            ${ic}<span>${lbl}</span>
             ${badge > 0 ? `<span class="bnav-dot">${badge > 99 ? "99+" : badge}</span>` : ""}
           </button>
         `).join("")}
       </nav>
     `;
 
-    const tr = document.getElementById("d-transcript");
-    if (tr && prevScroll) tr.scrollTop = prevScroll;
+    const tr = document.getElementById("ng-box");
+    if (tr && prevTr) tr.scrollTop = prevTr;
+    const rl = document.querySelector(".rt-words, .rt-mix-list");
+    if (rl && prevList) rl.scrollTop = prevList;
 
-    if (route.tab === "vocab" && state.vocabMode === "type" && !state.vocabTypeRes && state.vocabTopic !== "custom") {
+    if (route.tab === "vocab" && S.vocWay === "type" && !S.vocTypeRes && S.vocQueue.length) {
       document.getElementById("v-type-input")?.focus();
     }
   }
 
-  /* ==================== SETTINGS MODAL ==================== */
-
-  function openSettingsModal() {
+  function openSettings() {
     const code = Store.exportCode();
     const root = document.getElementById("modal-root");
     root.innerHTML = `
       <div class="modal-backdrop">
         <div class="modal-sheet">
-          <div class="row-between">
-            <div class="list-title">Sao lưu và cài app</div>
-            <button class="btn btn-sm" data-close-modal="1">Đóng</button>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-size:16px;font-weight:700">Sao lưu và cài app</div>
+            <button class="ng-btn" data-close-modal="1">Đóng</button>
           </div>
-
-          <div class="card-note">
-            <strong>Cài ra màn hình chính điện thoại:</strong><br>
-            iPhone Safari: nút Chia sẻ ở đáy, chọn Thêm vào MH chính.<br>
-            Android Chrome: menu 3 chấm góc trên, chọn Thêm vào màn hình chính.
+          <div style="background:var(--dv-card);padding:12px 14px;border-radius:12px;font-size:13px;color:var(--muted)">
+            <strong style="color:var(--text)">Cài ra màn hình chính điện thoại:</strong><br>
+            iPhone Safari: Chia sẻ -> Thêm vào MH chính.<br>
+            Android Chrome: Menu 3 chấm -> Thêm vào màn hình chính.
           </div>
-
           <div>
-            <div style="font-size:13.5px;font-weight:700;margin-bottom:6px">Chuyển tiến độ sang máy khác</div>
+            <div style="font-size:13.5px;font-weight:700;margin-bottom:6px">Chuyển tiến độ giữa điện thoại và máy tính</div>
             <textarea class="code-area" id="backup-code-box" spellcheck="false">${esc(code)}</textarea>
-            <div class="row wrap" style="margin-top:8px">
-              <button class="btn btn-primary btn-sm" id="btn-copy-code">Chép mã</button>
-              <button class="btn btn-sm" id="btn-import-code">Khôi phục từ mã</button>
+            <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+              <button class="ng-tab is-on" id="btn-copy-code">Chép mã</button>
+              <button class="ng-btn" id="btn-import-code" style="height:32px">Khôi phục từ mã</button>
             </div>
           </div>
-
-          <div class="row-between" style="border-top:1px solid var(--raised);padding-top:12px">
-            <span class="item-vi">Xóa lịch học trên máy này</span>
-            <button class="btn btn-err-soft btn-sm" id="btn-reset-all">Đặt lại</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--dv-line);padding-top:12px">
+            <span style="font-size:13px;color:var(--muted)">Xóa toàn bộ tiến độ máy này</span>
+            <button class="ng-btn" id="btn-reset-all" style="color:var(--dv-video)">Đặt lại</button>
           </div>
         </div>
       </div>
     `;
-
     document.getElementById("btn-copy-code").onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(Store.exportCode());
-        showToast("Đã chép mã sao lưu");
-      } catch {
-        const box = document.getElementById("backup-code-box");
-        box.select();
-        document.execCommand("copy");
-        showToast("Đã chọn mã để sao chép");
-      }
+      try { await navigator.clipboard.writeText(Store.exportCode()); toast("Đã chép mã sao lưu"); }
+      catch { const b = document.getElementById("backup-code-box"); b.select(); document.execCommand("copy"); toast("Đã chọn mã"); }
     };
-
     document.getElementById("btn-import-code").onclick = () => {
-      try {
-        Store.importCode(document.getElementById("backup-code-box").value);
-        applyTheme();
-        root.innerHTML = "";
-        resetVocabSession();
-        showToast("Đã khôi phục tiến độ");
-        render();
-      } catch (err) {
-        showToast(err.message || "Mã không hợp lệ");
-      }
+      try { Store.importCode(document.getElementById("backup-code-box").value); applyTheme(); root.innerHTML = ""; buildVocabQueue(); toast("Đã khôi phục"); render(); }
+      catch (err) { toast(err.message || "Mã không hợp lệ"); }
     };
-
     document.getElementById("btn-reset-all").onclick = () => {
       if (!window.confirm("Xóa toàn bộ tiến độ trên máy này?")) return;
-      Store.resetAll();
-      root.innerHTML = "";
-      state.vocabTopic = "u01";
-      state.topic = "u01";
-      resetVocabSession();
-      showToast("Đã đặt lại tiến độ");
-      render();
+      Store.resetAll(); root.innerHTML = ""; buildVocabQueue(); toast("Đã đặt lại"); render();
     };
+  }
+
+  function switchTab(tab) {
+    if (tab !== "listen") stopDialogue();
+    AudioCtl.stopClip();
+    route.tab = tab;
+    if (tab === "vocab") {
+      buildVocabQueue();
+      if (S.vocKind === "colloc" && S.vocPane === "quiz") buildQuizQueue();
+    } else if (tab === "listen") {
+      loadDialogueById(S.listenId, false);
+    } else if (tab === "speak") {
+      S.speakRevealed = false;
+      S.speakPicked = null;
+    }
+    const h = `#${tab}`;
+    if (window.location.hash !== h) history.replaceState(null, "", h);
+    render();
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   /* ==================== EVENTS ==================== */
@@ -1063,6 +1237,16 @@
   document.addEventListener("click", (e) => {
     if (e.target.classList.contains("modal-backdrop") || e.target.closest("[data-close-modal]")) {
       document.getElementById("modal-root").innerHTML = "";
+      return;
+    }
+
+    const delCustom = e.target.closest("[data-del-custom]");
+    if (delCustom) {
+      e.stopPropagation();
+      Store.deleteCustomWord(delCustom.dataset.delCustom);
+      buildVocabQueue();
+      toast("Đã xóa");
+      render();
       return;
     }
 
@@ -1074,390 +1258,369 @@
     }
 
     const tabEl = e.target.closest("[data-tab]");
-    if (tabEl) {
-      switchTab(tabEl.dataset.tab);
-      return;
-    }
+    if (tabEl) { switchTab(tabEl.dataset.tab); return; }
 
-    const themeEl = e.target.closest("[data-toggle-theme]");
-    if (themeEl) {
+    if (e.target.closest("[data-toggle-theme]")) {
       Store.setTheme(Store.get().theme === "dark" ? "light" : "dark");
-      applyTheme();
+      applyTheme(); render(); return;
+    }
+    if (e.target.closest("[data-open-settings]")) { openSettings(); return; }
+
+    /* Từ vựng */
+    const kindEl = e.target.closest("[data-voc-kind]");
+    if (kindEl) {
+      S.vocKind = kindEl.dataset.vocKind;
+      S.vocAllMode = false;
+      S.vocPane = "list";
+      buildVocabQueue();
       render();
       return;
     }
 
-    const gearEl = e.target.closest("[data-open-settings]");
-    if (gearEl) {
-      openSettingsModal();
+    const setDoneEl = e.target.closest("[data-toggle-set-done]");
+    if (setDoneEl) {
+      e.stopPropagation();
+      const uid = setDoneEl.dataset.toggleSetDone;
+      const stepKey = S.vocKind === "colloc" ? "colloc" : "vocab";
+      const cur = !!Store.getUnitSteps(uid)[stepKey];
+      Store.setUnitStep(uid, stepKey, !cur);
+      render();
       return;
     }
 
-    /* Topic strip */
-    const topicEl = e.target.closest("[data-topic]");
-    if (topicEl) {
-      const t = topicEl.dataset.topic;
-      if (route.tab === "vocab") {
-        state.vocabTopic = t;
-        if (t.startsWith("u")) {
-          state.topic = t;
-          Store.setActiveUnit(t);
-        }
-        resetVocabSession();
-      } else if (route.tab === "listen") {
-        state.topic = t;
-        Store.setActiveUnit(t);
-        loadDialogue(t, state.listenLevel);
-      } else if (route.tab === "speak") {
-        state.topic = t;
-        Store.setActiveUnit(t);
-        state.speakIdx = 0;
-        state.speakPicked = null;
-        state.speakRevealed = false;
+    const selEl = e.target.closest("[data-voc-sel]");
+    if (selEl) {
+      S.vocSel = selEl.dataset.vocSel;
+      S.vocAllMode = false;
+      Store.setActiveUnit(S.vocSel);
+      buildVocabQueue();
+      if (S.vocKind === "colloc" && S.vocPane === "quiz") buildQuizQueue();
+      render();
+      return;
+    }
+
+    const wayEl = e.target.closest("[data-v-way]");
+    if (wayEl) {
+      S.vocWay = wayEl.dataset.vWay;
+      S.vocFlipped = false;
+      S.vocTyped = "";
+      S.vocTypeRes = null;
+      S.vocHint = false;
+      render();
+      return;
+    }
+
+    if (e.target.closest("[data-voc-all-toggle]")) {
+      S.vocAllMode = !S.vocAllMode;
+      buildVocabQueue();
+      render();
+      return;
+    }
+
+    if (e.target.closest("[data-voc-all]")) {
+      if (S.vocKind === "mix" && !learnedMixSets().length) {
+        S.vocKind = "word";
+        S.vocAllMode = false;
+      } else {
+        S.vocAllMode = true;
       }
+      buildVocabQueue();
       render();
       return;
     }
 
-    /* Vocab */
-    const vMode = e.target.closest("[data-vocab-mode]");
-    if (vMode) {
-      state.vocabMode = vMode.dataset.vocabMode;
-      state.vocabFlipped = false;
-      state.vocabTyped = "";
-      state.vocabTypeRes = null;
-      state.vocabHint = false;
-      if (state.vocabMode === "colloc" && state.collocIdx >= activeCollocs().length) {
-        state.collocIdx = 0;
-        state.collocPicked = null;
-        state.collocScore = 0;
-      }
+    const paneEl = e.target.closest("[data-voc-pane]");
+    if (paneEl) {
+      S.vocPane = paneEl.dataset.vocPane;
+      if (S.vocPane === "quiz") buildQuizQueue();
       render();
       return;
     }
 
-    const vFilter = e.target.closest("[data-v-filter]");
-    if (vFilter) {
-      state.vocabFilter = vFilter.dataset.vFilter;
-      resetVocabSession();
+    if (e.target.closest("[data-toggle-mask]")) {
+      S.vocHideMean = !S.vocHideMean;
       render();
       return;
     }
 
-    const toggleDone = e.target.closest("[data-toggle-done]");
-    if (toggleDone && state.vocabTopic.startsWith("u")) {
-      const now = !isTopicDoneFor("vocab", state.vocabTopic);
-      Store.setUnitStep(state.vocabTopic, "vocab", now);
-      Store.setUnitStep(state.vocabTopic, "colloc", now);
+    const offEl = e.target.closest("[data-toggle-off]");
+    if (offEl) {
+      Store.toggleOff(offEl.dataset.toggleOff);
+      buildVocabQueue();
       render();
       return;
     }
 
-    const vFlip = e.target.closest("[data-v-flip]");
-    if (vFlip && !state.vocabFlipped) {
-      state.vocabFlipped = true;
-      const cur = allCards().find((x) => x.id === state.vocabQueue[0]);
+    const flipEl = e.target.closest("[data-v-flip]");
+    if (flipEl && !S.vocFlipped && S.vocQueue.length) {
+      S.vocFlipped = true;
+      const cur = allStudyCards().find((c) => c.id === S.vocQueue[0]);
       if (cur) AudioCtl.playClip(cur.audio, cur.en);
       render();
       return;
     }
 
-    const vGrade = e.target.closest("[data-v-grade]");
-    if (vGrade) {
-      const ok = vGrade.dataset.vGrade === "1";
-      const id = state.vocabQueue.shift();
+    const gradeEl = e.target.closest("[data-v-grade]");
+    if (gradeEl) {
+      const ok = gradeEl.dataset.vGrade === "1";
+      const id = S.vocQueue.shift();
       if (id) {
         Store.gradeCard(id, ok);
-        if (!ok) state.vocabQueue.push(id);
+        if (!ok) S.vocQueue.push(id);
       }
-      state.vocabFlipped = false;
-      if (!state.vocabQueue.length && state.vocabTopic.startsWith("u")) {
-        Store.setUnitStep(state.vocabTopic, "vocab", true);
+      S.vocFlipped = false;
+      render();
+      return;
+    }
+
+    if (e.target.closest("[data-v-hint]")) { S.vocHint = true; render(); return; }
+
+    if (e.target.closest("[data-v-type-next]")) {
+      const id = S.vocQueue.shift();
+      if (id && S.vocTypeRes) {
+        Store.gradeCard(id, S.vocTypeRes.ok);
+        if (!S.vocTypeRes.ok) S.vocQueue.push(id);
       }
+      S.vocTyped = "";
+      S.vocTypeRes = null;
+      S.vocHint = false;
       render();
       return;
     }
 
-    const vRestart = e.target.closest("[data-vocab-restart]");
-    if (vRestart) {
-      resetVocabSession();
+    const qzPick = e.target.closest("[data-qz-pick]");
+    if (qzPick && S.qzQueue.length && S.qzPick === null) {
+      const q = S.qzQueue[0];
+      S.qzPick = qzPick.dataset.qzPick;
+      AudioCtl.playClip(q.ex_audio, q.ex);
       render();
-      return;
-    }
-
-    const vHint = e.target.closest("[data-v-hint]");
-    if (vHint) {
-      state.vocabHint = true;
-      render();
-      return;
-    }
-
-    const vTypeNext = e.target.closest("[data-v-type-next]");
-    if (vTypeNext) {
-      const id = state.vocabQueue.shift();
-      if (id && state.vocabTypeRes) {
-        Store.gradeCard(id, state.vocabTypeRes.ok);
-        if (!state.vocabTypeRes.ok) state.vocabQueue.push(id);
+      if (S.qzPick === q.answer) {
+        setTimeout(() => {
+          if (S.qzQueue[0] === q && S.qzPick === q.answer) {
+            S.qzQueue.shift();
+            S.qzPick = null;
+            render();
+          }
+        }, 900);
       }
-      state.vocabTyped = "";
-      state.vocabTypeRes = null;
-      state.vocabHint = false;
-      if (!state.vocabQueue.length && state.vocabTopic.startsWith("u")) {
-        Store.setUnitStep(state.vocabTopic, "vocab", true);
-      }
+      return;
+    }
+
+    if (e.target.closest("[data-qz-next]")) {
+      const q = S.qzQueue.shift();
+      if (q) S.qzQueue.push({ ...q, opts: shuffle(q.options, `${q.id}-${Date.now()}`) });
+      S.qzPick = null;
       render();
       return;
     }
 
-    const cPick = e.target.closest("[data-colloc-pick]");
-    if (cPick) {
-      const cur = activeCollocs()[state.collocIdx];
-      const val = cPick.dataset.collocPick;
-      state.collocPicked = val;
-      const ok = val === cur.answer;
-      if (ok) state.collocScore += 1;
-      Store.gradeCard(cur.id, ok);
-      AudioCtl.playClip(cur.ex_audio, cur.ex);
+    if (e.target.closest("[data-qz-restart]")) { buildQuizQueue(); render(); return; }
+
+    const mixOpen = e.target.closest("[data-mix-open-kind]");
+    if (mixOpen) {
+      e.stopPropagation();
+      S.vocKind = mixOpen.dataset.mixOpenKind;
+      if (mixOpen.dataset.mixOpenU.startsWith("u")) S.vocSel = mixOpen.dataset.mixOpenU;
+      S.vocAllMode = false;
+      S.vocPane = "list";
+      buildVocabQueue();
       render();
       return;
     }
 
-    const cNext = e.target.closest("[data-colloc-next]");
-    if (cNext) {
-      state.collocIdx += 1;
-      state.collocPicked = null;
-      if (state.collocIdx >= activeCollocs().length && state.vocabTopic.startsWith("u")) {
-        Store.setUnitStep(state.vocabTopic, "colloc", true);
-      }
+    const mixT = e.target.closest("[data-mix-toggle]");
+    if (mixT) {
+      const k = mixT.dataset.mixToggle;
+      S.openMixSets[k] = !S.openMixSets[k];
       render();
       return;
     }
 
-    const cRestart = e.target.closest("[data-colloc-restart]");
-    if (cRestart) {
-      state.collocIdx = 0;
-      state.collocPicked = null;
-      state.collocScore = 0;
+    /* Luyện nghe */
+    const dDone = e.target.closest("[data-toggle-d-done]");
+    if (dDone) {
+      const did = dDone.dataset.toggleDDone;
+      const d = allDialogues().find((x) => x.id === did);
+      if (d) Store.toggleDialogueDone(did, d.unitId, getUnit(d.unitId).dialogues);
       render();
       return;
     }
 
-    const delCustom = e.target.closest("[data-del-custom]");
-    if (delCustom) {
-      Store.deleteCustomWord(delCustom.dataset.delCustom);
-      showToast("Đã xóa");
-      render();
-      return;
-    }
-
-    /* Listening */
-    const dLevel = e.target.closest("[data-d-level]");
-    if (dLevel) {
-      loadDialogue(state.topic, Number(dLevel.dataset.dLevel));
-      render();
-      return;
-    }
-
-    const dToggleDone = e.target.closest("[data-toggle-dialog-done]");
-    if (dToggleDone) {
-      const did = dToggleDone.dataset.toggleDialogDone;
-      const u = getUnit(state.topic);
-      const st = Store.get();
-      if (st.dialogDone[did]) {
-        delete st.dialogDone[did];
-        Store.setUnitStep(u.id, "listen", u.dialogues.every((x) => !!st.dialogDone[x.id]));
-      } else {
-        Store.markDialogue(did, u.id, 3, 3, u.dialogues);
-      }
-      render();
-      return;
-    }
-
-    const dToggle = e.target.closest("[data-d-toggle]");
-    if (dToggle && dPlayer) { dPlayer.toggle(); return; }
-
+    if (e.target.closest("[data-d-toggle]") && dPlayer) { dPlayer.toggle(); return; }
     const dJump = e.target.closest("[data-d-jump]");
     if (dJump && dPlayer) { dPlayer.jumpLine(Number(dJump.dataset.dJump)); return; }
-
-    const dLoop = e.target.closest("[data-d-loop]");
-    if (dLoop && dPlayer) {
-      const idx = dPlayer.toggleLoop();
-      showToast(idx >= 0 ? "Lặp câu hiện tại" : "Tắt lặp câu");
+    if (e.target.closest("[data-d-loop]") && dPlayer) {
+      const i = dPlayer.toggleLoop();
+      toast(i >= 0 ? "Lặp câu đang nghe" : "Tắt lặp câu");
       return;
     }
-
-    const dSpeed = e.target.closest("[data-d-speed]");
-    if (dSpeed && dPlayer) {
-      const speeds = [0.75, 0.85, 1, 1.15];
-      const cur = Store.get().speed || 1;
-      const next = speeds[(speeds.indexOf(cur) + 1) % speeds.length];
+    const dSp = e.target.closest("[data-d-speed]");
+    if (dSp && dPlayer) {
+      const sp = [0.75, 0.85, 1, 1.15];
+      const next = sp[(sp.indexOf(Store.get().speed || 1) + 1) % sp.length];
       Store.setSpeed(next);
       dPlayer.setSpeed(next);
-      dSpeed.textContent = `${String(next).replace(".", ",")}x`;
+      dSp.textContent = `${String(next).replace(".", ",")}x`;
       return;
     }
-
-    const seek = e.target.closest("#d-seek-bar");
-    if (seek && dPlayer) {
-      const r = seek.getBoundingClientRect();
+    const bar = e.target.closest("#ng-bar");
+    if (bar && dPlayer) {
+      const r = bar.getBoundingClientRect();
       const ratio = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
-      const d = getUnit(state.topic).dialogues[state.listenLevel];
-      dPlayer.seek(ratio * (state.dState.duration || d.duration || 1), !state.dState.paused);
+      const d = allDialogues().find((x) => x.id === S.listenId);
+      dPlayer.seek(ratio * (S.dState.duration || d?.duration || 1), !S.dState.paused);
       return;
     }
+    const dPane = e.target.closest("[data-d-pane]");
+    if (dPane) { S.listenPane = dPane.dataset.dPane; render(); return; }
+    if (e.target.closest("[data-d-hide]")) { S.listenHide = !S.listenHide; S.listenPeek = {}; render(); return; }
+    if (e.target.closest("[data-d-vi]")) { S.listenVi = !S.listenVi; render(); return; }
 
-    const dHide = e.target.closest("[data-d-hide]");
-    if (dHide) {
-      state.hideLines = !state.hideLines;
-      state.peeked = {};
-      render();
-      return;
-    }
-
-    const dVi = e.target.closest("[data-d-vi]");
-    if (dVi) {
-      state.showVi = !state.showVi;
-      render();
-      return;
-    }
-
-    const bubble = e.target.closest(".bubble-row[data-line-idx]");
-    if (bubble && dPlayer) {
-      const idx = Number(bubble.dataset.lineIdx);
-      const d = getUnit(state.topic).dialogues[state.listenLevel];
-      if (state.hideLines) {
-        state.peeked[`${d.id}-${idx}`] = true;
-        bubble.classList.add("is-peek");
-      }
+    const lnEl = e.target.closest(".ng-ln[data-line-idx]");
+    if (lnEl && dPlayer) {
+      const idx = Number(lnEl.dataset.lineIdx);
+      if (S.listenHide) { S.listenPeek[`${S.listenId}-${idx}`] = true; lnEl.classList.add("is-peek"); }
       dPlayer.playLine(idx);
       return;
     }
-
-    const chip = e.target.closest("[data-d-term]");
-    if (chip && dPlayer) {
-      const term = chip.dataset.dTerm.replace(/\.\.\./g, "").trim().toLowerCase();
-      const d = getUnit(state.topic).dialogues[state.listenLevel];
-      let target = d.lines.findIndex((ln) => ln.en.toLowerCase().includes(term));
-      if (target < 0) target = d.lines.findIndex((ln) => ln.en.toLowerCase().includes(term.split(" ")[0]));
-      if (target >= 0) dPlayer.playLine(target);
+    const dTerm = e.target.closest("[data-d-term]");
+    if (dTerm && dPlayer) {
+      const term = dTerm.dataset.dTerm.replace(/\.\.\./g, "").trim().toLowerCase();
+      const d = allDialogues().find((x) => x.id === S.listenId);
+      let idx = d.lines.findIndex((ln) => ln.en.toLowerCase().includes(term));
+      if (idx < 0) idx = d.lines.findIndex((ln) => ln.en.toLowerCase().includes(term.split(" ")[0]));
+      if (idx >= 0) {
+        if (S.listenPane !== "lines") { S.listenPane = "lines"; render(); }
+        dPlayer.playLine(idx);
+      }
       return;
     }
-
-    const dQuiz = e.target.closest("[data-d-quiz]");
-    if (dQuiz) {
-      const u = getUnit(state.topic);
-      const d = u.dialogues[state.listenLevel];
-      const qi = Number(dQuiz.dataset.dQuiz);
-      const oi = Number(dQuiz.dataset.dOpt);
-      if (!state.quizPicked[d.id]) state.quizPicked[d.id] = {};
-      state.quizPicked[d.id][qi] = oi;
-      const picked = state.quizPicked[d.id];
-      if (d.quiz.every((_, i) => picked[i] !== undefined)) {
-        const sc = d.quiz.reduce((acc, q, i) => acc + (picked[i] === q.ans ? 1 : 0), 0);
-        Store.markDialogue(d.id, u.id, sc, d.quiz.length, u.dialogues);
+    const dQz = e.target.closest("[data-d-quiz]");
+    if (dQz) {
+      const d = allDialogues().find((x) => x.id === S.listenId);
+      const qi = Number(dQz.dataset.dQuiz);
+      const oi = Number(dQz.dataset.dOpt);
+      if (!S.listenQuizPicked[d.id]) S.listenQuizPicked[d.id] = {};
+      S.listenQuizPicked[d.id][qi] = oi;
+      const pk = S.listenQuizPicked[d.id];
+      if (d.quiz.every((_, i) => pk[i] !== undefined)) {
+        const sc = d.quiz.reduce((a, q, i) => a + (pk[i] === q.ans ? 1 : 0), 0);
+        Store.markDialogue(d.id, d.unitId, sc, d.quiz.length, getUnit(d.unitId).dialogues);
       }
       render();
       return;
     }
-
     const dEv = e.target.closest("[data-d-evidence]");
     if (dEv && dPlayer) {
-      const lineIdx = Number(dEv.dataset.dEvidence);
-      const d = getUnit(state.topic).dialogues[state.listenLevel];
-      state.peeked[`${d.id}-${lineIdx}`] = true;
-      dPlayer.playLine(lineIdx);
-      document.querySelector(`.bubble-row[data-line-idx="${lineIdx}"]`)?.classList.add("is-peek");
+      const li = Number(dEv.dataset.dEvidence);
+      S.listenPane = "lines";
+      S.listenPeek[`${S.listenId}-${li}`] = true;
+      render();
+      dPlayer.playLine(li);
+      return;
+    }
+    const dFilt = e.target.closest("[data-d-filter]");
+    if (dFilt) { S.listenFilter = dFilt.dataset.dFilter; render(); return; }
+    const pickD = e.target.closest("[data-pick-dialogue]");
+    if (pickD) {
+      S.listenPane = "lines";
+      loadDialogueById(pickD.dataset.pickDialogue, true);
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
 
-    /* Speaking */
-    const sMode = e.target.closest("[data-s-mode]");
-    if (sMode) {
-      state.speakMode = sMode.dataset.sMode;
-      state.speakPicked = null;
-      state.speakRevealed = false;
+    /* Luyện nói */
+    const spUnitDone = e.target.closest("[data-sp-unit-done]");
+    if (spUnitDone) {
+      e.stopPropagation();
+      const uid = spUnitDone.dataset.spUnitDone;
+      const cur = !!Store.getUnitSteps(uid).roleplay;
+      Store.setUnitStep(uid, "roleplay", !cur);
       render();
       return;
     }
-
-    const sJump = e.target.closest("[data-s-jump]");
-    if (sJump) {
-      const items = getUnit(state.topic).roleplays;
-      state.speakIdx = (state.speakIdx + Number(sJump.dataset.sJump) + items.length) % items.length;
-      state.speakPicked = null;
-      state.speakRevealed = false;
+    const spUnit = e.target.closest("[data-sp-unit]");
+    if (spUnit) {
+      S.speakUnit = spUnit.dataset.spUnit;
+      S.speakIdx = 0; S.speakRevealed = false; S.speakPicked = null;
       render();
       return;
     }
-
-    const sHide = e.target.closest("[data-s-hide]");
-    if (sHide) {
-      state.speakHideGuest = !state.speakHideGuest;
-      render();
-      return;
-    }
-
-    const sReveal = e.target.closest("[data-s-reveal]");
-    if (sReveal) {
-      state.speakRevealed = true;
-      const cur = getUnit(state.topic).roleplays[state.speakIdx];
+    const spMode = e.target.closest("[data-sp-mode]");
+    if (spMode) { S.speakMode = spMode.dataset.spMode; S.speakRevealed = false; S.speakPicked = null; render(); return; }
+    if (e.target.closest("[data-sp-hide]")) { S.speakHideGuest = !S.speakHideGuest; render(); return; }
+    if (e.target.closest("[data-sp-reveal]")) {
+      S.speakRevealed = true;
+      const cur = getUnit(S.speakUnit).roleplays[S.speakIdx];
       if (cur) AudioCtl.playClip(cur.model_audio, cur.model_en);
       render();
       return;
     }
-
-    const sGrade = e.target.closest("[data-s-grade]");
-    if (sGrade) {
-      const ok = sGrade.dataset.sGrade === "1";
-      const u = getUnit(state.topic);
-      const cur = u.roleplays[state.speakIdx];
-      if (ok && cur) Store.markRoleplay(cur.id, u.id, u.roleplays);
-      state.speakIdx = (state.speakIdx + 1) % u.roleplays.length;
-      state.speakRevealed = false;
+    const spGrade = e.target.closest("[data-sp-grade]");
+    if (spGrade) {
+      const u = getUnit(S.speakUnit);
+      const cur = u.roleplays[S.speakIdx];
+      if (spGrade.dataset.spGrade === "1" && cur) Store.markRoleplay(cur.id, u.id, u.roleplays);
+      S.speakIdx = (S.speakIdx + 1) % u.roleplays.length;
+      S.speakRevealed = false;
       render();
       return;
     }
-
-    const sPick = e.target.closest("[data-s-pick]");
-    if (sPick) {
-      const u = getUnit(state.topic);
-      const cur = u.roleplays[state.speakIdx];
-      state.speakPicked = Number(sPick.dataset.sPick);
+    const spPick = e.target.closest("[data-sp-pick]");
+    if (spPick) {
+      const u = getUnit(S.speakUnit);
+      const cur = u.roleplays[S.speakIdx];
+      S.speakPicked = Number(spPick.dataset.spPick);
       Store.markRoleplay(cur.id, u.id, u.roleplays);
       AudioCtl.playClip(cur.model_audio, cur.model_en);
       render();
       return;
     }
-
-    /* Lookup */
-    const lMode = e.target.closest("[data-l-mode]");
-    if (lMode) {
-      state.lookupMode = lMode.dataset.lMode;
+    if (e.target.closest("[data-sp-next]")) {
+      const u = getUnit(S.speakUnit);
+      S.speakIdx = (S.speakIdx + 1) % u.roleplays.length;
+      S.speakPicked = null;
+      render();
+      return;
+    }
+    const spRowDone = e.target.closest("[data-sp-row-done]");
+    if (spRowDone) {
+      e.stopPropagation();
+      const u = getUnit(S.speakUnit);
+      Store.toggleRoleplayDone(spRowDone.dataset.spRowDone, u.id, u.roleplays);
+      render();
+      return;
+    }
+    const spIdxEl = e.target.closest("[data-sp-idx]");
+    if (spIdxEl) {
+      S.speakIdx = Number(spIdxEl.dataset.spIdx);
+      S.speakRevealed = false; S.speakPicked = null;
       render();
       return;
     }
 
-    const spellPlay = e.target.closest("[data-spell-play]");
-    if (spellPlay) {
+    /* Tra nhanh */
+    const lMode = e.target.closest("[data-l-mode]");
+    if (lMode) { S.lookupMode = lMode.dataset.lMode; render(); return; }
+    if (e.target.closest("[data-spell-play]")) {
       const map = Object.fromEntries(DATA.nato.items.map((x) => [x.letter, x]));
-      const chars = state.speller.toUpperCase().replace(/[^A-Z0-9]/g, "").split("");
-      const text = chars.map((ch) => (map[ch] ? `${ch} as in ${map[ch].word}` : ch)).join(", ");
-      AudioCtl.speakFallback(text);
+      const chars = S.speller.toUpperCase().replace(/[^A-Z0-9]/g, "").split("");
+      AudioCtl.speakFallback(chars.map((ch) => (map[ch] ? `${ch} as in ${map[ch].word}` : ch)).join(", "));
       return;
     }
   });
 
   document.addEventListener("input", (e) => {
-    if (e.target.id === "v-type-input") {
-      state.vocabTyped = e.target.value;
-    } else if (e.target.id === "lookup-search") {
-      state.lookupQuery = e.target.value;
+    if (e.target.id === "v-type-input") { S.vocTyped = e.target.value; }
+    else if (e.target.id === "lookup-search") {
+      S.lookupQ = e.target.value;
       const pos = e.target.selectionStart;
       render();
       const el = document.getElementById("lookup-search");
       if (el) { el.focus(); el.setSelectionRange(pos, pos); }
     } else if (e.target.id === "speller-input") {
-      state.speller = e.target.value;
+      S.speller = e.target.value;
       const pos = e.target.selectionStart;
       render();
       const el = document.getElementById("speller-input");
@@ -1468,10 +1631,10 @@
   document.addEventListener("submit", (e) => {
     if (e.target.id === "v-type-form") {
       e.preventDefault();
-      const cur = allCards().find((x) => x.id === state.vocabQueue[0]);
+      const cur = allStudyCards().find((c) => c.id === S.vocQueue[0]);
       if (!cur) return;
       const norm = (s) => s.trim().toLowerCase().replace(/[-\u2013\u2014]/g, " ").replace(/\s+/g, " ");
-      state.vocabTypeRes = { ok: norm(state.vocabTyped) === norm(cur.en) };
+      S.vocTypeRes = { ok: norm(S.vocTyped) === norm(cur.en) };
       AudioCtl.playClip(cur.audio, cur.en);
       render();
     } else if (e.target.id === "custom-word-form") {
@@ -1482,29 +1645,40 @@
       const note = String(fd.get("note") || "").trim();
       if (!w || !vi) return;
       Store.addCustomWord(w, vi, note);
-      showToast(`Đã lưu "${w}"`);
+      buildVocabQueue();
+      toast(`Đã lưu "${w}"`);
       render();
     }
   });
 
   document.addEventListener("keydown", (e) => {
     const tag = document.activeElement?.tagName;
-    if (tag === "INPUT" || tag === "TEXTAREA") return;
     if (document.getElementById("modal-root").innerHTML) {
       if (e.key === "Escape") document.getElementById("modal-root").innerHTML = "";
       return;
     }
-    if (route.tab === "vocab" && state.vocabMode === "cards" && state.vocabQueue.length) {
+    if (tag === "INPUT" || tag === "TEXTAREA") {
+      if (e.key === "Enter" && route.tab === "vocab" && S.vocWay === "type" && S.vocTypeRes) {
+        e.preventDefault();
+        document.querySelector("[data-v-type-next]")?.click();
+      }
+      return;
+    }
+    if (route.tab === "vocab" && S.vocWay === "flip" && S.vocQueue.length) {
       if (e.code === "Space") {
         e.preventDefault();
-        if (!state.vocabFlipped) document.querySelector("[data-v-flip]")?.click();
-      } else if (e.key === "1" && state.vocabFlipped) {
+        if (!S.vocFlipped) document.querySelector("[data-v-flip]")?.click();
+        else document.querySelector('[data-v-grade="1"]')?.click();
+      } else if (e.key === "1" && S.vocFlipped) {
         document.querySelector('[data-v-grade="0"]')?.click();
-      } else if (e.key === "2" && state.vocabFlipped) {
+      } else if (e.key === "2" && S.vocFlipped) {
         document.querySelector('[data-v-grade="1"]')?.click();
-      } else if (e.key.toLowerCase() === "r") {
-        document.querySelector(".card-stage [data-play]")?.click();
+      } else if (e.key.toLowerCase() === "p" || e.key.toLowerCase() === "r") {
+        document.querySelector(".ak-head .ak-spk")?.click();
       }
+    } else if (route.tab === "vocab" && S.vocWay === "type" && S.vocTypeRes && e.key === "Enter") {
+      e.preventDefault();
+      document.querySelector("[data-v-type-next]")?.click();
     } else if (route.tab === "listen" && dPlayer && e.code === "Space") {
       e.preventDefault();
       dPlayer.toggle();
@@ -1512,10 +1686,10 @@
   });
 
   AudioCtl.setClipListener((url) => {
-    playingClip = url;
-    document.querySelectorAll("[data-play]").forEach((btn) => {
-      if (btn.classList.contains("btn-icon")) {
-        btn.classList.toggle("is-playing", !!url && btn.dataset.play === url);
+    playingUrl = url;
+    document.querySelectorAll("[data-play]").forEach((el) => {
+      if (el.classList.contains("ak-spk") || el.classList.contains("rt-spk")) {
+        el.classList.toggle("is-playing", !!url && el.dataset.play === url);
       }
     });
   });
@@ -1538,9 +1712,10 @@
     }
 
     const saved = Store.get().activeUnit || "u01";
-    state.topic = getUnit(saved).id;
-    state.vocabTopic = state.topic;
-    resetVocabSession();
+    S.vocSel = getUnit(saved).id;
+    S.speakUnit = S.vocSel;
+    S.vocKind = learnedMixSets().length ? "mix" : "word";
+    buildVocabQueue();
 
     const h = window.location.hash.replace(/^#/, "");
     const initial = ["vocab", "listen", "speak", "lookup"].includes(h) ? h : "vocab";

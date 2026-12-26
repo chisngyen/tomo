@@ -1,4 +1,4 @@
-const CACHE_NAME = "front-desk-v2";
+const CACHE_NAME = "front-desk-v3";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
