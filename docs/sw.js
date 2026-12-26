@@ -1,4 +1,4 @@
-const CACHE_NAME = "front-desk-v4";
+const CACHE_NAME = "lobi-v5";
 const SHELL_ASSETS = [
   "./",
   "./index.html",

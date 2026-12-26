@@ -1,12 +1,12 @@
 {
-  "name": "Front Desk English · Tiếng Anh Lễ Tân",
-  "short_name": "Front Desk",
+  "name": "Lobi - Tiếng Anh Lễ Tân",
+  "short_name": "Lobi",
   "description": "App học tiếng Anh lễ tân khách sạn trình độ A2-B1: từ vựng, collocation, bài nghe 2 vai và phản xạ quầy.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f2f2f7",
-  "theme_color": "#0f766e",
+  "background_color": "#ffffff",
+  "theme_color": "#18181b",
   "lang": "vi",
   "icons": [
     {

@@ -364,11 +364,11 @@
       "guest_vi": "Chào bạn, tôi làm thủ tục nhận phòng dưới tên Michael Chen.",
       "avoid_en": "Give me your passport.",
       "avoid_why": "Câu mệnh lệnh thẳng nghe rất thô khi nói với khách hàng.",
-      "model_en": "Welcome, Mr. Chen. May I have your passport for a quick registration, please?",
-      "model_vi": "Chào mừng anh Chen. Cho em xin mượn hộ chiếu để đăng ký nhanh nhé ạ?",
+      "model_en": "Welcome, Mr. Chen. May I see your passport for a quick check-in, please?",
+      "model_vi": "Chào mừng anh Chen. Cho em xin xem hộ chiếu để làm thủ tục nhanh nhé ạ?",
       "choices": [
         {"en": "Give me your passport now.", "ok": false, "why": "Giọng ra lệnh, thiếu lịch sự."},
-        {"en": "Welcome, Mr. Chen. May I have your passport for a quick registration, please?", "ok": true, "why": "Gọi đúng họ khách ('Mr. Chen') và dùng cấu trúc xin lịch sự 'May I have... please?'."},
+        {"en": "Welcome, Mr. Chen. May I see your passport for a quick check-in, please?", "ok": true, "why": "Gọi đúng họ khách ('Mr. Chen') và xin lịch sự ngắn gọn 'May I see... please?'."},
         {"en": "Where is your passport? Show me.", "ok": false, "why": "Nghe như đang thẩm vấn thay vì đón tiếp."}
       ]
     },
@@ -381,11 +381,11 @@
       "guest_vi": "Khoan đã, sao app ngân hàng báo 50 đô vậy? Tôi trả tiền phòng rồi mà!",
       "avoid_en": "That is hotel rule, you must pay 50 dollars.",
       "avoid_why": "Gây căng thẳng và làm khách hiểu nhầm là bị thu tiền thật.",
-      "model_en": "Don't worry, madam. That is only a temporary pre-authorization for incidentals, not an actual charge. It will be released automatically when you check out.",
-      "model_vi": "Chị đừng lo ạ. Đó chỉ là lệnh tạm khóa hạn mức cho chi phí phát sinh chứ chưa trừ tiền thật. Khoản này sẽ tự động mở lại khi chị trả phòng ạ.",
+      "model_en": "Don't worry, madam. It's just a temporary deposit hold, not a charge. We release it at check-out.",
+      "model_vi": "Chị đừng lo ạ. Đó chỉ là tạm giữ cọc chứ chưa trừ tiền. Bên em mở lại khi chị trả phòng.",
       "choices": [
         {"en": "That is our rule, you have to pay 50 dollars.", "ok": false, "why": "Trả lời cứng nhắc và nói sai bản chất (không phải thu tiền)."},
-        {"en": "Don't worry, madam. That is only a temporary pre-authorization for incidentals, not an actual charge. It will be released automatically when you check out.", "ok": true, "why": "Trấn an trước, phân biệt rõ 'pre-authorization' vs 'actual charge' và nói rõ lúc nào mở cọc."},
+        {"en": "Don't worry, madam. It's just a temporary deposit hold, not a charge. We release it at check-out.", "ok": true, "why": "Trấn an trước, phân biệt rõ tạm giữ và trừ tiền thật, rất ngắn dễ nói."},
         {"en": "I don't know, please call your bank.", "ok": false, "why": "Đẩy trách nhiệm khiến khách mất niềm tin."}
       ]
     },
@@ -398,11 +398,11 @@
       "guest_vi": "Tôi có hai vali khá nặng. Giờ tới 2 giờ chiều biết để đâu bây giờ?",
       "avoid_en": "You can put them in the corner there.",
       "avoid_why": "Bảo khách tự để hành lý ở góc sảnh rất thiếu an toàn và thiếu chu đáo.",
-      "model_en": "We'd be happy to store your luggage in our secure luggage room for free. Here is your luggage tag to claim them later.",
-      "model_vi": "Bên em rất sẵn lòng cất giữ hành lý miễn phí trong phòng hành lý an toàn ạ. Em gửi anh thẻ nhận lại hành lý nhé.",
+      "model_en": "We can store your luggage for free in our secure room. Here is your luggage tag.",
+      "model_vi": "Bên em giữ hành lý miễn phí trong phòng kho an toàn ạ. Em gửi anh thẻ nhận hành lý.",
       "choices": [
         {"en": "Just leave them near the door, it's okay.", "ok": false, "why": "Không an toàn cho tài sản của khách."},
-        {"en": "We'd be happy to store your luggage in our secure luggage room for free. Here is your luggage tag to claim them later.", "ok": true, "why": "Dùng đúng cụm 'store your luggage' và nhắc thẻ giữ hành lý chuyên nghiệp."},
+        {"en": "We can store your luggage for free in our secure room. Here is your luggage tag.", "ok": true, "why": "Gọn rõ, dùng đúng 'store your luggage' và trao thẻ giữ hành lý."},
         {"en": "You need to carry them until 2 PM.", "ok": false, "why": "Khách sạn nào cũng hỗ trợ giữ hành lý miễn phí cho khách nhận phòng."}
       ]
     },
@@ -415,10 +415,10 @@
       "guest_vi": "Cảm ơn bạn! Tôi lên phòng bằng lối nào, và mấy giờ ăn sáng nhỉ?",
       "avoid_en": "Go right, use card, eat morning 6:30.",
       "avoid_why": "Cắt cụt động từ và sai cụm 'eat morning'.",
-      "model_en": "The elevators are to your right. Just tap your key card inside before pressing floor 5. Breakfast is served from 6:30 to 10 AM on the second floor.",
-      "model_vi": "Thang máy ở bên phải chị ạ. Chị chỉ cần chạm thẻ phòng bên trong rồi bấm tầng 5. Bữa sáng phục vụ từ 6:30 đến 10 giờ sáng ở tầng 2 ạ.",
+      "model_en": "Elevators are on your right. Tap your card for floor 5. Breakfast is 6:30 to 10 on floor 2.",
+      "model_vi": "Thang máy bên phải ạ. Chị chạm thẻ bấm tầng 5. Bữa sáng từ 6:30 đến 10 giờ ở tầng 2.",
       "choices": [
-        {"en": "The elevators are to your right. Just tap your key card inside before pressing floor 5. Breakfast is served from 6:30 to 10 AM on the second floor.", "ok": true, "why": "Rõ ràng đủ 3 ý: hướng thang máy, cách quẹt thẻ, giờ và tầng ăn sáng."},
+        {"en": "Elevators are on your right. Tap your card for floor 5. Breakfast is 6:30 to 10 on floor 2.", "ok": true, "why": "3 câu ngắn gãy gọn, đủ hướng thang máy, cách quẹt thẻ và giờ ăn sáng."},
         {"en": "Go straight, hit card in lift, breakfast morning floor 2.", "ok": false, "why": "Sai cấu trúc câu và thiếu giờ ăn sáng."},
         {"en": "Read the paper inside the card, everything is there.", "ok": false, "why": "Bắt khách tự đọc nghe lạnh nhạt dù thông tin có ghi sẵn."}
       ]

@@ -362,11 +362,11 @@
       "guest_vi": "Chào bạn, lên hồ bơi đi lối nào và mấy giờ thì đóng cửa nhỉ?",
       "avoid_en": "Go up top floor, close 9 o'clock.",
       "avoid_why": "Thiếu giới từ, thiếu chủ ngữ và chưa chỉ rõ cách đi.",
-      "model_en": "The swimming pool is on the rooftop, floor 15. Simply turn left out of the elevator, and it is open daily from 6 AM to 9 PM.",
-      "model_vi": "Hồ bơi nằm trên tầng thượng, tầng 15 ạ. Anh ra khỏi thang máy rồi rẽ trái, hồ bơi mở cửa hằng ngày từ 6 giờ sáng đến 9 giờ tối ạ.",
+      "model_en": "The pool is on floor 15, left out of the elevator. It's open 6 AM to 9 PM.",
+      "model_vi": "Hồ bơi ở tầng 15, ra thang máy rẽ trái ạ. Mở cửa từ 6 giờ sáng đến 9 giờ tối.",
       "choices": [
         {"en": "Go up floor 15, close 9 PM.", "ok": false, "why": "Câu rút gọn quá mức, thiếu hướng đi sau khi ra thang máy."},
-        {"en": "The swimming pool is on the rooftop, floor 15. Simply turn left out of the elevator, and it is open daily from 6 AM to 9 PM.", "ok": true, "why": "Đầy đủ tầng, hướng rẽ và khung giờ mở cửa rõ ràng."},
+        {"en": "The pool is on floor 15, left out of the elevator. It's open 6 AM to 9 PM.", "ok": true, "why": "Gọn gàng đủ tầng, hướng rẽ và khung giờ mở cửa."},
         {"en": "Look at the elevator sign, you will see.", "ok": false, "why": "Trả lời thiếu nhiệt tình với khách."}
       ]
     },
@@ -379,11 +379,11 @@
       "guest_vi": "Tôi đang muốn lên mạng nhưng không thấy tên Wi-Fi đâu cả.",
       "avoid_en": "Connect Wi-Fi HarborGuest, password room number.",
       "avoid_why": "Đọc cụt thiếu động từ hướng dẫn từng bước làm khách dễ nhầm.",
-      "model_en": "To connect to our complimentary Wi-Fi, please select the network 'HarborGuest', then enter your room number and last name.",
-      "model_vi": "Để kết nối Wi-Fi miễn phí, anh chọn mạng 'HarborGuest', sau đó nhập số phòng và họ của mình nhé ạ.",
+      "model_en": "Please select the free Wi-Fi 'HarborGuest', then enter your room number and last name.",
+      "model_vi": "Anh chọn Wi-Fi miễn phí 'HarborGuest', rồi nhập số phòng và họ của mình nhé ạ.",
       "choices": [
         {"en": "Use HarborGuest and your name.", "ok": false, "why": "Thiếu thông tin số phòng và giọng hơi cộc."},
-        {"en": "To connect to our complimentary Wi-Fi, please select the network 'HarborGuest', then enter your room number and last name.", "ok": true, "why": "Hướng dẫn tuần tự 2 bước rõ ràng, dùng đúng cụm 'connect to'."},
+        {"en": "Please select the free Wi-Fi 'HarborGuest', then enter your room number and last name.", "ok": true, "why": "Hướng dẫn 2 bước rõ ràng, ngắn gọn rất dễ nhớ."},
         {"en": "Maybe Wi-Fi is broken, try again later.", "ok": false, "why": "Chưa hướng dẫn khách cách đăng nhập đã đổ cho mạng hỏng."}
       ]
     },
@@ -396,11 +396,11 @@
       "guest_vi": "Gần đây có cửa hàng tiện lợi hay nhà thuốc nào không bạn?",
       "avoid_en": "Yes, go out, turn right, walk little bit, across road.",
       "avoid_why": "Từ ngữ chắp vá ('walk little bit', 'across road') làm khách khó hình dung.",
-      "model_en": "Yes, there is a 24-hour convenience store just around the corner to your right, and a pharmacy directly across the street within walking distance.",
-      "model_vi": "Dạ có ạ, cửa hàng tiện lợi 24 giờ nằm ngay góc rẽ bên phải, còn nhà thuốc ở ngay đối diện bên kia đường, đi bộ rất gần ạ.",
+      "model_en": "Yes, a 24-hour store is around the corner to your right, and a pharmacy is across the street.",
+      "model_vi": "Dạ có, cửa hàng 24 giờ ở ngay góc phải, còn nhà thuốc ở ngay bên kia đường ạ.",
       "choices": [
         {"en": "Yes, very near, just walk outside and look.", "ok": false, "why": "Không chỉ hướng trái/phải hay mốc rõ ràng."},
-        {"en": "Yes, there is a 24-hour convenience store just around the corner to your right, and a pharmacy directly across the street within walking distance.", "ok": true, "why": "Dùng chuẩn cả 3 cụm 'around the corner', 'across the street', 'within walking distance'."},
+        {"en": "Yes, a 24-hour store is around the corner to your right, and a pharmacy is across the street.", "ok": true, "why": "Dùng chuẩn 'around the corner' và 'across the street', gọn dễ nói."},
         {"en": "I don't live around here so I'm not sure.", "ok": false, "why": "Lễ tân cần nắm rõ tiện ích thiết yếu quanh khách sạn."}
       ]
     },
@@ -413,11 +413,11 @@
       "guest_vi": "Khách sạn có xe trung chuyển miễn phí ra sân bay không?",
       "avoid_en": "No free bus. You pay 20 dollars for car.",
       "avoid_why": "Từ chối khô khan và không trình bày rõ dịch vụ thay thế.",
-      "model_en": "We don't have a complimentary airport shuttle, but we would be happy to arrange a private airport car for 20 dollars. Would you like me to book one for you?",
-      "model_vi": "Bên em chưa có xe trung chuyển sân bay miễn phí, nhưng có thể sắp xếp xe riêng đưa đón giá 20 đô ạ. Chị có muốn em đặt giúp không?",
+      "model_en": "We don't have a free shuttle, but we can book a private airport car for 20 dollars.",
+      "model_vi": "Bên em không có xe trung chuyển miễn phí, nhưng đặt xe riêng ra sân bay giá 20 đô ạ.",
       "choices": [
         {"en": "No, we don't have that.", "ok": false, "why": "Trả lời cụt mà không đưa giải pháp thay thế."},
-        {"en": "We don't have a complimentary airport shuttle, but we would be happy to arrange a private airport car for 20 dollars. Would you like me to book one for you?", "ok": true, "why": "Nêu rõ không có xe miễn phí, chuyển ngay sang phương án xe riêng và đề nghị đặt giúp."},
+        {"en": "We don't have a free shuttle, but we can book a private airport car for 20 dollars.", "ok": true, "why": "Ngắn rõ, báo không có xe miễn phí rồi chuyển ngay sang phương án xe riêng."},
         {"en": "You can walk or take a Grab yourself.", "ok": false, "why": "Gợi ý quá sơ sài, bỏ lỡ cơ hội hỗ trợ khách."}
       ]
     }

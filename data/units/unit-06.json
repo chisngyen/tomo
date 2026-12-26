@@ -364,11 +364,11 @@
       "guest_vi": "Thật không thể chấp nhận được! Tôi vừa vào phòng đã thấy tóc trên gối!",
       "avoid_en": "Impossible! Housekeeping just cleaned it!",
       "avoid_why": "Cãi lại khách ('Impossible!') sẽ đổ thêm dầu vào lửa ngay lập tức.",
-      "model_en": "I sincerely apologize, sir. That does not meet our standards at all. I can either move you to a freshly inspected room right away or have housekeeping replace all linens immediately. Which would you prefer?",
-      "model_vi": "Em chân thành xin lỗi anh ạ. Chuyện này hoàn toàn không đạt chuẩn của khách sạn. Em có thể chuyển anh sang phòng mới đã kiểm tra kỹ ngay, hoặc cho buồng phòng thay toàn bộ ga gối lập tức. Anh muốn phương án nào ạ?",
+      "model_en": "I sincerely apologize, sir. Shall I move you to a fresh room or change all linens right away?",
+      "model_vi": "Em chân thành xin lỗi anh ạ. Em đổi sang phòng mới hay thay toàn bộ ga gối ngay cho anh nhé?",
       "choices": [
         {"en": "Impossible! Our staff cleaned it ten minutes ago.", "ok": false, "why": "Phủ nhận cảm nhận và tranh cãi với khách là lỗi tối kỵ."},
-        {"en": "I sincerely apologize, sir. That does not meet our standards at all. I can either move you to a freshly inspected room right away or have housekeeping replace all linens immediately. Which would you prefer?", "ok": true, "why": "Xin lỗi thẳng thắn, nhận trách nhiệm và trao quyền chọn giải pháp ngay cho khách."},
+        {"en": "I sincerely apologize, sir. Shall I move you to a fresh room or change all linens right away?", "ok": true, "why": "Xin lỗi thẳng thắn và trao ngay 2 lựa chọn xử lý rõ ràng, dễ nói."},
         {"en": "Just turn the pillow over, it's only one hair.", "ok": false, "why": "Coi nhẹ phàn nàn vệ sinh sẽ gây đánh giá 1 sao ngay."}
       ]
     },
@@ -381,11 +381,11 @@
       "guest_vi": "Wi-Fi phòng 810 cứ rớt mãi giữa cuộc gọi Zoom! Tôi cần mạng ổn định ngay bây giờ.",
       "avoid_en": "Maybe many people use it tonight, so it's slow.",
       "avoid_why": "Đổ tại đông người mà không đưa phương án cứu nguy ngay cho cuộc họp.",
-      "model_en": "I'm very sorry about the connection drop, sir. Let me have our technician reset your floor's router immediately. In the meantime, you're welcome to use our private business room downstairs with a high-speed wired line.",
-      "model_vi": "Em rất xin lỗi vì mạng bị gián đoạn ạ. Em sẽ báo kỹ thuật khởi động lại bộ phát tầng mình ngay. Trong lúc đó, mời anh dùng phòng làm việc riêng ở tầng dưới có đường mạng dây tốc độ cao để kịp họp ạ.",
+      "model_en": "Sorry about the Wi-Fi, sir. Tech is resetting your router. Meanwhile, please use our quiet workroom downstairs.",
+      "model_vi": "Em xin lỗi về mạng Wi-Fi ạ. Kỹ thuật đang khởi động lại bộ phát. Tạm thời mời anh dùng phòng làm việc yên tĩnh ở tầng dưới.",
       "choices": [
         {"en": "Many guests are using Wi-Fi right now so nothing we can do.", "ok": false, "why": "Bỏ mặc khách giữa cuộc họp quan trọng."},
-        {"en": "I'm very sorry about the connection drop, sir. Let me have our technician reset your floor's router immediately. In the meantime, you're welcome to use our private business room downstairs with a high-speed wired line.", "ok": true, "why": "Vừa sửa gốc vấn đề vừa có phương án chữa cháy tức thì cho khách."},
+        {"en": "Sorry about the Wi-Fi, sir. Tech is resetting your router. Meanwhile, please use our quiet workroom downstairs.", "ok": true, "why": "Gọn, vừa báo đang sửa vừa mở phương án chữa cháy tức thì cho khách."},
         {"en": "Try using your 4G hotspot instead.", "ok": false, "why": "Đẩy khách tự lo trong khi Wi-Fi là tiện ích khách sạn cam kết."}
       ]
     },
@@ -398,11 +398,11 @@
       "guest_vi": "Alo, khách phòng bên cạnh bật nhạc to quá mà đã hơn 11 giờ đêm rồi!",
       "avoid_en": "Why don't you knock on their door and tell them?",
       "avoid_why": "Không bao giờ để khách tự đi đôi co với khách khác.",
-      "model_en": "I'm so sorry for the disturbance, madam. I will contact the room next door and send our security officer up right away to ask them to lower the volume. Thank you for letting us know.",
-      "model_vi": "Em rất xin lỗi vì làm phiền giấc ngủ của chị ạ. Em sẽ gọi nhắc phòng bên cạnh và cho bảo vệ lên ngay để yêu cầu giảm âm lượng ạ. Cảm ơn chị đã báo cho quầy.",
+      "model_en": "I'm very sorry, madam. I'll call the room next door and send security up right away.",
+      "model_vi": "Em rất xin lỗi chị ạ. Em sẽ gọi nhắc phòng bên cạnh và cho bảo vệ lên ngay lập tức.",
       "choices": [
         {"en": "Please knock on their door and ask them nicely.", "ok": false, "why": "Dễ gây xung đột giữa hai khách, luôn là việc của khách sạn."},
-        {"en": "I'm so sorry for the disturbance, madam. I will contact the room next door and send our security officer up right away to ask them to lower the volume. Thank you for letting us know.", "ok": true, "why": "Xử lý đúng nghiệp vụ: xin lỗi, chủ động nhắc và có bảo vệ hỗ trợ."},
+        {"en": "I'm very sorry, madam. I'll call the room next door and send security up right away.", "ok": true, "why": "Xử lý đúng nghiệp vụ: xin lỗi, chủ động nhắc và cử bảo vệ hỗ trợ."},
         {"en": "It's Friday night, they will stop soon.", "ok": false, "why": "Phớt lờ quy định giờ yên tĩnh của khách sạn."}
       ]
     },
@@ -415,11 +415,11 @@
       "guest_vi": "Thật vô lý. Tôi yêu cầu hoàn đủ 100% tiền phòng tối nay ngay lập tức!",
       "avoid_en": "I'm just a staff, I can't decide. No refund.",
       "avoid_why": "Tự hạ thấp vai trò ('just a staff') và chặn ngang 'No refund' làm khách càng nóng giận.",
-      "model_en": "I understand why you're upset, sir, and I want to make sure this is resolved properly for you. Let me invite our Duty Manager right away, as she has the authority to review a refund for you.",
-      "model_vi": "Em hiểu vì sao anh bức xúc ạ và em muốn sự việc được giải quyết thỏa đáng cho mình. Để em mời Quản lý trực ca ra ngay vì chị ấy có thẩm quyền xem xét hoàn tiền cho anh ạ.",
+      "model_en": "I understand you're upset, sir. Let me call my Duty Manager right away to help with a refund.",
+      "model_vi": "Em hiểu anh đang bức xúc ạ. Để em mời Quản lý trực ca ra ngay để hỗ trợ hoàn tiền cho anh.",
       "choices": [
         {"en": "I'm just a receptionist, I have no power. No refund.", "ok": false, "why": "Phản ứng phòng thủ và làm leo thang xung đột."},
-        {"en": "I understand why you're upset, sir, and I want to make sure this is resolved properly for you. Let me invite our Duty Manager right away, as she has the authority to review a refund for you.", "ok": true, "why": "Đồng cảm, giữ bình tĩnh và chuyển cấp quản lý đúng chuẩn mà không hứa ẩu."},
+        {"en": "I understand you're upset, sir. Let me call my Duty Manager right away to help with a refund.", "ok": true, "why": "Đồng cảm, bình tĩnh và chuyển cấp quản lý gọn gàng không hứa ẩu."},
         {"en": "Fine, I will refund all your money now.", "ok": false, "why": "Tự ý hứa hoàn tiền vượt thẩm quyền khi chưa có quản lý duyệt."}
       ]
     }

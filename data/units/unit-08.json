@@ -364,11 +364,11 @@
       "guest_vi": "Chào buổi sáng! Tôi trả phòng 804 nhé.",
       "avoid_en": "Give me your key card. Did you eat minibar?",
       "avoid_why": "Nhảy thẳng vào đòi thẻ và hỏi minibar nghe như đang kiểm tra an ninh, mất thiện cảm.",
-      "model_en": "Good morning, sir! How was your stay with us? May I have your key cards while I prepare your bill for review?",
-      "model_vi": "Chào buổi sáng anh ạ! Kỳ nghỉ của anh tại đây thế nào ạ? Cho em xin lại thẻ phòng trong lúc em chuẩn bị hóa đơn để anh xem qua nhé.",
+      "model_en": "Good morning, sir! How was your stay? May I have your key card while I print your bill?",
+      "model_vi": "Chào buổi sáng anh ạ! Kỳ nghỉ của anh thế nào? Cho em xin thẻ phòng để in hóa đơn nhé.",
       "choices": [
         {"en": "Give me your card. You drink anything in fridge?", "ok": false, "why": "Vừa cộc lốc vừa thiếu hỏi thăm trải nghiệm khách."},
-        {"en": "Good morning, sir! How was your stay with us? May I have your key cards while I prepare your bill for review?", "ok": true, "why": "Ấm áp hỏi thăm trước, xin thẻ nhẹ nhàng và mời rà hóa đơn."},
+        {"en": "Good morning, sir! How was your stay? May I have your key card while I print your bill?", "ok": true, "why": "Ấm áp hỏi thăm trước rồi xin thẻ nhẹ nhàng, ngắn gọn tự nhiên."},
         {"en": "Wait here, housekeeping needs to check your room first.", "ok": false, "why": "Nói kiểu nghi ngờ làm khách thấy bị soi xét."}
       ]
     },
@@ -381,11 +381,11 @@
       "guest_vi": "Bạn bảo đã mở cọc rồi mà sao trong app ngân hàng của tôi vẫn thấy đang treo thế?",
       "avoid_en": "That's your bank's problem, not ours.",
       "avoid_why": "Nói 'your bank's problem' nghe phủi trách nhiệm rất khó chịu.",
-      "model_en": "I completely understand why you're checking, sir. We have already sent the release request, and here is your printed slip as proof. International banks usually take 3 to 7 working days to update the app.",
-      "model_vi": "Em rất hiểu vì sao anh kiểm tra kỹ ạ. Bên em đã gửi lệnh mở cọc xong rồi và đây là phiếu xác nhận làm bằng chứng ạ. Ngân hàng quốc tế thường mất 3 đến 7 ngày làm việc để cập nhật trên app anh nhé.",
+      "model_en": "We've released the hold, sir. Here is your slip. Banks usually take 3 to 7 working days.",
+      "model_vi": "Bên em đã lệnh mở cọc rồi ạ, đây là phiếu hủy. Ngân hàng thường mất 3 đến 7 ngày làm việc.",
       "choices": [
         {"en": "Not my fault, call your bank.", "ok": false, "why": "Phủi trách nhiệm khiến khách lo lắng và tức giận."},
-        {"en": "I completely understand why you're checking, sir. We have already sent the release request, and here is your printed slip as proof. International banks usually take 3 to 7 working days to update the app.", "ok": true, "why": "Đồng cảm, đưa bằng chứng phiếu hủy cọc và nói rõ khung 3-7 ngày làm việc."},
+        {"en": "We've released the hold, sir. Here is your slip. Banks usually take 3 to 7 working days.", "ok": true, "why": "Đưa phiếu xác nhận và nói rõ khung 3-7 ngày làm việc, dễ thuộc dễ nói."},
         {"en": "Maybe wait one month and see.", "ok": false, "why": "Nói mơ hồ làm khách bất an về tiền của họ."}
       ]
     },
@@ -398,10 +398,10 @@
       "guest_vi": "Tôi cần hóa đơn chính thức có tên và địa chỉ công ty để về làm thanh toán công tác phí.",
       "avoid_en": "Only receipt here, write company name yourself.",
       "avoid_why": "Hóa đơn tự viết tay không hợp lệ cho doanh nghiệp và thể hiện thiếu chuyên nghiệp.",
-      "model_en": "Certainly, madam. Could you share your company name, address, and tax ID? I will issue an official invoice right away and also email you a PDF copy.",
-      "model_vi": "Dạ vâng thưa chị. Chị cho em xin tên công ty, địa chỉ và mã số thuế nhé ạ? Em sẽ xuất hóa đơn chính thức ngay và gửi thêm bản PDF qua email cho chị ạ.",
+      "model_en": "Certainly, madam. Please share your company name and tax ID, and I'll issue your invoice right away.",
+      "model_vi": "Dạ vâng chị. Chị cho em tên công ty và mã số thuế, em xuất hóa đơn ngay ạ.",
       "choices": [
-        {"en": "Certainly, madam. Could you share your company name, address, and tax ID? I will issue an official invoice right away and also email you a PDF copy.", "ok": true, "why": "Đủ thông tin cần lấy, dùng đúng cụm 'issue an invoice' và chu đáo gửi thêm bản PDF."},
+        {"en": "Certainly, madam. Please share your company name and tax ID, and I'll issue your invoice right away.", "ok": true, "why": "Đủ ý cần hỏi, dùng đúng cụm 'issue your invoice' và rất gọn."},
         {"en": "We only give small paper receipt, sorry.", "ok": false, "why": "Khách sạn luôn xuất được invoice cho khách công tác."},
         {"en": "You should have asked at check-in.", "ok": false, "why": "Trách ngược khách làm hỏng ấn tượng lúc chia tay."}
       ]
@@ -415,11 +415,11 @@
       "guest_vi": "Mọi thứ ổn cả rồi! Cảm ơn các bạn đã chăm sóc tôi rất chu đáo tuần qua nhé.",
       "avoid_en": "Okay, bye bye.",
       "avoid_why": "Quá cụt, bỏ lỡ lời tiễn ấm áp để lại ấn tượng đẹp cuối cùng.",
-      "model_en": "It was truly our pleasure hosting you, Mr. Grant! Our bellboy will help with your bags to the taxi. Have a safe flight home, and we hope to welcome you back soon!",
-      "model_vi": "Thật sự rất hân hạnh được đón tiếp anh Grant ạ! Nhân viên hành lý sẽ giúp anh đưa vali ra xe taxi. Chúc anh có chuyến bay về nhà bình an và mong sớm được đón anh quay lại nhé!",
+      "model_en": "Our pleasure hosting you, Mr. Grant! Have a safe flight, and we hope to see you again!",
+      "model_vi": "Rất hân hạnh đón tiếp anh Grant ạ! Chúc anh bay bình an và hẹn sớm gặp lại anh nhé!",
       "choices": [
         {"en": "Okay, thank you, bye.", "ok": false, "why": "Thiếu sự ấm áp của dịch vụ khách sạn."},
-        {"en": "It was truly our pleasure hosting you, Mr. Grant! Our bellboy will help with your bags to the taxi. Have a safe flight home, and we hope to welcome you back soon!", "ok": true, "why": "Gọi đúng tên khách, hỗ trợ hành lý ra xe và chúc bay bình an rất chuyên nghiệp."},
+        {"en": "Our pleasure hosting you, Mr. Grant! Have a safe flight, and we hope to see you again!", "ok": true, "why": "Gọi đúng tên khách, ấm áp, ngắn gọn tự nhiên."},
         {"en": "Please give us 5 stars on Booking before you leave.", "ok": false, "why": "Xin điểm 5 sao lộ liễu lúc khách đang vội ra xe gây cảm giác gượng gạo."}
       ]
     }

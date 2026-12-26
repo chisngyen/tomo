@@ -364,11 +364,11 @@
       "guest_vi": "Xin lỗi, tối nay khách sạn mình còn phòng trống nào không?",
       "avoid_en": "No, we don't have any room tonight.",
       "avoid_why": "Đáp thẳng 'No' nghe cụt và thiếu thiện chí phục vụ.",
-      "model_en": "I'm afraid we are fully booked for tonight. Would you like me to check availability for tomorrow or recommend a nearby hotel?",
-      "model_vi": "Rất tiếc tối nay bên em đã kín phòng ạ. Anh có muốn em kiểm tra phòng ngày mai hoặc gợi ý một khách sạn gần đây không?",
+      "model_en": "I'm sorry, we're fully booked tonight. Shall I check tomorrow or suggest a nearby hotel?",
+      "model_vi": "Rất tiếc tối nay bên em kín phòng rồi ạ. Em xem ngày mai hoặc gợi ý khách sạn gần đây nhé?",
       "choices": [
         {"en": "No room tonight, sorry.", "ok": false, "why": "Câu quá cụt, thiếu từ lịch sự và không đưa gợi ý hỗ trợ."},
-        {"en": "I'm afraid we are fully booked for tonight. Would you like me to check availability for tomorrow or recommend a nearby hotel?", "ok": true, "why": "Mở đầu mềm bằng 'I'm afraid', dùng đúng 'fully booked' và chủ động giúp khách."},
+        {"en": "I'm sorry, we're fully booked tonight. Shall I check tomorrow or suggest a nearby hotel?", "ok": true, "why": "Ngắn gọn dễ nói, dùng đúng 'fully booked' và chủ động giúp khách."},
         {"en": "All rooms are full, you must go to another hotel.", "ok": false, "why": "Dùng 'you must' nghe ra lệnh và đẩy khách đi."}
       ]
     },
@@ -381,12 +381,12 @@
       "guest_vi": "Chúng tôi đi cùng hai bé nhỏ. Có thể lấy hai phòng có cửa thông ở giữa không?",
       "avoid_en": "Maybe, I don't know until you come.",
       "avoid_why": "'I don't know' làm khách thấy lễ tân thiếu chuyên nghiệp.",
-      "model_en": "I'll gladly note your request for connecting rooms. They are subject to availability, and we will do our best to arrange them for your family.",
-      "model_vi": "Em rất sẵn lòng ghi chú yêu cầu hai phòng thông nhau ạ. Phòng sẽ tùy tình trạng trống thực tế và bên em sẽ cố gắng sắp xếp cho gia đình mình.",
+      "model_en": "I'll note your request for connecting rooms. They are subject to availability, and we'll try our best.",
+      "model_vi": "Em ghi chú yêu cầu phòng thông nhau ạ. Phòng tùy tình trạng trống thực tế và bên em sẽ cố sắp xếp.",
       "choices": [
         {"en": "Maybe, I don't know until you come.", "ok": false, "why": "Thiếu chuyên nghiệp và không xác nhận đã ghi chú yêu cầu."},
         {"en": "Yes, 100 percent guaranteed, no problem.", "ok": false, "why": "Hứa chắc chắn khi chưa khóa phòng dễ gây khiếu nại lúc check-in."},
-        {"en": "I'll gladly note your request for connecting rooms. They are subject to availability, and we will do our best to arrange them for your family.", "ok": true, "why": "Dùng đúng thuật ngữ 'connecting rooms' và cụm an toàn 'subject to availability'."}
+        {"en": "I'll note your request for connecting rooms. They are subject to availability, and we'll try our best.", "ok": true, "why": "Gọn dễ thuộc, dùng đúng 'connecting rooms' và cụm an toàn 'subject to availability'."}
       ]
     },
     {
@@ -397,12 +397,12 @@
       "guest_en": "How much is a twin room, and do I have to pay extra for breakfast?",
       "guest_vi": "Phòng hai giường đơn bao nhiêu tiền, và bữa sáng có phải trả thêm không?",
       "avoid_en": "Twin room is 75 dollars. Breakfast is free.",
-      "avoid_why": "Hiểu được nhưng chưa trơn tru và 'free' kém trang trọng hơn 'complimentary' / 'included'.",
-      "model_en": "Our twin room rate is 75 dollars per night, with complimentary buffet breakfast included for two guests.",
-      "model_vi": "Giá phòng hai giường đơn là 75 đô một đêm, đã bao gồm bữa sáng buffet miễn phí cho hai khách ạ.",
+      "avoid_why": "Hơi cụt và chưa nói rõ bữa sáng áp dụng cho mấy khách.",
+      "model_en": "A twin room is 75 dollars a night, with free buffet breakfast for two guests.",
+      "model_vi": "Phòng hai giường đơn giá 75 đô mỗi đêm, kèm bữa sáng buffet miễn phí cho hai khách ạ.",
       "choices": [
         {"en": "Twin room cost 75 dollar and free food.", "ok": false, "why": "Sai ngữ pháp và từ 'free food' nghe không chuẩn khách sạn."},
-        {"en": "Our twin room rate is 75 dollars per night, with complimentary buffet breakfast included for two guests.", "ok": true, "why": "Rõ ràng giá theo đêm, dùng 'rate', 'complimentary' và nói rõ số khách được kèm."},
+        {"en": "A twin room is 75 dollars a night, with free buffet breakfast for two guests.", "ok": true, "why": "Ngắn, tự nhiên, rõ giá theo đêm và số khách được kèm bữa sáng."},
         {"en": "You pay 75 dollars and eat breakfast without money.", "ok": false, "why": "Dịch sát từ tiếng Việt ('without money'), người bản xứ không dùng."}
       ]
     },
@@ -415,12 +415,12 @@
       "guest_vi": "Chuyến bay của tôi hạ cánh muộn nên 11 giờ đêm mới tới. Bên bạn vẫn giữ phòng chứ?",
       "avoid_en": "Give me your card number or we cancel it.",
       "avoid_why": "Nghe như đang đe dọa khách thay vì hướng dẫn thủ tục.",
-      "model_en": "Of course, madam. We can hold your room for a late arrival once we have a credit card on file to guarantee the reservation.",
-      "model_vi": "Dạ tất nhiên rồi chị. Bên em có thể giữ phòng cho khách đến muộn khi có thông tin thẻ tín dụng đảm bảo đặt phòng ạ.",
+      "model_en": "Of course, madam. We can hold your room if we have a credit card on file.",
+      "model_vi": "Dạ tất nhiên rồi chị. Bên em giữ phòng được khi có thẻ tín dụng lưu đảm bảo ạ.",
       "choices": [
         {"en": "Give me your card number or we cancel your room.", "ok": false, "why": "Giọng điệu nặng nề, dễ làm khách khó chịu."},
-        {"en": "Of course, madam. We can hold your room for a late arrival once we have a credit card on file to guarantee the reservation.", "ok": true, "why": "Trấn an khách trước ('Of course'), rồi giải thích nhẹ nhàng điều kiện giữ phòng."},
-        {"en": "11 PM is too late, please come earlier.", "ok": false, "why": "Không thể yêu cầu khách đổi giờ bay, lễ tân luôn hỗ trợ late arrival."}
+        {"en": "Of course, madam. We can hold your room if we have a credit card on file.", "ok": true, "why": "Trấn an khách ngay, dùng chuẩn 'hold your room' và ngắn gọn dễ nói."},
+        {"en": "11 PM is too late, please come earlier.", "ok": false, "why": "Không thể yêu cầu khách đổi giờ bay, lễ tân luôn hỗ trợ đến muộn."}
       ]
     }
   ]

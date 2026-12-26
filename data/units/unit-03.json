@@ -364,11 +364,11 @@
       "guest_vi": "Chào bạn, tên tôi là Subramanian, mã đặt phòng KP7219, nhận phòng thứ Ba tới.",
       "avoid_en": "You speak too fast! I don't understand. Say again!",
       "avoid_why": "Đổ lỗi cho khách ('You speak too fast') và ra lệnh 'Say again' gây khó chịu.",
-      "model_en": "I'm sorry, I didn't quite catch your last name. Could you speak a bit slower and spell it for me, please?",
-      "model_vi": "Em xin lỗi, em chưa nghe kịp họ của anh ạ. Anh vui lòng nói chậm lại một chút và đánh vần giúp em được không ạ?",
+      "model_en": "Sorry, I didn't catch your last name. Could you speak slower and spell it, please?",
+      "model_vi": "Em xin lỗi, em chưa nghe kịp họ của anh ạ. Anh nói chậm hơn và đánh vần giúp em nhé?",
       "choices": [
         {"en": "You speak too fast, I cannot understand.", "ok": false, "why": "Đổ lỗi thẳng cho khách nghe rất thiếu tế nhị."},
-        {"en": "I'm sorry, I didn't quite catch your last name. Could you speak a bit slower and spell it for me, please?", "ok": true, "why": "Nhận phần chưa nghe kịp về mình một cách lịch sự và đề nghị đánh vần."},
+        {"en": "Sorry, I didn't catch your last name. Could you speak slower and spell it, please?", "ok": true, "why": "Ngắn tự nhiên, nhận phần chưa nghe kịp về mình và nhờ đánh vần lịch sự."},
         {"en": "What? Repeat please.", "ok": false, "why": "Dùng 'What?' bị coi là cộc lốc trong ngành dịch vụ."}
       ]
     },
@@ -381,11 +381,11 @@
       "guest_vi": "Bạn kiểm tra giúp xem công ty tôi đã thanh toán tiền cọc cho phòng 602 chưa nhé?",
       "avoid_en": "Wait here, don't hang up.",
       "avoid_why": "Thiếu cấu trúc giữ máy chuyên nghiệp qua điện thoại.",
-      "model_en": "Certainly, sir. May I put you on hold for a brief moment while I check our system?",
-      "model_vi": "Dạ vâng thưa anh. Em xin phép để anh chờ máy trong giây lát để kiểm tra trên hệ thống ạ?",
+      "model_en": "Certainly, sir. May I put you on hold for a moment while I check?",
+      "model_vi": "Dạ vâng anh. Em xin để anh chờ máy một lát để kiểm tra nhé ạ?",
       "choices": [
         {"en": "Wait one minute, okay?", "ok": false, "why": "Quá suồng sã cho giao tiếp điện thoại khách sạn."},
-        {"en": "Certainly, sir. May I put you on hold for a brief moment while I check our system?", "ok": true, "why": "Đúng chuẩn cụm 'put you on hold' và nói rõ mình đang kiểm tra gì."},
+        {"en": "Certainly, sir. May I put you on hold for a moment while I check?", "ok": true, "why": "Đúng chuẩn cụm 'put you on hold' và cực gọn dễ bật ra ngay."},
         {"en": "Please call again later, I'm busy.", "ok": false, "why": "Không bao giờ từ chối kiểm tra đơn giản bằng lý do bận."}
       ]
     },
@@ -398,12 +398,12 @@
       "guest_vi": "Bạn nối máy giúp tôi tới anh Adams ở phòng 309 nhé?",
       "avoid_en": "He doesn't pick up. Bye.",
       "avoid_why": "Cúp máy ngang mà không đề nghị ghi lời nhắn.",
-      "model_en": "I'm afraid there is no answer in room 309 at the moment. Would you like me to take a message for Mr. Adams?",
-      "model_vi": "Rất tiếc hiện phòng 309 không nghe máy ạ. Chị có muốn em ghi lại lời nhắn gửi anh Adams không?",
+      "model_en": "I'm sorry, there's no answer in room 309. Would you like to leave a message?",
+      "model_vi": "Rất tiếc phòng 309 không nghe máy ạ. Chị có muốn để lại lời nhắn không?",
       "choices": [
         {"en": "No answer. Please call later.", "ok": false, "why": "Cụt và thiếu bước hỗ trợ ghi lời nhắn."},
-        {"en": "I'm afraid there is no answer in room 309 at the moment. Would you like me to take a message for Mr. Adams?", "ok": true, "why": "Lịch sự và đúng quy trình chuẩn tổng đài lễ tân."},
-        {"en": "He went out ten minutes ago to a bar.", "ok": false, "why": "Vi phạm bảo mật: không bao giờ tiết lộ lịch trình cá nhân của khách cho người gọi ngoài."}
+        {"en": "I'm sorry, there's no answer in room 309. Would you like to leave a message?", "ok": true, "why": "Lịch sự, dễ nói và đúng quy trình tổng đài lễ tân."},
+        {"en": "He went out ten minutes ago to a bar.", "ok": false, "why": "Vi phạm bảo mật: không bao giờ tiết lộ lịch trình cá nhân của khách."}
       ]
     },
     {
@@ -415,11 +415,11 @@
       "guest_vi": "Mã tham chiếu đặt phòng của tôi là BP315.",
       "avoid_en": "Is it B or P? I can't hear.",
       "avoid_why": "Hỏi lại B hay P qua điện thoại vẫn nghe y hệt nhau nếu không ghép từ chuẩn.",
-      "model_en": "Let me read that back to be sure: B as in Bravo, P as in Papa, three, one, five. Is that correct?",
-      "model_vi": "Em xin đọc lại cho chắc ạ: B như Bravo, P như Papa, ba, một, năm. Đúng chưa anh?",
+      "model_en": "Let me read that back: B as in Bravo, P as in Papa, 3-1-5. Correct?",
+      "model_vi": "Em đọc lại cho chắc nhé: B như Bravo, P như Papa, 3-1-5. Đúng chưa ạ?",
       "choices": [
         {"en": "B, P, 3, 1, 5, right?", "ok": false, "why": "Đọc chay B và P dễ nghe nhầm lại lần nữa."},
-        {"en": "Let me read that back to be sure: B as in Bravo, P as in Papa, three, one, five. Is that correct?", "ok": true, "why": "Dùng đúng bảng NATO giúp phân biệt tuyệt đối âm B và P qua loa điện thoại."},
+        {"en": "Let me read that back: B as in Bravo, P as in Papa, 3-1-5. Correct?", "ok": true, "why": "Dùng đúng bảng NATO giúp phân biệt tuyệt đối âm B và P, ngắn gọn dễ nhớ."},
         {"en": "Please email me instead, phone is bad.", "ok": false, "why": "Làm mất thời gian khách thay vì xác nhận ngay trong 5 giây."}
       ]
     }

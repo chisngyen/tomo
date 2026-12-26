@@ -145,7 +145,7 @@ def main() -> int:
     payload = {
         "version": 2,
         "meta": {
-            "app_name": "Front Desk English",
+            "app_name": "Lobi",
             "tagline": "Tiếng Anh lễ tân khách sạn A2-B1",
             "units_count": len(units),
             **totals,

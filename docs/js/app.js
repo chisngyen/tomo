@@ -61,7 +61,7 @@
   let toastTimer = 0;
 
   const IC = {
-    bell: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16"/><path d="M6 18a6 6 0 0 1 12 0"/><path d="M12 8v2"/><path d="M10 8h4"/></svg>',
+    brand: '<svg width="32" height="32" viewBox="0 0 512 512" aria-hidden="true"><defs><radialGradient id="lb-bg" cx="30%" cy="22%" r="85%"><stop offset="0%" stop-color="#27272a"/><stop offset="100%" stop-color="#141416"/></radialGradient><linearGradient id="lb-br" x1="20%" y1="15%" x2="85%" y2="88%"><stop offset="0%" stop-color="#fde68a"/><stop offset="52%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#lb-bg)"/><path d="M152 374V224a104 104 0 0 1 208 0v150" fill="none" stroke="#fafaf9" stroke-width="36" stroke-linecap="butt"/><path d="M116 374h280" fill="none" stroke="#fafaf9" stroke-width="30" stroke-linecap="round"/><circle cx="256" cy="248" r="40" fill="url(#lb-br)"/></svg>',
     book: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
     ear: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
     mic: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
@@ -1144,8 +1144,8 @@
       <header class="topbar">
         <div class="topbar-inner">
           <div class="brand">
-            <div class="brand-mark">${IC.bell}</div>
-            <div class="brand-title">Front Desk</div>
+            <div class="brand-mark">${IC.brand}</div>
+            <div class="brand-title">Lobi</div>
           </div>
 
           <nav class="ng-nav" id="desk-nav" aria-label="Mục chính">

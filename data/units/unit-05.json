@@ -364,11 +364,11 @@
       "guest_vi": "Alo, phòng 705 đây. Bên bạn có bàn ủi cho tôi mượn một lát chuẩn bị họp không?",
       "avoid_en": "Yes, wait, housekeeping bring soon.",
       "avoid_why": "Câu thiếu động từ chính và không nhắc cả cầu là (ironing board).",
-      "model_en": "Certainly, sir. I'll send housekeeping up to room 705 with an iron and ironing board right away. Is there anything else I can assist you with?",
-      "model_vi": "Dạ vâng thưa anh. Em sẽ cho nhân viên buồng phòng mang bàn ủi và cầu là lên phòng 705 ngay ạ. Anh còn cần em hỗ trợ thêm gì nữa không ạ?",
+      "model_en": "Certainly, sir. I'll send an iron and ironing board to room 705 right away. Anything else?",
+      "model_vi": "Dạ vâng anh. Em gửi bàn ủi và cầu là lên phòng 705 ngay ạ. Anh cần thêm gì không?",
       "choices": [
         {"en": "Yes, wait five minute, I tell staff.", "ok": false, "why": "Ngữ pháp lủng củng và thiếu chuyên nghiệp."},
-        {"en": "Certainly, sir. I'll send housekeeping up to room 705 with an iron and ironing board right away. Is there anything else I can assist you with?", "ok": true, "why": "Xác nhận lại số phòng, chủ động gửi kèm cầu là và kết câu hỏi mở chuẩn 5 sao."},
+        {"en": "Certainly, sir. I'll send an iron and ironing board to room 705 right away. Anything else?", "ok": true, "why": "Ngắn gọn, chủ động gửi kèm cầu là và hỏi thêm cuối câu."},
         {"en": "Please come down to the lobby to take it.", "ok": false, "why": "Bàn ủi và cầu là cồng kềnh, buồng phòng luôn mang lên tận phòng khách."}
       ]
     },
@@ -380,12 +380,12 @@
       "guest_en": "Could I keep my room until 3 PM today? My train leaves at 5.",
       "guest_vi": "Hôm nay tôi giữ phòng đến 3 giờ chiều được không? Tàu của tôi 5 giờ mới chạy.",
       "avoid_en": "No, another guest already booked your room.",
-      "avoid_why": "Từ chối thẳng mà không đưa ra phương án gửi hành lý và khu nghỉ chờ.",
-      "model_en": "I'm afraid we are fully booked today, so we'll need the room at noon. However, we can store your luggage free of charge and you are welcome to use our lounge and shower facilities.",
-      "model_vi": "Rất tiếc hôm nay khách sạn kín phòng nên bên em cần nhận lại phòng lúc 12 giờ trưa ạ. Tuy nhiên bên em có thể giữ hành lý miễn phí và mời chị dùng khu sảnh chờ cùng phòng tắm tiện ích ạ.",
+      "avoid_why": "Từ chối thẳng mà không đưa ra phương án gửi hành lý miễn phí.",
+      "model_en": "I'm sorry, we're fully booked today, so check-out is at noon. We can store your luggage for free.",
+      "model_vi": "Rất tiếc hôm nay bên em kín phòng nên trả phòng lúc 12 giờ trưa ạ. Bên em giữ hành lý miễn phí cho chị.",
       "choices": [
         {"en": "No, you must check out at 12 PM.", "ok": false, "why": "Từ chối cứng nhắc, dùng 'must' gây áp lực."},
-        {"en": "I'm afraid we are fully booked today, so we'll need the room at noon. However, we can store your luggage free of charge and you are welcome to use our lounge and shower facilities.", "ok": true, "why": "Từ chối mềm mại và lập tức đưa giải pháp thay thế rất chu đáo."},
+        {"en": "I'm sorry, we're fully booked today, so check-out is at noon. We can store your luggage for free.", "ok": true, "why": "Từ chối nhẹ nhàng và lập tức đưa giải pháp giữ hành lý miễn phí."},
         {"en": "Okay, stay until 3 PM even if we are full.", "ok": false, "why": "Gây trễ phòng cho khách đến lượt sau."}
       ]
     },
@@ -398,12 +398,12 @@
       "guest_vi": "Xin lỗi, tôi mới về và thấy hôm nay phòng tôi chưa được dọn.",
       "avoid_en": "Because you put the red sign on the door!",
       "avoid_why": "Nghe như đang trách ngược khách hàng.",
-      "model_en": "I apologize for the inconvenience, madam. Our team noticed the Do Not Disturb sign earlier, so they respected your privacy. Would you like me to send housekeeping to make up your room right now?",
-      "model_vi": "Em xin lỗi vì sự bất tiện này ạ. Ban nãy nhân viên thấy biển Không làm phiền nên chưa dám vào ạ. Chị có muốn em cho buồng phòng lên dọn phòng mình ngay bây giờ không?",
+      "model_en": "Sorry, madam, housekeeping saw the Do Not Disturb sign. Shall I send them up right now?",
+      "model_vi": "Em xin lỗi chị, buồng phòng thấy biển Không làm phiền ạ. Em cho người lên dọn ngay bây giờ nhé?",
       "choices": [
         {"en": "It's your fault because you left the Do Not Disturb sign on.", "ok": false, "why": "Cấm kỵ: không bao giờ đổ lỗi trực diện cho khách."},
-        {"en": "I apologize for the inconvenience, madam. Our team noticed the Do Not Disturb sign earlier, so they respected your privacy. Would you like me to send housekeeping to make up your room right now?", "ok": true, "why": "Giải thích tinh tế ('respected your privacy') và đề xuất giải quyết ngay."},
-        {"en": "Housekeeping already went home, wait until tomorrow.", "ok": false, "why": "Khách vẫn cần khăn sạch/dọn nhanh ngay trong buổi tối."}
+        {"en": "Sorry, madam, housekeeping saw the Do Not Disturb sign. Shall I send them up right now?", "ok": true, "why": "Giải thích nhẹ không đổ lỗi và đề xuất xử lý ngay, cực ngắn dễ nói."},
+        {"en": "Housekeeping already went home, wait until tomorrow.", "ok": false, "why": "Khách vẫn cần khăn sạch hoặc dọn nhanh ngay trong buổi tối."}
       ]
     },
     {
@@ -415,10 +415,10 @@
       "guest_vi": "Chúng tôi thích Sài Gòn quá! Có thể ở thêm một đêm nữa trong đúng phòng này không?",
       "avoid_en": "Okay, give me money for one more night.",
       "avoid_why": "Chưa kiểm tra hệ thống và cách nói hỏi tiền quá thô.",
-      "model_en": "We'd be delighted to extend your stay! Let me check availability so you can stay in the same room, and I'll confirm the rate for tomorrow night.",
-      "model_vi": "Bên em rất vui được gia hạn kỳ nghỉ cho anh chị ạ! Để em kiểm tra phòng trống để mình giữ nguyên phòng này và báo lại mức giá cho đêm mai nhé.",
+      "model_en": "We'd love to extend your stay! Let me check if your room is free for tomorrow night.",
+      "model_vi": "Bên em rất vui gia hạn kỳ nghỉ cho mình! Để em kiểm tra xem phòng này tối mai có trống không nhé.",
       "choices": [
-        {"en": "We'd be delighted to extend your stay! Let me check availability so you can stay in the same room, and I'll confirm the rate for tomorrow night.", "ok": true, "why": "Thể hiện sự niềm nở, kiểm tra hệ thống và xác nhận rõ giá đêm thêm."},
+        {"en": "We'd love to extend your stay! Let me check if your room is free for tomorrow night.", "ok": true, "why": "Niềm nở, dùng đúng 'extend your stay' và kiểm tra phòng trống trước."},
         {"en": "Yes, pay me 85 dollars now.", "ok": false, "why": "Quá vội vàng và thiếu kiểm tra phòng trống trước."},
         {"en": "Go book online yourself, I can't do it.", "ok": false, "why": "Lễ tân luôn hỗ trợ gia hạn trực tiếp tại quầy rất dễ dàng."}
       ]

@@ -364,11 +364,11 @@
       "guest_vi": "Chào bạn, tôi là bạn của Sarah Bennett. Cô ấy ở phòng nào và cho tôi xin một thẻ dự phòng nhé?",
       "avoid_en": "Sure, she is in room 712. Here is a key.",
       "avoid_why": "VI PHẠM AN NINH NGHIÊM TRỌNG: tuyệt đối không tiết lộ số phòng hay cấp thẻ cho người không có tên trên hồ sơ.",
-      "model_en": "For our guests' privacy and security, I cannot share room numbers or issue key cards to unregistered guests. However, I would be happy to call Ms. Bennett's room to let her know you are in the lobby.",
-      "model_vi": "Vì quyền riêng tư và an ninh của khách, em không thể cung cấp số phòng hay cấp thẻ cho người chưa đăng ký lưu trú ạ. Tuy nhiên em rất sẵn lòng gọi lên phòng báo chị Bennett là anh đang chờ ở sảnh ạ.",
+      "model_en": "For guest security, I can't share room numbers. Let me call Ms. Bennett's room for you.",
+      "model_vi": "Vì an ninh của khách, em không thể cung cấp số phòng ạ. Để em gọi lên phòng chị Bennett giúp anh.",
       "choices": [
         {"en": "She is in room 712, here is a spare key.", "ok": false, "why": "Vi phạm an ninh nghiêm trọng, nguy hiểm cho khách lưu trú."},
-        {"en": "For our guests' privacy and security, I cannot share room numbers or issue key cards to unregistered guests. However, I would be happy to call Ms. Bennett's room to let her know you are in the lobby.", "ok": true, "why": "Vừa giữ nguyên tắc an ninh tuyệt đối, vừa lịch sự và vẫn hỗ trợ gọi báo khách."},
+        {"en": "For guest security, I can't share room numbers. Let me call Ms. Bennett's room for you.", "ok": true, "why": "Giữ vững nguyên tắc an ninh, ngắn gọn lịch sự và vẫn hỗ trợ gọi báo khách."},
         {"en": "No! I don't believe you are her friend.", "ok": false, "why": "Nghe buộc tội khách, nên dẫn quy định an ninh chung của khách sạn."}
       ]
     },
@@ -381,11 +381,11 @@
       "guest_vi": "Chào bạn, tôi mới trả phòng 508 cách đây một tiếng và hình như bỏ quên sạc laptop cạnh giường!",
       "avoid_en": "I don't see it here. Probably lost.",
       "avoid_why": "Chưa gọi hỏi buồng phòng đã phủi tay khiến khách mất lòng tin.",
-      "model_en": "Don't worry, madam. Let me check with housekeeping immediately to inspect room 508. May I confirm your email or WhatsApp so I can get back to you within ten minutes and arrange to ship it or keep it safe?",
-      "model_vi": "Chị đừng lo ạ. Em sẽ liên hệ ngay với buồng phòng để kiểm tra phòng 508. Em xin xác nhận email hoặc WhatsApp để báo lại chị trong 10 phút và sắp xếp gửi chuyển phát hoặc giữ cẩn thận giúp chị nhé.",
+      "model_en": "Don't worry, madam. I'll check room 508 with housekeeping and text you in ten minutes.",
+      "model_vi": "Chị đừng lo ạ. Em sẽ hỏi buồng phòng kiểm tra phòng 508 rồi nhắn chị trong 10 phút.",
       "choices": [
         {"en": "We are not responsible for lost items after check-out.", "ok": false, "why": "Lạnh lùng và máy móc dù có thể có điều khoản miễn trừ."},
-        {"en": "Don't worry, madam. Let me check with housekeeping immediately to inspect room 508. May I confirm your email or WhatsApp so I can get back to you within ten minutes and arrange to ship it or keep it safe?", "ok": true, "why": "Bình tĩnh trấn an, hành động ngay và hẹn rõ thời gian phản hồi."},
+        {"en": "Don't worry, madam. I'll check room 508 with housekeeping and text you in ten minutes.", "ok": true, "why": "Bình tĩnh trấn an, hành động ngay và hẹn rõ thời gian báo lại."},
         {"en": "Come back to the hotel and look yourself.", "ok": false, "why": "Khách đã ở ngoài sân bay, không thể quay lại tự tìm."}
       ]
     },
@@ -398,11 +398,11 @@
       "guest_vi": "Sao chuông báo cháy lại kêu?! Có cháy hả? Chúng tôi có cần sơ tán không?",
       "avoid_en": "No fire, don't scare.",
       "avoid_why": "Quá cộc và sai ngữ pháp ('don't scare'), chưa giải thích rõ nguyên nhân.",
-      "model_en": "Please stay calm, madam. Our engineering team has confirmed it was a false alarm during a brief sensor check. Everything is completely safe and no evacuation is needed.",
-      "model_vi": "Chị cứ yên tâm giữ bình tĩnh ạ. Đội kỹ thuật đã xác nhận đây chỉ là báo động giả trong lúc kiểm tra cảm biến ngắn thôi. Mọi thứ hoàn toàn an toàn và không cần sơ tán đâu ạ.",
+      "model_en": "Please stay calm, madam. It was just a false alarm during testing. Everything is completely safe.",
+      "model_vi": "Chị cứ yên tâm giữ bình tĩnh ạ. Chỉ là báo động giả lúc kiểm tra thôi, mọi thứ hoàn toàn an toàn.",
       "choices": [
         {"en": "No fire, don't scare, go back to room.", "ok": false, "why": "Sai ngữ pháp và giọng điệu cụt lủn khi khách đang lo lắng."},
-        {"en": "Please stay calm, madam. Our engineering team has confirmed it was a false alarm during a brief sensor check. Everything is completely safe and no evacuation is needed.", "ok": true, "why": "Điềm tĩnh, dùng đúng cụm 'false alarm' và khẳng định an toàn rõ ràng."},
+        {"en": "Please stay calm, madam. It was just a false alarm during testing. Everything is completely safe.", "ok": true, "why": "Điềm tĩnh, dùng đúng cụm 'false alarm' và khẳng định an toàn rõ ràng."},
         {"en": "I'm not sure, maybe wait and see if there is smoke.", "ok": false, "why": "Làm khách hoảng loạn thêm vì lễ tân không nắm tình hình."}
       ]
     },
@@ -415,11 +415,11 @@
       "guest_vi": "Alo, tôi đang sốt cao và chóng mặt lắm. Bạn giúp tôi gọi bác sĩ được không?",
       "avoid_en": "Drink water and sleep, hospital is far.",
       "avoid_why": "Tuyệt đối không tự ý tư vấn y tế thay bác sĩ khi khách sốt cao chóng mặt.",
-      "model_en": "I'm so sorry you're not feeling well, sir. We can either call our English-speaking on-call doctor to your room right now or arrange a car to the nearest international clinic. Would you like me to send our Duty Manager up to assist you?",
-      "model_vi": "Em rất tiếc khi anh thấy không khỏe ạ. Bên em có thể gọi bác sĩ nói tiếng Anh lên phòng ngay bây giờ hoặc đặt xe đưa anh tới phòng khám quốc tế gần nhất. Anh có muốn em mời Quản lý trực ca lên hỗ trợ anh không ạ?",
+      "model_en": "I'm sorry you feel unwell, sir. Shall I call an English-speaking doctor or a car to the clinic?",
+      "model_vi": "Em rất tiếc khi anh thấy mệt ạ. Em gọi bác sĩ nói tiếng Anh hay đặt xe ra phòng khám nhé?",
       "choices": [
         {"en": "I have some painkillers at the desk, take two.", "ok": false, "why": "Quy tắc an toàn khách sạn: lễ tân không tự ý phát thuốc uống cho khách."},
-        {"en": "I'm so sorry you're not feeling well, sir. We can either call our English-speaking on-call doctor to your room right now or arrange a car to the nearest international clinic. Would you like me to send our Duty Manager up to assist you?", "ok": true, "why": "Quan tâm đúng mực, đưa đúng hai lựa chọn y tế chuyên nghiệp và cử quản lý hỗ trợ."},
+        {"en": "I'm sorry you feel unwell, sir. Shall I call an English-speaking doctor or a car to the clinic?", "ok": true, "why": "Ngắn rõ, ấm áp và đưa đúng hai lựa chọn y tế chuyên nghiệp."},
         {"en": "Wait until 8 AM when the clinic opens.", "ok": false, "why": "Không để khách sốt cao chóng mặt chờ qua đêm."}
       ]
     }
