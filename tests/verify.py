@@ -93,7 +93,7 @@ def main() -> int:
             nav_count = page.locator(".ng-nav .ng-ntab").count()
             assert nav_count == 3, f"Expected 3 nav tabs, got {nav_count}"
             unit_tabs = page.locator(".rt-tabs .rt-tab").count()
-            assert unit_tabs == 4, f"Expected 4 starter unit tabs, got {unit_tabs}"
+            assert unit_tabs == 6, f"Expected 6 starter unit tabs, got {unit_tabs}"
             page.click("[data-v-flip]")
             page.wait_for_selector(".ak-ans")
             page.wait_for_timeout(320)
@@ -123,7 +123,7 @@ def main() -> int:
             page.wait_for_selector("#ng-box")
             page.wait_for_timeout(350)
             card_count = page.locator(".ld-cards .ng-card").count()
-            assert card_count == 4, f"Expected 4 episode cards per round, got {card_count}"
+            assert card_count == 3, f"Expected 3 episode cards per round, got {card_count}"
             vi_count_default = page.locator(".ng-vi").count()
             assert vi_count_default == 0, f"Expected Vietnamese translation OFF by default, got {vi_count_default}"
             assert_no_overflow(page, "desktop-listen")
@@ -138,23 +138,29 @@ def main() -> int:
             page.click('[data-d-vi="1"]')
             assert page.locator(".ng-vi").count() > 0, "Expected Vietnamese translation after clicking Dịch"
 
-            # 5. Luyện nói (open 2x2 phrasebook by default, optional Che câu đáp self-test!)
+            # 5. Luyện nói (Messenger Chat UI: 6 threads, 4 open pairs, Che câu mình & Tập phản xạ 4s!)
             page.locator('.ng-nav [data-tab="speak"]').click()
-            page.wait_for_selector(".sp-card")
+            page.wait_for_selector(".ms-shell")
             page.wait_for_timeout(320)
-            assert page.locator(".sp-card").count() == 4, "Expected 4 open speaking phrase cards"
-            assert page.locator(".sp-ans.is-masked").count() == 0, "Expected replies visible by default"
+            assert page.locator(".ms-thread").count() == 6, "Expected 6 Messenger threads"
+            assert page.locator(".ms-pair").count() == 4, "Expected 4 open chat pairs"
+            assert page.locator(".ms-bub.is-masked").count() == 0, "Expected replies visible by default"
             assert_no_overflow(page, "desktop-speak")
             assert_images_loaded(page, "desktop-speak")
-            page.screenshot(path=str(SHOTS / "desktop-05-speak.png"), full_page=True)
+            page.screenshot(path=str(SHOTS / "desktop-05-speak.png"))
             page.click("[data-sp-mask]")
-            page.wait_for_timeout(200)
-            assert page.locator(".sp-ans.is-masked").count() == 4, "Expected all 4 replies masked when toggled"
-            page.locator(".sp-ans").first.click()
             page.wait_for_timeout(180)
-            assert page.locator(".sp-ans.is-masked").count() == 3, "Expected 1st reply unmasked on tap"
+            assert page.locator(".ms-bub.is-masked").count() == 4, "Expected all 4 outgoing bubbles masked"
+            page.locator(".ms-bub.is-out").first.click()
+            page.wait_for_timeout(180)
+            assert page.locator(".ms-bub.is-masked").count() == 3, "Expected 1st outgoing bubble unmasked on tap"
             page.screenshot(path=str(SHOTS / "desktop-05b-speak-masked.png"))
             page.click("[data-sp-mask]")
+            page.click('[data-ms-shadow="start"]')
+            page.wait_for_selector("#ms-sh-lbl")
+            page.wait_for_timeout(200)
+            page.screenshot(path=str(SHOTS / "desktop-05c-speak-shadow.png"))
+            page.click('[data-ms-shadow="stop"]')
 
             # 6. Dark mode on Listening
             page.locator('.ng-nav [data-tab="listen"]').click()
@@ -201,9 +207,9 @@ def main() -> int:
             mpage.screenshot(path=str(SHOTS / "mobile-02-listen.png"))
 
             mpage.locator('.bottom-nav [data-tab="speak"]').click()
-            mpage.wait_for_selector(".sp-card")
+            mpage.wait_for_selector(".ms-shell")
             mpage.wait_for_timeout(300)
-            assert mpage.locator(".sp-card").count() == 4, "Expected 4 mobile speaking cards"
+            assert mpage.locator(".ms-pair").count() == 4, "Expected 4 mobile chat pairs"
             assert_no_overflow(mpage, "mobile-speak")
             assert_images_loaded(mpage, "mobile-speak")
             mpage.screenshot(path=str(SHOTS / "mobile-03-speak.png"))

@@ -1,0 +1,356 @@
+{
+  "id": "t06",
+  "number": 6,
+  "code": "Unit 06",
+  "title": "Opinions & Stories",
+  "subtitle": "Nêu ý kiến, khen chê và kể chuyện",
+  "level": "A2-B1",
+  "estimated_min": 15,
+  "goal": "Bày tỏ quan điểm nhẹ nhàng, khen hoặc chê khéo một bộ phim, quán ăn hay chuyến đi, đồng ý hoặc góp ý mà không làm người nghe ngại.",
+  "tip": "Để chê hoặc không thích thứ gì mà vẫn lịch sự, hãy thay 'I hate it' bằng 'I'm not a big fan of...' hoặc mở bằng 'To be honest,...'.",
+  "vocab": [
+    {
+      "id": "t06-v01",
+      "w": "honest",
+      "pos": "adj",
+      "ipa": "/ˈɑː.nɪst/",
+      "vi": "thật lòng / thẳng thắn",
+      "note": "Chữ 'h' câm! Đọc /ˈɑː.nɪst/, dùng cực nhiều trong cụm 'To be honest'.",
+      "ex": "To be honest, I liked the first movie way better.",
+      "ex_vi": "Nói thật lòng thì mình thích phần phim đầu tiên hơn nhiều."
+    },
+    {
+      "id": "t06-v02",
+      "w": "impressed",
+      "pos": "adj",
+      "ipa": "/ɪmˈprest/",
+      "vi": "ấn tượng / rất bất ngờ vì tốt",
+      "note": "Đi với giới từ 'by' hoặc 'with': 'I was really impressed with the food'.",
+      "ex": "I was really impressed by how cozy that little café was.",
+      "ex_vi": "Mình thật sự ấn tượng vì quán cà phê nhỏ đó ấm cúng quá."
+    },
+    {
+      "id": "t06-v03",
+      "w": "overrated",
+      "pos": "adj",
+      "ipa": "/ˌoʊ.vərˈreɪ.tɪd/",
+      "vi": "được tâng bốc quá đà (không ngon/hay như lời đồn)",
+      "note": "Từ B1 cực hay dùng khi review quán hot, phim hot hoặc chỗ du lịch.",
+      "ex": "The view was nice, though the food felt a bit overrated.",
+      "ex_vi": "Cảnh thì đẹp, nhưng đồ ăn mình thấy hơi bị tâng bốc quá đà."
+    },
+    {
+      "id": "t06-v04",
+      "w": "cozy",
+      "pos": "adj",
+      "ipa": "/ˈkoʊ.zi/",
+      "vi": "ấm cúng, dễ chịu",
+      "note": "Từ khen quán cà phê, căn phòng hay một buổi tối mưa cực đắt giá.",
+      "ex": "This place has such a warm and cozy atmosphere.",
+      "ex_vi": "Chỗ này có không khí ấm cúng và dễ chịu ghê."
+    },
+    {
+      "id": "t06-v05",
+      "w": "awkward",
+      "pos": "adj",
+      "ipa": "/ˈɔːk.wərd/",
+      "vi": "ngượng ngùng / hơi khó xử",
+      "note": "Rất hay xuất hiện khi kể chuyện vui hay tình huống hơi quê ngoài đời.",
+      "ex": "It was a little awkward when I called him the wrong name!",
+      "ex_vi": "Lúc mình gọi nhầm tên anh ấy đúng là hơi ngượng chút!"
+    },
+    {
+      "id": "t06-v06",
+      "w": "relatable",
+      "pos": "adj",
+      "ipa": "/rɪˈleɪ.tə.bəl/",
+      "vi": "dễ đồng cảm / thấy giống mình ghê",
+      "note": "Từ siêu phổ biến của người trẻ khi khen phim, bài hát hay câu chuyện đời thường.",
+      "ex": "That comedy show is so funny and relatable.",
+      "ex_vi": "Chương trình hài đó vừa buồn cười vừa dễ đồng cảm ghê."
+    },
+    {
+      "id": "t06-v07",
+      "w": "curious",
+      "pos": "adj",
+      "ipa": "/ˈkjʊr.i.əs/",
+      "vi": "tò mò / muốn biết thêm",
+      "note": "Mở câu hỏi nhẹ nhàng: 'Just curious, how did you start learning English?'.",
+      "ex": "I'm curious to try that new ramen place everyone talks about.",
+      "ex_vi": "Mình tò mò muốn thử quán mì ramen mới ai cũng khen."
+    },
+    {
+      "id": "t06-v08",
+      "w": "disappointed",
+      "pos": "adj",
+      "ipa": "/ˌdɪs.əˈpɔɪn.tɪd/",
+      "vi": "thất vọng / hơi hụt hẫng",
+      "note": "Cảm xúc của người là '-ed' ('I was disappointed'), vật/phim gây thất vọng là '-ing' ('disappointing').",
+      "ex": "I was a little disappointed that the beach rained all weekend.",
+      "ex_vi": "Mình hơi hụt hẫng chút vì ra biển mà mưa suốt cuối tuần."
+    },
+    {
+      "id": "t06-v09",
+      "w": "unforgettable",
+      "pos": "adj",
+      "ipa": "/ˌʌn.fərˈɡet.ə.bəl/",
+      "vi": "khó quên / đáng nhớ",
+      "note": "Dùng khi kể về một chuyến đi hoặc trải nghiệm thật sự ấn tượng.",
+      "ex": "Watching the sunset in Da Lat was truly unforgettable.",
+      "ex_vi": "Ngắm hoàng hôn ở Đà Lạt thật sự là trải nghiệm khó quên."
+    },
+    {
+      "id": "t06-v10",
+      "w": "actually",
+      "pos": "adv",
+      "ipa": "/ˈæk.tʃu.ə.li/",
+      "vi": "thật ra thì",
+      "note": "Từ đệm vàng giúp sửa ý nhẹ nhàng hoặc chia sẻ điều bất ngờ.",
+      "ex": "I thought it would be boring, but it was actually really fun!",
+      "ex_vi": "Mình tưởng sẽ chán, nhưng thật ra lại vui lắm luôn!"
+    },
+    {
+      "id": "t06-v11",
+      "w": "prefer",
+      "pos": "v",
+      "ipa": "/prɪˈfɜːr/",
+      "vi": "thích ... hơn",
+      "note": "Dùng 'prefer A to B' (không dùng 'prefer A than B').",
+      "ex": "I prefer quiet cafés to loud bars.",
+      "ex_vi": "Mình thích mấy quán cà phê yên tĩnh hơn quán bar ồn ào."
+    },
+    {
+      "id": "t06-v12",
+      "w": "definitely",
+      "pos": "adv",
+      "ipa": "/ˈdef.ə.nət.li/",
+      "vi": "chắc chắn rồi / hoàn toàn đồng ý",
+      "note": "Đáp lại một gợi ý hay cực tự nhiên: 'Definitely!' hoặc 'You should definitely go!'.",
+      "ex": "You should definitely check out that street food market!",
+      "ex_vi": "Bạn chắc chắn nên ghé thử khu chợ ẩm thực đường phố đó nhé!"
+    }
+  ],
+  "collocations": [
+    {
+      "id": "t06-c01",
+      "phrase": "to be honest",
+      "gap_sentence": "To be ___, I'm not really in the mood for horror movies.",
+      "answer": "honest",
+      "options": ["honest", "true", "real", "right"],
+      "pattern": "cụm mở đầu nêu ý kiến thật",
+      "vi": "nói thật lòng thì",
+      "avoid": "Giúp ý kiến thẳng nghe mềm mại và thân thiện hơn nhiều.",
+      "ex": "To be honest, I think the smaller café down the road is better.",
+      "ex_vi": "Nói thật lòng thì mình thấy quán nhỏ cuối đường ngon hơn."
+    },
+    {
+      "id": "t06-c02",
+      "phrase": "not a big fan of",
+      "gap_sentence": "I'm not a big ___ of super sweet drinks.",
+      "answer": "fan",
+      "options": ["fan", "lover", "friend", "like"],
+      "pattern": "cụm nói không thích một cách khéo léo",
+      "vi": "không mê lắm / không hợp gu lắm",
+      "avoid": "Lịch sự và tự nhiên hơn hẳn việc nói thẳng 'I hate...'.",
+      "ex": "I'm not a big fan of crowded tourist spots.",
+      "ex_vi": "Mình không mê lắm mấy điểm du lịch quá đông đúc."
+    },
+    {
+      "id": "t06-c03",
+      "phrase": "that makes sense",
+      "gap_sentence": "Oh, that ___ sense! Now I see why you moved there.",
+      "answer": "makes",
+      "options": ["makes", "does", "has", "gives"],
+      "pattern": "cụm đồng tình tự nhiên",
+      "vi": "nghe hợp lý đấy / hiểu rồi",
+      "avoid": "Cực hay dùng khi nghe ai đó giải thích lý do của họ.",
+      "ex": "Yeah, that makes total sense! Traffic at 5 PM is rough.",
+      "ex_vi": "Ừ, nghe hoàn toàn hợp lý! 5 giờ chiều kẹt xe kinh khủng."
+    },
+    {
+      "id": "t06-c04",
+      "phrase": "totally worth it",
+      "gap_sentence": "We waited twenty minutes for a table, and it was ___ worth it!",
+      "answer": "totally",
+      "options": ["totally", "very", "much", "high"],
+      "pattern": "cụm khen trải nghiệm đáng tiền/công",
+      "vi": "hoàn toàn xứng đáng",
+      "avoid": "Không dùng 'very worth it', người bản xứ dùng 'totally / really / well worth it'.",
+      "ex": "Waking up at 5 AM for the sunrise was totally worth it.",
+      "ex_vi": "Dậy lúc 5 giờ sáng ngắm bình minh đúng là hoàn toàn xứng đáng."
+    },
+    {
+      "id": "t06-c05",
+      "phrase": "it depends",
+      "gap_sentence": "Do I like cooking? Well, it ___ on how much time I have!",
+      "answer": "depends",
+      "options": ["depends", "bases", "follows", "waits"],
+      "pattern": "cụm trả lời linh hoạt",
+      "vi": "còn tùy nữa",
+      "avoid": "Đi với giới từ 'on' nếu nêu điều kiện ('it depends on the weather').",
+      "ex": "It depends on my mood, sometimes I want action, sometimes comedy.",
+      "ex_vi": "Còn tùy tâm trạng nữa, lúc thì thích phim hành động, lúc lại thích phim hài."
+    },
+    {
+      "id": "t06-c06",
+      "phrase": "up to you",
+      "gap_sentence": "Thai food or pizza tonight? Either is fine, it's ___ to you!",
+      "answer": "up",
+      "options": ["up", "on", "for", "at"],
+      "pattern": "cụm nhường quyền chọn",
+      "vi": "tùy bạn chọn đó / sao cũng được",
+      "avoid": "Thân thiện hơn hẳn câu 'Whatever' (nghe hơi bất cần).",
+      "ex": "I like both movies, so it's totally up to you!",
+      "ex_vi": "Phim nào mình cũng thích nên tùy bạn chọn luôn nhé!"
+    },
+    {
+      "id": "t06-c07",
+      "phrase": "no way",
+      "gap_sentence": "___ way! You ran into your old teacher in Tokyo?",
+      "answer": "No",
+      "options": ["No", "Not", "Zero", "Never"],
+      "pattern": "câu cảm thán bất ngờ",
+      "vi": "thật á / không thể tin nổi",
+      "avoid": "Cực tự nhiên khi nghe bạn kể chuyện trùng hợp hoặc bất ngờ.",
+      "ex": "No way, that's such a crazy coincidence!",
+      "ex_vi": "Thật á, trùng hợp khó tin vậy luôn!"
+    },
+    {
+      "id": "t06-c08",
+      "phrase": "turn out",
+      "gap_sentence": "We got lost at first, but the trip ___ out amazing!",
+      "answer": "turned",
+      "options": ["turned", "came", "went", "made"],
+      "pattern": "cụm động từ kể chuyện",
+      "vi": "hóa ra / kết quả lại thành ra",
+      "avoid": "Dùng cực hay khi kể chuyện diễn biến bất ngờ hơn tưởng tượng.",
+      "ex": "The tiny street stall turned out to have the best pho of the trip.",
+      "ex_vi": "Quán vỉa hè bé xíu đó hóa ra lại có bát phở ngon nhất chuyến đi."
+    },
+    {
+      "id": "t06-c09",
+      "phrase": "I'm with you",
+      "gap_sentence": "I'm ___ you on that, quiet weekends beat crowded clubs.",
+      "answer": "with",
+      "options": ["with", "by", "on", "to"],
+      "pattern": "cụm đồng quan điểm",
+      "vi": "mình hoàn toàn đồng ý với bạn",
+      "avoid": "Ngắn gọn và tự nhiên hơn hẳn 'I agree with your opinion'.",
+      "ex": "I'm with you! Good coffee and good company is all we need.",
+      "ex_vi": "Mình đồng ý luôn! Cà phê ngon với bạn hợp gu là đủ rồi."
+    },
+    {
+      "id": "t06-c10",
+      "phrase": "at the end of the day",
+      "gap_sentence": "At the ___ of the day, what matters most is enjoying the trip.",
+      "answer": "end",
+      "options": ["end", "last", "close", "finish"],
+      "pattern": "cụm chốt lại quan điểm",
+      "vi": "suy cho cùng thì",
+      "avoid": "Giúp chốt ý trong cuộc trò chuyện nghe cực kỳ chín chắn và tự nhiên.",
+      "ex": "At the end of the day, you should pick a job you actually enjoy.",
+      "ex_vi": "Suy cho cùng thì bạn nên chọn công việc mình thật sự thấy thích."
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "t06-d1",
+      "img": "t06-d1.webp",
+      "tag": "Everyday · A2-B1",
+      "title": "Sharing movie opinions and travel stories at sunset",
+      "context": "Hai người bạn ngồi công viên ven sông ngắm hoàng hôn, bàn về một bộ phim mới, kể chuyện chuyến đi Đà Lạt và chọn chỗ ăn tối.",
+      "accent_note": "Giọng Mỹ · Giọng Úc",
+      "voices": {
+        "R": "en-US-AndrewNeural",
+        "G": "en-AU-NatashaNeural"
+      },
+      "rate": "-8%",
+      "focus_terms": ["to be honest", "not a big fan of", "that makes sense", "totally worth it", "turn out", "up to you"],
+      "lines": [
+        {"sp": "G", "en": "Hey! Did you end up watching that new sci-fi movie everyone was hyping up?", "vi": "Này! Cuối cùng bạn có đi xem bộ phim khoa học viễn tưởng mới ai cũng khen không?"},
+        {"sp": "R", "en": "Yeah, I watched it last night! To be honest, the visuals were cool, but the story felt a little overrated.", "vi": "Có, tối qua mình xem rồi! Nói thật lòng thì kỹ xảo đẹp đấy, nhưng cốt truyện thấy hơi bị tâng bốc quá đà."},
+        {"sp": "G", "en": "Oh really? Good to know! I'm not a big fan of long action movies unless the story hooks me.", "vi": "Ồ thật à? May quá biết trước! Mình không mê lắm mấy phim hành động dài trừ khi cốt truyện thật cuốn."},
+        {"sp": "R", "en": "Yeah, that makes sense. To be honest, I'm not a big fan of loud blockbusters either, I prefer cozy comedies.", "vi": "Ừ, nghe hợp lý đấy. Nói thật mình cũng không mê phim bom tấn ồn ào lắm, mình thích phim hài nhẹ nhàng ấm áp hơn."},
+        {"sp": "G", "en": "Same! Oh, by the way, how did your weekend trip to Da Lat turn out?", "vi": "Giống mình! À nhân tiện, chuyến đi Đà Lạt cuối tuần vừa rồi của bạn thế nào?"},
+        {"sp": "R", "en": "It rained on the first morning so I was a bit worried, but it turned out unforgettable! The pine hills in the mist were gorgeous.", "vi": "Sáng đầu tiên trời mưa làm mình hơi lo, nhưng hóa ra lại khó quên lắm luôn! Đồi thông trong sương đẹp mê mẩn."},
+        {"sp": "G", "en": "No way! Was the early bus ride totally worth it then?", "vi": "Thật á! Vậy chuyến xe đi sáng sớm hoàn toàn xứng đáng luôn hả?"},
+        {"sp": "R", "en": "Totally worth it! Even waking up at 5 AM for the cloud view was totally worth it.", "vi": "Hoàn toàn xứng đáng luôn! Kể cả dậy lúc 5 giờ sáng săn mây cũng đáng công cực kỳ."},
+        {"sp": "G", "en": "Okay, you convinced me! That makes sense why everyone goes back to Da Lat.", "vi": "Được rồi, bạn thuyết phục mình rồi đó! Thảo nào ai cũng muốn quay lại Đà Lạt."},
+        {"sp": "R", "en": "Haha definitely! Speaking of cozy vibes, want to grab hotpot or grilled skewers for dinner?", "vi": "Haha chắc chắn rồi! Nhắc không khí ấm cúng, tối nay đi ăn lẩu hay đồ nướng không?"},
+        {"sp": "G", "en": "Ooh, both sound amazing! It's totally up to you tonight.", "vi": "Ồ món nào nghe cũng ngon! Tối nay hoàn toàn tùy bạn chọn đó."},
+        {"sp": "R", "en": "Up to you too, haha! Let's go with hotpot since the breeze is getting cool.", "vi": "Tùy bạn luôn, haha! Thôi ăn lẩu đi vì gió bắt đầu mát rồi."}
+      ],
+      "quiz": []
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "t06-r1",
+      "situation": "Bạn của bạn hỏi cảm nhận thật của bạn về một quán cà phê đang rất hot trên mạng.",
+      "guest_voice": "en-AU-NatashaNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "Hey, you tried that viral café yesterday, right? Was it as good as people say?",
+      "guest_vi": "Này, hôm qua bạn thử quán cà phê hot trên mạng rồi đúng không? Có ngon như lời đồn không?",
+      "avoid_en": "No, it's bad and too expensive.",
+      "avoid_why": "Nhận xét thẳng quá nghe hơi gắt; mở bằng 'To be honest' và khen điểm tốt trước rồi góp ý sẽ tinh tế hơn.",
+      "model_en": "To be honest, the space is super cozy, though the drinks feel a bit overrated.",
+      "model_vi": "Nói thật lòng thì không gian siêu ấm cúng, nhưng đồ uống thấy hơi bị tâng bốc quá đà chút.",
+      "choices": [
+        {"en": "Bad, don't go there.", "ok": false, "why": "Nhận xét cụt và thiếu chi tiết."},
+        {"en": "To be honest, the space is super cozy, though the drinks feel a bit overrated.", "ok": true, "why": "Khéo léo, công bằng và dùng cực chuẩn 'To be honest', 'cozy', 'overrated'."},
+        {"en": "I don't know, maybe.", "ok": false, "why": "Trả lời lửng lơ dù đã đi thử rồi."}
+      ]
+    },
+    {
+      "id": "t06-r2",
+      "situation": "Người bạn rủ đi xem phim kinh dị tối nay nhưng bạn không hợp thể loại đó lắm và muốn từ chối khéo.",
+      "guest_voice": "en-GB-RyanNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "There's a new horror movie out tonight! Want to go watch it?",
+      "guest_vi": "Tối nay có phim kinh dị mới ra rạp! Đi xem không?",
+      "avoid_en": "No, I hate horror movies!",
+      "avoid_why": "Nói 'I hate' hơi nặng; dùng 'I'm not a big fan of...' rồi gợi ý lựa chọn khác cực tự nhiên.",
+      "model_en": "I'm not a big fan of horror movies, to be honest. How about a comedy instead?",
+      "model_vi": "Nói thật mình không mê phim kinh dị lắm. Hay mình đổi sang phim hài đi?",
+      "choices": [
+        {"en": "No, horror is stupid.", "ok": false, "why": "Chê gu của bạn mình dễ gây mất hứng."},
+        {"en": "I'm not a big fan of horror movies, to be honest. How about a comedy instead?", "ok": true, "why": "Từ chối mềm mại và gợi ý ngay phương án thay thế vui vẻ."},
+        {"en": "Okay, I will go and close my eyes.", "ok": false, "why": "Không cần miễn cưỡng khi có thể rủ đổi phim rất nhẹ nhàng."}
+      ]
+    },
+    {
+      "id": "t06-r3",
+      "situation": "Bạn mình vừa kể về chuyến đi biển cuối tuần hơi mưa ban đầu nhưng cuối cùng vẫn rất vui.",
+      "guest_voice": "en-US-BrianNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "We got caught in the rain on Saturday, but the sunset on Sunday was insane!",
+      "guest_vi": "Thứ Bảy tụi mình dính mưa, nhưng hoàng hôn Chủ Nhật đẹp điên đảo luôn!",
+      "avoid_en": "Oh, okay, good.",
+      "avoid_why": "Đáp cụt quá làm người kể tụt hứng; dùng câu cảm thán tự nhiên để hưởng ứng.",
+      "model_en": "No way, I'm so glad it turned out great! Sounds like it was totally worth it.",
+      "model_vi": "Thật á, mừng quá vì cuối cùng vẫn siêu vui! Nghe đúng là hoàn toàn xứng đáng.",
+      "choices": [
+        {"en": "Okay, nice.", "ok": false, "why": "Quá nhạt khi bạn đang hào hứng kể chuyện."},
+        {"en": "No way, I'm so glad it turned out great! Sounds like it was totally worth it.", "ok": true, "why": "Hưởng ứng nhiệt tình, dùng chuẩn 'No way', 'turned out' và 'totally worth it'."},
+        {"en": "Rain is always bad for trips.", "ok": false, "why": "Bàn lùi làm giảm hào hứng câu chuyện."}
+      ]
+    },
+    {
+      "id": "t06-r4",
+      "situation": "Bạn mình đưa ra 2 lựa chọn ăn tối (đồ Nhật hoặc lẩu) và hỏi bạn muốn ăn gì, bạn thấy món nào cũng ngon.",
+      "guest_voice": "en-GB-SoniaNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "Should we get ramen or hotpot for dinner tonight? What are you feeling?",
+      "guest_vi": "Tối nay ăn mì ramen hay ăn lẩu nhỉ? Bạn đang thèm món nào?",
+      "avoid_en": "Anything. Whatever.",
+      "avoid_why": "'Whatever' nghe hơi thờ ơ, dễ bị hiểu lầm là đang bực; dùng 'up to you' ấm áp hơn nhiều.",
+      "model_en": "Both sound delicious to me, so it's totally up to you! I'm happy with either.",
+      "model_vi": "Món nào nghe cũng ngon nên tùy bạn chọn luôn nhé! Mình ăn gì cũng vui.",
+      "choices": [
+        {"en": "Whatever, you decide.", "ok": false, "why": "'Whatever' mang sắc thái lạnh nhạt trong tiếng Anh."},
+        {"en": "Both sound delicious to me, so it's totally up to you! I'm happy with either.", "ok": true, "why": "Thân thiện, dùng chuẩn 'totally up to you' và 'either'."},
+        {"en": "I don't care about dinner.", "ok": false, "why": "'I don't care' nghe khá gắt với người đang rủ mình đi ăn."}
+      ]
+    }
+  ]
+}

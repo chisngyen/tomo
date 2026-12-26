@@ -4,6 +4,15 @@ window.FDAudio = (() => {
   clipPlayer.preload = "auto";
   let activeClipUrl = "";
   let onClipState = null;
+  let clipResolve = null;
+
+  function settleClip(completed) {
+    if (clipResolve) {
+      const r = clipResolve;
+      clipResolve = null;
+      r(completed);
+    }
+  }
 
   function speakFallback(text) {
     if (!("speechSynthesis" in window) || !text) return;
@@ -19,6 +28,7 @@ window.FDAudio = (() => {
   }
 
   function stopClip() {
+    settleClip(false);
     try {
       clipPlayer.pause();
       clipPlayer.currentTime = 0;
@@ -30,6 +40,7 @@ window.FDAudio = (() => {
   }
 
   function playClip(url, fallbackText = "", rate = 1) {
+    settleClip(false);
     if (!url) {
       speakFallback(fallbackText);
       return;
@@ -55,12 +66,44 @@ window.FDAudio = (() => {
     }
   }
 
+  function playClipAsync(url, fallbackText = "", rate = 1) {
+    settleClip(false);
+    if (!url) {
+      speakFallback(fallbackText);
+      return Promise.resolve(true);
+    }
+    return new Promise((resolve) => {
+      clipResolve = resolve;
+      try {
+        if (activeClipUrl !== url) {
+          clipPlayer.src = url;
+          activeClipUrl = url;
+        } else {
+          clipPlayer.currentTime = 0;
+        }
+        clipPlayer.playbackRate = rate;
+        if (onClipState) onClipState(url);
+        const p = clipPlayer.play();
+        if (p && p.catch) {
+          p.catch(() => {
+            if (onClipState) onClipState(null);
+            settleClip(false);
+          });
+        }
+      } catch {
+        settleClip(false);
+      }
+    });
+  }
+
   clipPlayer.addEventListener("ended", () => {
     if (onClipState) onClipState(null);
+    settleClip(true);
   });
 
   clipPlayer.addEventListener("error", () => {
     if (onClipState) onClipState(null);
+    settleClip(false);
   });
 
   function setClipListener(fn) {
@@ -230,6 +273,7 @@ window.FDAudio = (() => {
 
   return {
     playClip,
+    playClipAsync,
     stopClip,
     speakFallback,
     setClipListener,

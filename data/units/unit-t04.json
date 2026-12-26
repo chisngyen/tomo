@@ -11,23 +11,23 @@
   "vocab": [
     {
       "id": "t04-v01",
-      "w": "free",
+      "w": "available",
       "pos": "adj",
-      "ipa": "/friː/",
-      "vi": "rảnh rỗi / miễn phí",
-      "note": "Trong hẹn gặp, 'Are you free tonight?' nghĩa là 'Tối nay bạn có rảnh không?'.",
-      "ex": "Are you free this Saturday evening?",
-      "ex_vi": "Tối thứ Bảy tuần này bạn có rảnh không?"
+      "ipa": "/əˈveɪ.lə.bəl/",
+      "vi": "rảnh / sắp xếp được lịch",
+      "note": "Dùng được cho cả hẹn bạn lẫn công việc ('Are you available this weekend?').",
+      "ex": "Let me know what time you're available on Saturday.",
+      "ex_vi": "Báo mình biết thứ Bảy mấy giờ bạn sắp xếp được nhé."
     },
     {
       "id": "t04-v02",
-      "w": "plan",
-      "pos": "n/v",
-      "ipa": "/plæn/",
-      "vi": "kế hoạch / dự định",
-      "note": "Cụm hay dùng: 'make plans' (lên lịch hẹn), 'change of plans' (đổi kế hoạch).",
-      "ex": "That's a great plan! Let's do it.",
-      "ex_vi": "Kế hoạch hay đấy! Chốt vậy đi."
+      "w": "figure out",
+      "pos": "v",
+      "ipa": "/ˈfɪɡ.jər aʊt/",
+      "vi": "tính xem / tìm cách giải quyết",
+      "note": "Một trong những cụm động từ người bản xứ nói nhiều nhất mỗi ngày.",
+      "ex": "Let's figure out where to eat once everyone gets here.",
+      "ex_vi": "Đợi mọi người tới đủ rồi mình tính xem ăn ở đâu nhé."
     },
     {
       "id": "t04-v03",
@@ -51,13 +51,13 @@
     },
     {
       "id": "t04-v05",
-      "w": "late",
-      "pos": "adj/adv",
-      "ipa": "/leɪt/",
-      "vi": "trễ / muộn",
-      "note": "Đi cặp cực hay với 'running late' (đang trên đường nhưng bị trễ).",
-      "ex": "Sorry I'm running about ten minutes late!",
-      "ex_vi": "Xin lỗi nhé, mình đang bị trễ tầm 10 phút!"
+      "w": "in a rush",
+      "pos": "phr",
+      "ipa": "/ɪn ə rʌʃ/",
+      "vi": "đang vội vàng",
+      "note": "Tự nhiên hơn hẳn 'I'm very hurry' (người bản xứ không dùng 'I'm hurry').",
+      "ex": "Sorry, I'm in a rush right now! Can I text you later?",
+      "ex_vi": "Xin lỗi nhé, giờ mình đang hơi vội! Lát mình nhắn bạn sau nha?"
     },
     {
       "id": "t04-v06",
@@ -101,13 +101,13 @@
     },
     {
       "id": "t04-v10",
-      "w": "sorry",
-      "pos": "adj",
-      "ipa": "/ˈsɑːr.i/",
-      "vi": "xin lỗi",
-      "note": "Cụm hay: 'Sorry about that' (xin lỗi về chuyện đó), 'Sorry to keep you waiting'.",
-      "ex": "Sorry to keep you waiting! Traffic was crazy.",
-      "ex_vi": "Xin lỗi để bạn phải đợi! Ngoài đường kẹt xe quá trời."
+      "w": "depend on",
+      "pos": "v",
+      "ipa": "/dɪˈpend ɑːn/",
+      "vi": "tùy thuộc vào",
+      "note": "Cụm trả lời mở cực tự nhiên khi chưa chốt cứng được giờ hay địa điểm.",
+      "ex": "It depends on the traffic, I might be five minutes late.",
+      "ex_vi": "Còn tùy đường có kẹt không nữa, có thể mình trễ khoảng 5 phút."
     },
     {
       "id": "t04-v11",
@@ -121,13 +121,13 @@
     },
     {
       "id": "t04-v12",
-      "w": "care",
-      "pos": "n/v",
-      "ipa": "/ker/",
-      "vi": "chăm sóc / giữ gìn",
-      "note": "Cụm tạm biệt cực ấm áp: 'Take care!' (giữ gìn sức khỏe / đi cẩn thận nhé).",
-      "ex": "Take care on your way home, it looks like rain!",
-      "ex_vi": "Về nhà cẩn thận nhé, nhìn trời sắp mưa rồi đó!"
+      "w": "run out of",
+      "pos": "v",
+      "ipa": "/rʌn aʊt əv/",
+      "vi": "hết sạch (pin, tiền mặt, thời gian...)",
+      "note": "Cụm động từ cực thông dụng trong giao tiếp đời thường.",
+      "ex": "My phone is about to run out of battery!",
+      "ex_vi": "Điện thoại mình sắp hết sạch pin rồi!"
     }
   ],
   "collocations": [

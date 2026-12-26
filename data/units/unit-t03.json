@@ -21,13 +21,13 @@
     },
     {
       "id": "t03-v02",
-      "w": "corner",
+      "w": "shortcut",
       "pos": "n",
-      "ipa": "/ˈkɔːr.nər/",
-      "vi": "góc đường / góc phố",
-      "note": "Rất hay đi với 'on the corner' hoặc 'around the corner'.",
-      "ex": "Turn right at the corner and you'll see the bookstore.",
-      "ex_vi": "Rẽ phải ở góc đường là bạn thấy hiệu sách ngay."
+      "ipa": "/ˈʃɔːrt.kʌt/",
+      "vi": "đường tắt",
+      "note": "Cực hay dùng khi chỉ lối đi nhanh tránh kẹt xe hoặc đi bộ gần hơn.",
+      "ex": "There's a nice shortcut through the park if you're walking.",
+      "ex_vi": "Nếu đi bộ thì có đường tắt xuyên qua công viên gần hơn nhiều."
     },
     {
       "id": "t03-v03",
@@ -71,23 +71,23 @@
     },
     {
       "id": "t03-v07",
-      "w": "price",
-      "pos": "n",
-      "ipa": "/praɪs/",
-      "vi": "giá cả",
-      "note": "Khi mua đồ dùng 'price'; hỏi nhanh: 'How much is this?'.",
-      "ex": "The price is really fair for the quality.",
-      "ex_vi": "Mức giá này khá hợp lý so với chất lượng."
+      "w": "reasonable",
+      "pos": "adj",
+      "ipa": "/ˈriː.zən.ə.bəl/",
+      "vi": "hợp lý / phải chăng (giá cả)",
+      "note": "Cách khen giá dễ chịu chuẩn A2-B1 hơn là chỉ nói 'cheap'.",
+      "ex": "The prices at this local shop are super reasonable.",
+      "ex_vi": "Giá đồ ở cửa hàng địa phương này phải chăng lắm."
     },
     {
       "id": "t03-v08",
-      "w": "size",
-      "pos": "n",
-      "ipa": "/saɪz/",
-      "vi": "kích cỡ (quần áo, giày)",
-      "note": "Câu hỏi mua sắm cực hay dùng: 'Do you have this in medium?'.",
-      "ex": "Do you have this shirt in a smaller size?",
-      "ex_vi": "Áo này bên bạn có cỡ nhỏ hơn không?"
+      "w": "fit",
+      "pos": "v/n",
+      "ipa": "/fɪt/",
+      "vi": "vừa vặn (quần áo, giày dép)",
+      "note": "Sau khi thử đồ ra: 'It fits really well!' hoặc 'It's a bit tight'.",
+      "ex": "This denim jacket fits me really well!",
+      "ex_vi": "Chiếc áo khoác jean này mình mặc vừa in luôn!"
     },
     {
       "id": "t03-v09",
@@ -111,23 +111,23 @@
     },
     {
       "id": "t03-v11",
-      "w": "open",
-      "pos": "adj/v",
-      "ipa": "/ˈoʊ.pən/",
-      "vi": "mở cửa",
-      "note": "Dùng như tính từ: 'Is the bookstore still open?'.",
-      "ex": "That convenience store is open 24 hours.",
-      "ex_vi": "Cửa hàng tiện lợi kia mở cửa suốt 24 giờ."
+      "w": "crowded",
+      "pos": "adj",
+      "ipa": "/ˈkraʊ.dɪd/",
+      "vi": "đông đúc / chật kín người",
+      "note": "Cực hay dùng khi nói về chợ đêm, trung tâm thương mại hoặc quán cuối tuần.",
+      "ex": "The walking street gets pretty crowded on Saturday nights.",
+      "ex_vi": "Phố đi bộ tối thứ Bảy đông nghịt người luôn."
     },
     {
       "id": "t03-v12",
-      "w": "close",
-      "pos": "v",
-      "ipa": "/kloʊz/",
-      "vi": "đóng cửa",
-      "note": "Động từ đọc /kloʊz/; tính từ 'gần' đọc /kloʊs/ ('pretty close').",
-      "ex": "What time does the shopping mall close tonight?",
-      "ex_vi": "Tối nay trung tâm thương mại mấy giờ đóng cửa?"
+      "w": "worth it",
+      "pos": "phr",
+      "ipa": "/wɜːrθ ɪt/",
+      "vi": "đáng tiền / đáng công đi",
+      "note": "Cụm vàng khi chốt mua món đồ tốt hoặc đi một chặng đường xa.",
+      "ex": "It's a ten-minute walk, but the bookstore is totally worth it.",
+      "ex_vi": "Đi bộ 10 phút nhưng hiệu sách đó hoàn toàn đáng công ghé."
     }
   ],
   "collocations": [

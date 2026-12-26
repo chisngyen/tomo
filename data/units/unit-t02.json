@@ -11,23 +11,23 @@
   "vocab": [
     {
       "id": "t02-v01",
-      "w": "order",
-      "pos": "v/n",
-      "ipa": "/ˈɔːr.dər/",
-      "vi": "gọi món / đơn đồ ăn uống",
-      "note": "Khi chưa sẵn sàng gọi món, nói nhẹ: 'Could we have two more minutes to look at the menu?'.",
-      "ex": "Are you ready to order, or do you need a minute?",
-      "ex_vi": "Bạn sẵn sàng gọi món chưa hay cần xem thêm một lát?"
+      "w": "crave",
+      "pos": "v",
+      "ipa": "/kreɪv/",
+      "vi": "thèm một món ăn hay đồ uống nào đó",
+      "note": "Tự nhiên hơn hẳn 'really want to eat': 'I'm craving iced coffee'.",
+      "ex": "I'm really craving a cold milk coffee right now.",
+      "ex_vi": "Giờ mình đang cực kỳ thèm một ly cà phê sữa đá."
     },
     {
       "id": "t02-v02",
-      "w": "menu",
+      "w": "specialty",
       "pos": "n",
-      "ipa": "/ˈmen.juː/",
-      "vi": "thực đơn",
-      "note": "Đọc rõ /ˈmen.juː/, rất hay đi kèm 'look at the menu'.",
-      "ex": "Everything on the menu looks so good today.",
-      "ex_vi": "Hôm nay món nào trên thực đơn nhìn cũng hấp dẫn quá."
+      "ipa": "/ˈspeʃ.əl.ti/",
+      "vi": "món tủ / món đặc trưng của quán",
+      "note": "Rất hay dùng để hỏi món nổi tiếng nhất ở một nhà hàng hoặc quán cà phê.",
+      "ex": "Coconut coffee is their house specialty here.",
+      "ex_vi": "Cà phê cốt dừa là món tủ của quán này đó."
     },
     {
       "id": "t02-v03",
@@ -51,23 +51,23 @@
     },
     {
       "id": "t02-v05",
-      "w": "sweet",
+      "w": "mild",
       "pos": "adj",
-      "ipa": "/swiːt/",
-      "vi": "ngọt",
-      "note": "Rất tiện khi gọi trà sữa hoặc cà phê: 'not too sweet, please'.",
-      "ex": "Could you make my iced tea not too sweet?",
-      "ex_vi": "Làm trà đá giúp tôi đừng ngọt quá nhé?"
+      "ipa": "/maɪld/",
+      "vi": "nhẹ vị / ít cay",
+      "note": "Đối lập trực tiếp với 'spicy' khi gọi món Thái, Hàn, Việt.",
+      "ex": "Could I get the curry mild? I can't handle super spicy food.",
+      "ex_vi": "Cho mình phần cà ri ít cay nhé? Mình không ăn được cay quá."
     },
     {
       "id": "t02-v06",
-      "w": "ice",
-      "pos": "n",
-      "ipa": "/aɪs/",
-      "vi": "đá viên",
-      "note": "Dùng kèm 'less ice' (ít đá), 'no ice' (không đá), 'extra ice' (thêm đá).",
-      "ex": "I'll have an iced americano with less ice, please.",
-      "ex_vi": "Cho tôi một ly americano đá, ít đá nhé."
+      "w": "refreshing",
+      "pos": "adj",
+      "ipa": "/rɪˈfreʃ.ɪŋ/",
+      "vi": "mát lành / giải khát cực đã",
+      "note": "Từ khen đồ uống mát ngày nắng nóng cực kỳ tự nhiên.",
+      "ex": "This iced peach tea is so refreshing on a hot afternoon.",
+      "ex_vi": "Chiều nắng nóng uống ly trà đào đá này giải khát quá."
     },
     {
       "id": "t02-v07",
@@ -101,13 +101,13 @@
     },
     {
       "id": "t02-v10",
-      "w": "bill",
-      "pos": "n",
-      "ipa": "/bɪl/",
-      "vi": "hóa đơn tính tiền",
-      "note": "Ở Mỹ hay dùng 'check' ('Could we get the check?'), ở Anh và châu Á hay dùng 'bill'.",
-      "ex": "Excuse me, could we get the bill when you have a moment?",
-      "ex_vi": "Xin lỗi, lúc nào tiện cho tụi mình xin hóa đơn tính tiền nhé?"
+      "w": "treat",
+      "pos": "v/n",
+      "ipa": "/triːt/",
+      "vi": "khao / mời ai ăn uống",
+      "note": "Cụm cực duyên khi muốn trả tiền mời bạn: 'It's my treat!' hoặc 'Let me treat you!'.",
+      "ex": "Put your card away, coffee is my treat today!",
+      "ex_vi": "Cất thẻ đi, hôm nay để mình khao cà phê nhé!"
     },
     {
       "id": "t02-v11",

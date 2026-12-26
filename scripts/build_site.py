@@ -15,12 +15,13 @@ AUDIO_DIR = ROOT / "docs" / "audio"
 IMG_DIR = ROOT / "docs" / "img"
 OUT_PATH = ROOT / "docs" / "data" / "content.json"
 
-# Tomo - Everyday English (A2-B1)
-ACTIVE_UNITS = ["t01", "t02", "t03", "t04"]
-ACTIVE_DIALOGUES = {"t01-d1", "t02-d1", "t03-d1", "t04-d1"}
+# Tomo - Everyday English (A2-B1) - 6 core everyday topics
+ACTIVE_UNITS = ["t01", "t02", "t03", "t04", "t05", "t06"]
+ACTIVE_DIALOGUES = {"t01-d1", "t02-d1", "t03-d1", "t04-d1", "t05-d1", "t06-d1"}
 
 ROUNDS = [
-    {"id": 1, "name": "Đợt 1", "title": "Giao tiếp tiếng Anh hằng ngày", "level": "A2", "ids": ["t01-d1", "t02-d1", "t03-d1", "t04-d1"]},
+    {"id": 1, "name": "Đợt 1", "title": "Giao tiếp cơ bản", "level": "A2", "ids": ["t01-d1", "t02-d1", "t03-d1"]},
+    {"id": 2, "name": "Đợt 2", "title": "Mở rộng hằng ngày", "level": "A2-B1", "ids": ["t04-d1", "t05-d1", "t06-d1"]},
 ]
 ROUND_BY_ID = {did: r["id"] for r in ROUNDS for did in r["ids"]}
 

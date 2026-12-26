@@ -4,11 +4,11 @@ Web app tĩnh (PWA) luyện giao tiếp tiếng Anh hằng ngày trình độ A2
 
 ## Nội dung giáo trình
 
-- **4 chủ đề giao tiếp đời thường:** Small Talk (chào hỏi và bắt chuyện), Food & Cafe (gọi nước, đi ăn và thanh toán), Getting Around (hỏi đường, đi lại và mua sắm), Plans & Help (rủ đi chơi, nhờ giúp đỡ và cảm ơn).
-- **48 từ vựng cốt lõi** kèm ghi chú ngữ cảnh tự nhiên, ví dụ ngắn dễ nhớ và audio phát âm.
-- **40 collocation và cụm câu nói quen thuộc** kèm bài tập điền từ và cảnh báo lỗi dịch sát tiếng Việt.
-- **4 bài nghe hội thoại 2 vai đa giọng** (Mỹ, Anh, Úc) có ảnh minh họa đời thường, lời thoại chạy sáng theo tiếng, lặp từng câu, bấm vào từng từ để nhảy qua các câu chứa từ đó, ẩn lời và bật dịch Việt khi cần.
-- **16 tình huống luyện nói tự nhiên** (tự nói có gợi ý từ khóa + chọn đáp án), kèm câu nên tránh.
+- **6 chủ đề giao tiếp đời thường (A2-B1):** Small Talk, Food & Cafe, Getting Around, Plans & Help, Work & Daily, Opinions & Vibes.
+- **72 từ vựng cốt lõi A2-B1** kèm ghi chú ngữ cảnh tự nhiên, ví dụ ngắn dễ nhớ và audio phát âm.
+- **60 collocation và cụm câu nói quen thuộc** kèm bài tập điền từ và cảnh báo lỗi dịch sát tiếng Việt.
+- **6 bài nghe hội thoại 2 vai đa giọng** chia thành 2 đợt (3 bài/đợt), có ảnh minh họa đời thường, lời thoại chạy sáng theo tiếng, lặp từng câu, bấm vào từng từ để nhảy qua các câu chứa từ đó, ẩn lời và bật dịch Việt khi cần.
+- **Luyện nói kiểu Messenger Chat** với 24 cặp hội thoại đời thường mở sẵn, chạm từng bong bóng nghe ngay, nút Che câu mình và chế độ Tập phản xạ tự động (dừng 4 giây cho bạn tự nói rồi phát câu mẫu).
 - **Ôn tập lặp lại ngắt quãng (SRS)**, sổ từ tự thêm và sao lưu tiến độ bằng mã gọn giữa máy tính và điện thoại.
 
 ## Cập nhật nội dung và sinh lại audio

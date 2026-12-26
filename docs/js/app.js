@@ -7,7 +7,9 @@
     t01: "Small Talk",
     t02: "Food & Cafe",
     t03: "Getting Around",
-    t04: "Plans & Help"
+    t04: "Plans & Help",
+    t05: "Work & Daily",
+    t06: "Opinions & Vibes"
   };
 
   let DATA = null;
@@ -43,15 +45,18 @@
     listenQuizPicked: {},
     dState: { time: 0, duration: 0, paused: true, index: -1, loopIndex: -1 },
 
-    // Luyện nói (mở sẵn toàn bộ mẫu câu giao tiếp, bấm là nghe)
+    // Luyện nói (Messenger Chat + Tập phản xạ 4s)
     speakUnit: "t01",
     speakMask: false,
-    speakPeeks: {}
+    speakPeeks: {},
+    shadow: { active: false, idx: -1, phase: "", leftMs: 0, totalMs: 4000 }
   };
 
   let dPlayer = null;
   let playingUrl = null;
   let toastTimer = 0;
+  let shadowToken = 0;
+  let shadowSkipFn = null;
 
   const IC = {
     brand: '<svg width="32" height="32" viewBox="0 0 512 512" aria-hidden="true"><defs><radialGradient id="tm-bg" cx="30%" cy="22%" r="85%"><stop offset="0%" stop-color="#27272a"/><stop offset="100%" stop-color="#141416"/></radialGradient><linearGradient id="tm-ac" x1="20%" y1="15%" x2="85%" y2="88%"><stop offset="0%" stop-color="#fde68a"/><stop offset="52%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#tm-bg)"/><path d="M156 146h200a58 58 0 0 1 58 58v82a58 58 0 0 1-58 58H246l-54 44a10 10 0 0 1-16-8v-36h-20a58 58 0 0 1-58-58v-82a58 58 0 0 1 58-58z" fill="none" stroke="#fafaf9" stroke-width="32" stroke-linejoin="round"/><circle cx="204" cy="245" r="24" fill="url(#tm-ac)"/><rect x="248" y="227" width="106" height="36" rx="18" fill="#fafaf9"/></svg>',
@@ -938,7 +943,7 @@
               `;
             }).join("")}
           </div>
-          ${curRound ? `<div class="ld-round-note">${esc(curRound.title)} (${esc(curRound.level)}) - Nghe lặp kỹ 4 bài này rồi mới sang đợt sau</div>` : ""}
+          ${curRound ? `<div class="ld-round-note">${esc(curRound.title)} (${esc(curRound.level)}) - Nghe lặp kỹ ${roundItems.length} bài này rồi sang đợt sau</div>` : ""}
         ` : `
           <div style="font-size:14.5px;font-weight:700;color:var(--text)">${roundItems.length} bài nghe giao tiếp (${roundItems.filter((d) => !!st.dialogDone[d.id]).length}/${roundItems.length})</div>
           <div class="ld-round-note">Nghe đi nghe lại 4 bài này cho quen tai và thuộc cách dùng câu</div>
@@ -973,74 +978,216 @@
     `;
   }
 
-  /* ==================== TAB 3: LUYỆN NÓI ==================== */
+  /* ==================== TAB 3: LUYỆN NÓI (MESSENGER CHAT + SHADOWING 4s) ==================== */
+
+  function stopShadowing(silent = false) {
+    shadowToken += 1;
+    if (shadowSkipFn) { const fn = shadowSkipFn; shadowSkipFn = null; fn(); }
+    const wasActive = S.shadow.active;
+    S.shadow = { active: false, idx: -1, phase: "", leftMs: 0, totalMs: 4000 };
+    if (wasActive) AudioCtl.stopClip();
+    if (!silent && route.tab === "speak") render();
+  }
+
+  function sleepShadow(ms, token, tickCb) {
+    return new Promise((resolve) => {
+      const start = performance.now();
+      let done = false;
+      let timer = 0;
+      const finish = (skipped) => {
+        if (done) return;
+        done = true;
+        clearInterval(timer);
+        if (shadowSkipFn === skip) shadowSkipFn = null;
+        resolve(skipped);
+      };
+      const skip = () => finish(true);
+      shadowSkipFn = skip;
+      timer = setInterval(() => {
+        if (token !== shadowToken) { finish(true); return; }
+        const left = Math.max(0, ms - (performance.now() - start));
+        if (tickCb) tickCb(left);
+        if (left <= 0) finish(false);
+      }, 100);
+    });
+  }
+
+  function updateShadowDom() {
+    const foot = document.getElementById("ms-foot");
+    const sh = S.shadow;
+    if (foot && sh.active) {
+      const lbl = foot.querySelector("#ms-sh-lbl");
+      const fill = foot.querySelector("#ms-sh-fill");
+      const u = getUnit(S.speakUnit);
+      const n = u.roleplays.length;
+      if (lbl) {
+        if (sh.phase === "ask") lbl.textContent = `Đang nghe câu ${sh.idx + 1}/${n}...`;
+        else if (sh.phase === "think") lbl.textContent = `Tới lượt bạn nói... ${Math.ceil(sh.leftMs / 1000)}s`;
+        else if (sh.phase === "ans") lbl.textContent = `Câu mẫu ${sh.idx + 1}/${n}...`;
+      }
+      if (fill) {
+        const pct = sh.phase === "think" ? Math.max(0, Math.min(100, (1 - sh.leftMs / sh.totalMs) * 100)) : (sh.phase === "ans" ? 100 : 12);
+        fill.style.width = `${pct}%`;
+      }
+    }
+  }
+
+  async function startShadowing() {
+    stopShadowing(true);
+    const token = ++shadowToken;
+    const u = getUnit(S.speakUnit);
+    const items = u.roleplays;
+    S.shadow = { active: true, idx: 0, phase: "ask", leftMs: 4000, totalMs: 4000 };
+    render();
+
+    for (let i = 0; i < items.length; i += 1) {
+      if (token !== shadowToken) return;
+      const r = items[i];
+      S.shadow = { active: true, idx: i, phase: "ask", leftMs: 4000, totalMs: 4000 };
+      render();
+      document.getElementById(`ms-pair-${i}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      await AudioCtl.playClipAsync(r.guest_audio, r.guest_en);
+      if (token !== shadowToken) return;
+
+      S.shadow = { active: true, idx: i, phase: "think", leftMs: 4000, totalMs: 4000 };
+      render();
+      await sleepShadow(4000, token, (left) => {
+        S.shadow.leftMs = left;
+        updateShadowDom();
+      });
+      if (token !== shadowToken) return;
+
+      if (S.speakMask) S.speakPeeks[r.id] = true;
+      S.shadow = { active: true, idx: i, phase: "ans", leftMs: 0, totalMs: 4000 };
+      render();
+      await AudioCtl.playClipAsync(r.model_audio, r.model_en);
+      if (token !== shadowToken) return;
+
+      if (i + 1 < items.length) {
+        await sleepShadow(650, token, null);
+      }
+    }
+
+    if (token === shadowToken) {
+      S.shadow = { active: false, idx: -1, phase: "", leftMs: 0, totalMs: 4000 };
+      toast("Xong lượt tập phản xạ!");
+      render();
+    }
+  }
 
   function renderSpeakPage() {
     const u = getUnit(S.speakUnit);
     const items = u.roleplays;
     const st = Store.get();
     const unitDone = !!Store.getUnitSteps(u.id).roleplay;
+    const doneCnt = items.filter((r) => !!st.roleDone[r.id]).length;
     const avas = DATA.avatars || { R: "img/ava-me.webp", G: "img/ava-friend.webp" };
+    const sh = S.shadow;
 
     return `
-      <div class="rt-tabs">
-        ${DATA.units.map((unit) => {
-          const done = !!Store.getUnitSteps(unit.id).roleplay;
-          return `
-            <div class="rt-tab ${S.speakUnit === unit.id ? "is-sel" : ""}" data-sp-unit="${esc(unit.id)}" role="button" tabindex="0">
-              <img class="rt-tab-thumb" src="${esc(unit.thumb)}" alt="">
-              <div class="rt-tab-g">${esc(TAB_NAME[unit.id])}</div>
-              ${ringHtml(done, `data-sp-unit-done="${esc(unit.id)}" title="${done ? "Đã luyện xong" : "Đánh dấu xong"}"`)}
-            </div>
-          `;
-        }).join("")}
-      </div>
+      <div class="ms-shell">
+        <aside class="ms-side" aria-label="Danh sách cuộc trò chuyện">
+          <div class="ms-side-h">
+            <span>Cuộc trò chuyện</span>
+            <span class="ms-side-n">${DATA.units.length}</span>
+          </div>
+          <div class="ms-threads">
+            ${DATA.units.map((unit) => {
+              const done = !!Store.getUnitSteps(unit.id).roleplay;
+              const preview = unit.roleplays[0]?.guest_en || "";
+              return `
+                <div class="ms-thread ${S.speakUnit === unit.id ? "is-sel" : ""}" data-sp-unit="${esc(unit.id)}" role="button" tabindex="0">
+                  <img class="ms-th-ava" src="${esc(unit.thumb)}" alt="">
+                  <div class="ms-th-b">
+                    <div class="ms-th-t">${esc(TAB_NAME[unit.id])}</div>
+                    <div class="ms-th-p">${esc(preview)}</div>
+                  </div>
+                  ${ringHtml(done, `data-sp-unit-done="${esc(unit.id)}" title="${done ? "Đã luyện xong" : "Đánh dấu xong"}"`)}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </aside>
 
-      <div class="sp-bar">
-        <div class="sp-bar-t">
-          <h2>${esc(u.title)}</h2>
-          <p>${esc(u.subtitle)}</p>
-        </div>
-        <div class="sp-bar-acts">
-          <button class="ak-all ${S.speakMask ? "is-on" : ""}" data-sp-mask="1">${S.speakMask ? "Hiện câu đáp" : "Che câu đáp"}</button>
-          ${ringHtml(unitDone, `data-sp-unit-done="${esc(u.id)}" title="${unitDone ? "Đã luyện xong chủ đề này" : "Đánh dấu xong chủ đề này"}"`, true)}
-        </div>
-      </div>
-
-      <div class="sp-grid">
-        ${items.map((r) => {
-          const rDone = !!st.roleDone[r.id];
-          const isMasked = S.speakMask && !S.speakPeeks[r.id];
-          return `
-            <article class="sp-card ${rDone ? "is-done" : ""}">
-              <div class="sp-top">
-                <div class="sp-sit">${esc(r.situation)}</div>
-                ${ringHtml(rDone, `data-sp-row-done="${esc(r.id)}" title="${rDone ? "Đã nói quen" : "Đánh dấu đã nói quen"}"`)}
+        <section class="ms-chat">
+          <header class="ms-head">
+            <div class="ms-head-l">
+              <div class="ms-head-ava">
+                <img src="${esc(avas.G)}" alt="">
+                <span class="ms-dot" aria-hidden="true"></span>
               </div>
+              <div class="ms-head-t">
+                <h2>${esc(u.title)}</h2>
+                <p>${esc(u.subtitle)}</p>
+              </div>
+            </div>
+            <div class="ms-head-r">
+              <button class="ms-mask-btn ${S.speakMask ? "is-on" : ""}" data-sp-mask="1">${S.speakMask ? "Hiện câu mình" : "Che câu mình"}</button>
+              ${ringHtml(unitDone, `data-sp-unit-done="${esc(u.id)}" title="${unitDone ? "Đã luyện xong chủ đề này" : "Đánh dấu xong chủ đề này"}"`, true)}
+            </div>
+          </header>
 
-              <button class="sp-line sp-ask ${playingUrl === r.guest_audio ? "is-playing" : ""}" data-play="${esc(r.guest_audio)}" data-say="${esc(r.guest_en)}">
-                <img class="sp-ava" src="${esc(avas.G)}" alt="">
-                <div class="sp-body">
-                  <div class="sp-en">${esc(r.guest_en)}</div>
-                  <div class="sp-vi">${esc(r.guest_vi)}</div>
+          <div class="ms-feed" id="ms-feed">
+            ${items.map((r, ri) => {
+              const rDone = !!st.roleDone[r.id];
+              const isMasked = S.speakMask && !S.speakPeeks[r.id];
+              const isAskNow = sh.active && sh.idx === ri && sh.phase === "ask";
+              const isThinkNow = sh.active && sh.idx === ri && sh.phase === "think";
+              const isAnsNow = sh.active && sh.idx === ri && sh.phase === "ans";
+              return `
+                <div class="ms-pair" id="ms-pair-${ri}">
+                  <div class="ms-ctx">${esc(r.situation)}</div>
+
+                  <div class="ms-row is-in">
+                    <img class="ms-ava" src="${esc(avas.G)}" alt="">
+                    <button class="ms-bub is-in sp-line ${isAskNow || playingUrl === r.guest_audio ? "is-playing" : ""}" data-play="${esc(r.guest_audio)}" data-say="${esc(r.guest_en)}">
+                      <div class="ms-bub-txt">
+                        <div class="ms-en">${esc(r.guest_en)}</div>
+                        <div class="ms-vi">${esc(r.guest_vi)}</div>
+                      </div>
+                      <span class="ms-spk" aria-hidden="true">${IC.spk}</span>
+                    </button>
+                  </div>
+
+                  <div class="ms-row is-out">
+                    ${ringHtml(rDone, `data-sp-row-done="${esc(r.id)}" title="${rDone ? "Đã nói quen" : "Đánh dấu đã nói quen"}"`)}
+                    <button class="ms-bub is-out sp-line ${isMasked ? "is-masked" : ""} ${isThinkNow ? "is-turn" : ""} ${isAnsNow || playingUrl === r.model_audio ? "is-playing" : ""}" data-play="${esc(r.model_audio)}" data-say="${esc(r.model_en)}" data-sp-peek="${esc(r.id)}">
+                      <div class="ms-bub-txt">
+                        <div class="ms-en">${esc(r.model_en)}</div>
+                        <div class="ms-vi">${esc(r.model_vi)}</div>
+                      </div>
+                      <span class="ms-spk" aria-hidden="true">${IC.spk}</span>
+                      ${isMasked ? `<span class="ms-veil">${isThinkNow ? "Tới lượt bạn nói..." : "Chạm để mở và nghe"}</span>` : ""}
+                    </button>
+                  </div>
+
+                  <div class="ms-tip"><b>Tránh nói:</b> "${esc(r.avoid_en)}" (${esc(r.avoid_why)})</div>
                 </div>
-                <span class="sp-spk" aria-hidden="true">${IC.spk}</span>
-              </button>
+              `;
+            }).join("")}
+          </div>
 
-              <button class="sp-line sp-ans ${isMasked ? "is-masked" : ""} ${playingUrl === r.model_audio ? "is-playing" : ""}" data-play="${esc(r.model_audio)}" data-say="${esc(r.model_en)}" data-sp-peek="${esc(r.id)}">
-                <img class="sp-ava" src="${esc(avas.R)}" alt="">
-                <div class="sp-body">
-                  <div class="sp-en">${esc(r.model_en)}</div>
-                  <div class="sp-vi">${esc(r.model_vi)}</div>
+          <footer class="ms-foot" id="ms-foot">
+            ${sh.active ? `
+              <div class="ms-sh-status">
+                <div class="ms-sh-top">
+                  <span id="ms-sh-lbl">${sh.phase === "ask" ? `Đang nghe câu ${sh.idx + 1}/${items.length}...` : sh.phase === "think" ? `Tới lượt bạn nói... ${Math.ceil(sh.leftMs / 1000)}s` : `Câu mẫu ${sh.idx + 1}/${items.length}...`}</span>
+                  <span class="ms-sh-step">${sh.idx + 1}/${items.length}</span>
                 </div>
-                <span class="sp-spk" aria-hidden="true">${IC.spk}</span>
-                ${isMasked ? `<span class="sp-veil">Chạm để mở và nghe</span>` : ""}
-              </button>
-
-              <div class="sp-tip"><b>Tránh nói:</b> "${esc(r.avoid_en)}" (${esc(r.avoid_why)})</div>
-            </article>
-          `;
-        }).join("")}
+                <div class="ms-sh-bar"><div class="ms-sh-fill" id="ms-sh-fill" style="width:${sh.phase === "think" ? Math.max(0, Math.min(100, (1 - sh.leftMs / sh.totalMs) * 100)) : sh.phase === "ans" ? 100 : 12}%"></div></div>
+              </div>
+              <div class="ms-foot-acts">
+                ${sh.phase === "think" ? `<button class="ms-btn-sec" data-ms-shadow="skip">Nghe mẫu luôn</button>` : ""}
+                <button class="ms-btn-stop" data-ms-shadow="stop">Dừng</button>
+              </div>
+            ` : `
+              <button class="ms-btn-main" data-ms-shadow="start">${IC.play}<span>Tập phản xạ tự động (4s)</span></button>
+              <span class="ms-foot-hint">Nghe câu trái, dừng 4s cho bạn nói rồi phát câu mẫu</span>
+              <span class="ms-foot-cnt">${doneCnt}/${items.length} đã quen</span>
+            `}
+          </footer>
+        </section>
       </div>
     `;
   }
@@ -1134,6 +1281,7 @@
 
     const prevTr = document.getElementById("ng-box")?.scrollTop ?? 0;
     const prevList = document.querySelector(".rt-words, .rt-mix-list")?.scrollTop ?? 0;
+    const prevFeed = document.getElementById("ms-feed")?.scrollTop ?? 0;
 
     const root = document.getElementById("view-root");
     if (animate) {
@@ -1150,6 +1298,8 @@
     if (tr && prevTr && !animate) tr.scrollTop = prevTr;
     const rl = document.querySelector(".rt-words, .rt-mix-list");
     if (rl && prevList && !animate) rl.scrollTop = prevList;
+    const fd = document.getElementById("ms-feed");
+    if (fd && prevFeed && !animate) fd.scrollTop = prevFeed;
 
     if (route.tab === "vocab" && S.vocWay === "type" && !S.vocTypeRes && S.vocQueue.length) {
       document.getElementById("v-type-input")?.focus();
@@ -1204,6 +1354,7 @@
     if (!["vocab", "listen", "speak"].includes(tab)) tab = "vocab";
     const changed = route.tab !== tab || !!opts.force;
     if (tab !== "listen") stopDialogue();
+    stopShadowing(true);
     AudioCtl.stopClip();
     route.tab = tab;
     if (tab === "vocab") {
@@ -1241,6 +1392,7 @@
     const playEl = e.target.closest("[data-play]");
     if (playEl) {
       e.stopPropagation();
+      if (S.shadow.active) stopShadowing(true);
       if (playEl.dataset.spPeek && S.speakMask && !S.speakPeeks[playEl.dataset.spPeek]) {
         S.speakPeeks[playEl.dataset.spPeek] = true;
         render();
@@ -1573,15 +1725,26 @@
     }
     const spUnit = e.target.closest("[data-sp-unit]");
     if (spUnit) {
+      stopShadowing(true);
       S.speakUnit = spUnit.dataset.spUnit;
       S.speakPeeks = {};
       render();
+      const fd = document.getElementById("ms-feed");
+      if (fd) fd.scrollTop = 0;
       return;
     }
     if (e.target.closest("[data-sp-mask]")) {
       S.speakMask = !S.speakMask;
       S.speakPeeks = {};
       render();
+      return;
+    }
+    const shBtn = e.target.closest("[data-ms-shadow]");
+    if (shBtn) {
+      const act = shBtn.dataset.msShadow;
+      if (act === "start") startShadowing();
+      else if (act === "stop") stopShadowing();
+      else if (act === "skip" && shadowSkipFn) shadowSkipFn();
       return;
     }
     const spRowDone = e.target.closest("[data-sp-row-done]");

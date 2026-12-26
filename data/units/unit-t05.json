@@ -1,0 +1,356 @@
+{
+  "id": "t05",
+  "number": 5,
+  "code": "Unit 05",
+  "title": "Work & Daily Life",
+  "subtitle": "Công việc, ngày thường và nghỉ xả hơi",
+  "level": "A2-B1",
+  "estimated_min": 15,
+  "goal": "Hỏi thăm công việc tự nhiên, kể về một ngày bận rộn, làm việc từ xa, xin nghỉ xả hơi và chia sẻ thói quen sinh hoạt hằng ngày.",
+  "tip": "Khi người nước ngoài hỏi 'How's work going?', đừng chỉ nói 'Normal'. Thử nói tự nhiên như 'Pretty busy this week, lots of deadlines!' hoặc 'Not bad, pretty chill lately.'",
+  "vocab": [
+    {
+      "id": "t05-v01",
+      "w": "routine",
+      "pos": "n",
+      "ipa": "/ruːˈtiːn/",
+      "vi": "thói quen / nếp sinh hoạt hằng ngày",
+      "note": "Rất hay đi với 'daily routine' hoặc 'morning routine'.",
+      "ex": "Getting iced coffee before work is part of my daily routine.",
+      "ex_vi": "Uống cà phê đá trước giờ làm là thói quen hằng ngày của mình."
+    },
+    {
+      "id": "t05-v02",
+      "w": "deadline",
+      "pos": "n",
+      "ipa": "/ˈded.laɪn/",
+      "vi": "hạn chót công việc",
+      "note": "Cụm hay dùng: 'tight deadline' (hạn sát nút), 'meet a deadline' (kịp hạn).",
+      "ex": "We have a tight deadline this Friday, so everyone is super focused.",
+      "ex_vi": "Thứ Sáu này nhóm mình có hạn chót sát nút nên ai cũng tập trung cao độ."
+    },
+    {
+      "id": "t05-v03",
+      "w": "productive",
+      "pos": "adj",
+      "ipa": "/prəˈdʌk.tɪv/",
+      "vi": "năng suất / làm được nhiều việc",
+      "note": "Dùng cực nhiều khi khen một buổi sáng làm việc hiệu quả.",
+      "ex": "I feel way more productive in the morning than at night.",
+      "ex_vi": "Mình thấy buổi sáng làm việc năng suất hơn buổi tối nhiều."
+    },
+    {
+      "id": "t05-v04",
+      "w": "exhausted",
+      "pos": "adj",
+      "ipa": "/ɪɡˈzɔːs.tɪd/",
+      "vi": "kiệt sức / mệt nhoài",
+      "note": "Đắt và tự nhiên hơn hẳn việc lặp đi lặp lại 'very tired'.",
+      "ex": "What a long day! I'm totally exhausted right now.",
+      "ex_vi": "Đúng là một ngày dài! Giờ mình mệt nhoài luôn rồi."
+    },
+    {
+      "id": "t05-v05",
+      "w": "remote",
+      "pos": "adj",
+      "ipa": "/rɪˈmoʊt/",
+      "vi": "làm việc từ xa",
+      "note": "Đi cặp phổ biến: 'remote job', 'work remotely', 'hybrid schedule'.",
+      "ex": "My job is mostly remote, so I only go to the office twice a week.",
+      "ex_vi": "Công việc mình chủ yếu làm từ xa nên mỗi tuần chỉ lên văn phòng hai buổi."
+    },
+    {
+      "id": "t05-v06",
+      "w": "coworker",
+      "pos": "n",
+      "ipa": "/ˌkoʊˈwɜːr.kər/",
+      "vi": "đồng nghiệp",
+      "note": "Anh-Mỹ hay nói 'coworker', Anh-Anh hay nói 'colleague' (đều thông dụng).",
+      "ex": "My coworkers are super supportive and fun to grab lunch with.",
+      "ex_vi": "Đồng nghiệp mình hỗ trợ nhau lắm, đi ăn trưa cùng cũng vui nữa."
+    },
+    {
+      "id": "t05-v07",
+      "w": "overtime",
+      "pos": "n/adv",
+      "ipa": "/ˈoʊ.vər.taɪm/",
+      "vi": "làm thêm giờ (OT)",
+      "note": "Dùng với động từ 'work': 'work overtime' (không nói 'do overtime').",
+      "ex": "I had to work overtime twice this week to finish the project.",
+      "ex_vi": "Tuần này mình phải làm thêm giờ hai hôm để xong dự án."
+    },
+    {
+      "id": "t05-v08",
+      "w": "focus",
+      "pos": "v/n",
+      "ipa": "/ˈfoʊ.kəs/",
+      "vi": "tập trung",
+      "note": "Luôn đi với giới từ 'on': 'focus on one task at a time'.",
+      "ex": "It's hard to focus when the café gets too loud.",
+      "ex_vi": "Quán cà phê ồn quá thì hơi khó tập trung."
+    },
+    {
+      "id": "t05-v09",
+      "w": "balance",
+      "pos": "n/v",
+      "ipa": "/ˈbæl.əns/",
+      "vi": "sự cân bằng",
+      "note": "Cụm quen thuộc: 'work-life balance' (cân bằng công việc và cuộc sống).",
+      "ex": "Good work-life balance matters a lot to me.",
+      "ex_vi": "Cân bằng giữa công việc và cuộc sống rất quan trọng với mình."
+    },
+    {
+      "id": "t05-v10",
+      "w": "burnout",
+      "pos": "n",
+      "ipa": "/ˈbɜːrn.aʊt/",
+      "vi": "tình trạng quá tải / kiệt sức tinh thần",
+      "note": "Tính từ là 'burned out' ('I'm feeling a bit burned out').",
+      "ex": "Taking short walks outside helps me avoid burnout.",
+      "ex_vi": "Đi bộ ngắn ngoài trời giúp mình đỡ bị quá tải đầu óc."
+    },
+    {
+      "id": "t05-v11",
+      "w": "errand",
+      "pos": "n",
+      "ipa": "/ˈer.ənd/",
+      "vi": "việc vặt ngoài đường (mua đồ, đi ngân hàng...)",
+      "note": "Đi cặp cực chuẩn: 'run errands' (đi lo mấy việc vặt).",
+      "ex": "I need to run a few errands on my way home.",
+      "ex_vi": "Trên đường về mình cần ghé lo vài việc vặt."
+    },
+    {
+      "id": "t05-v12",
+      "w": "unwind",
+      "pos": "v",
+      "ipa": "/ʌnˈwaɪnd/",
+      "vi": "xả hơi / thả lỏng đầu óc",
+      "note": "Từ B1 cực hay để mô tả cảm giác thư giãn sau ngày dài làm việc.",
+      "ex": "I like to unwind with a hot shower and some music after work.",
+      "ex_vi": "Tan làm mình thích xả hơi bằng cách tắm nước ấm rồi nghe nhạc."
+    }
+  ],
+  "collocations": [
+    {
+      "id": "t05-c01",
+      "phrase": "how's work going",
+      "gap_sentence": "Hey! ___ work going for you this week?",
+      "answer": "How's",
+      "options": ["How's", "What's", "Where's", "Does"],
+      "pattern": "câu hỏi thăm công việc",
+      "vi": "công việc dạo này sao rồi",
+      "avoid": "Tự nhiên hơn hẳn câu dịch thẳng 'How is your job?'.",
+      "ex": "How's work going? Still super busy with the new launch?",
+      "ex_vi": "Công việc sao rồi? Vẫn bận rộn với đợt ra mắt mới à?"
+    },
+    {
+      "id": "t05-c02",
+      "phrase": "work from home",
+      "gap_sentence": "On Fridays I usually ___ from home so I skip traffic.",
+      "answer": "work",
+      "options": ["work", "do", "make", "stay"],
+      "pattern": "cụm làm việc hằng ngày",
+      "vi": "làm việc tại nhà (WFH)",
+      "avoid": "Nói gọn 'work from home', tránh thêm 'the' ('from the home' là sai).",
+      "ex": "Do you prefer to work from home or go into the office?",
+      "ex_vi": "Bạn thích làm việc ở nhà hay lên văn phòng hơn?"
+    },
+    {
+      "id": "t05-c03",
+      "phrase": "take a break",
+      "gap_sentence": "You've been staring at your screen for hours. Let's ___ a break!",
+      "answer": "take",
+      "options": ["take", "do", "make", "get"],
+      "pattern": "động từ + danh từ",
+      "vi": "nghỉ giải lao một chút",
+      "avoid": "Dùng 'take a break', không nói 'do a break'.",
+      "ex": "Let's take a quick coffee break for ten minutes.",
+      "ex_vi": "Tụi mình nghỉ giải lao uống cà phê 10 phút đi."
+    },
+    {
+      "id": "t05-c04",
+      "phrase": "call it a day",
+      "gap_sentence": "It's already 6:30. Let's ___ it a day and go grab dinner!",
+      "answer": "call",
+      "options": ["call", "say", "tell", "end"],
+      "pattern": "thành ngữ công sở siêu tự nhiên",
+      "vi": "nghỉ thôi / chốt xong ngày làm việc hôm nay",
+      "avoid": "Câu nói bản xứ cực hay lúc kết thúc buổi làm việc hoặc buổi học.",
+      "ex": "My brain is fried, I think I'm going to call it a day.",
+      "ex_vi": "Đầu óc căng quá rồi, chắc hôm nay mình nghỉ tới đây thôi."
+    },
+    {
+      "id": "t05-c05",
+      "phrase": "long day",
+      "gap_sentence": "Ugh, it's been such a ___ day at the office.",
+      "answer": "long",
+      "options": ["long", "tall", "far", "big"],
+      "pattern": "tính từ + danh từ",
+      "vi": "một ngày dài mệt mỏi",
+      "avoid": "Câu cảm thán siêu quen thuộc khi tan làm: 'What a long day!'.",
+      "ex": "You look tired! Did you have a long day?",
+      "ex_vi": "Trông bạn hơi mệt đó! Hôm nay một ngày dài lắm hả?"
+    },
+    {
+      "id": "t05-c06",
+      "phrase": "sleep in",
+      "gap_sentence": "I can't wait to ___ in on Sunday morning!",
+      "answer": "sleep",
+      "options": ["sleep", "wake", "stay", "lie"],
+      "pattern": "cụm động từ",
+      "vi": "ngủ nướng (ngủ muộn hơn bình thường)",
+      "avoid": "Cực gọn và tự nhiên thay vì nói 'sleep until late morning'.",
+      "ex": "I didn't set an alarm today because I wanted to sleep in.",
+      "ex_vi": "Hôm nay mình không đặt báo thức vì muốn ngủ nướng."
+    },
+    {
+      "id": "t05-c07",
+      "phrase": "stay up late",
+      "gap_sentence": "I tried not to ___ up late, but the show was too good.",
+      "answer": "stay",
+      "options": ["stay", "sit", "keep", "wake"],
+      "pattern": "cụm động từ",
+      "vi": "thức khuya",
+      "avoid": "Không dùng 'wake up late' cho nghĩa thức khuya ('wake up late' là dậy muộn).",
+      "ex": "I stayed up late last night, so I really need coffee today.",
+      "ex_vi": "Tối qua mình thức khuya quá nên hôm nay cực kỳ cần cà phê."
+    },
+    {
+      "id": "t05-c08",
+      "phrase": "get through",
+      "gap_sentence": "Coffee is the only thing helping me ___ through Monday!",
+      "answer": "get",
+      "options": ["get", "walk", "pass", "go"],
+      "pattern": "cụm động từ",
+      "vi": "vượt qua (một tuần bận, một ngày mệt)",
+      "avoid": "Rất hay dùng khi nói về công việc nhiều hoặc ngày đầu tuần.",
+      "ex": "Once I get through this week, things will slow down a lot.",
+      "ex_vi": "Qua nốt tuần này là công việc sẽ đỡ căng hơn nhiều."
+    },
+    {
+      "id": "t05-c09",
+      "phrase": "run errands",
+      "gap_sentence": "I have to ___ a few errands before heading home.",
+      "answer": "run",
+      "options": ["run", "walk", "do", "make"],
+      "pattern": "động từ + danh từ",
+      "vi": "đi lo mấy việc lặt vặt ngoài đường",
+      "avoid": "Luôn dùng 'run errands', không dùng 'walk errands'.",
+      "ex": "Saturday morning is usually when I run errands and buy groceries.",
+      "ex_vi": "Sáng thứ Bảy mình thường đi lo việc vặt và mua đồ ăn cho tuần mới."
+    },
+    {
+      "id": "t05-c10",
+      "phrase": "look forward to",
+      "gap_sentence": "I'm really looking ___ to a quiet weekend!",
+      "answer": "forward",
+      "options": ["forward", "ahead", "front", "after"],
+      "pattern": "cụm bày tỏ mong đợi",
+      "vi": "rất mong chờ điều gì đó",
+      "avoid": "Sau 'look forward to' là danh từ hoặc V-ing ('looking forward to sleeping in').",
+      "ex": "I'm looking forward to catching up with everyone on Friday night.",
+      "ex_vi": "Mình rất mong tới tối thứ Sáu để gặp lại trò chuyện với mọi người."
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "t05-d1",
+      "img": "t05-d1.webp",
+      "tag": "Everyday · A2-B1",
+      "title": "Chatting about a busy workday and taking a break",
+      "context": "Hai đồng nghiệp trẻ nghỉ giải lao giữa giờ làm, hỏi thăm tiến độ deadline, kể chuyện làm việc từ xa và dự định xả hơi cuối tuần.",
+      "accent_note": "Giọng Mỹ · Giọng Anh",
+      "voices": {
+        "R": "en-US-JennyNeural",
+        "G": "en-GB-RyanNeural"
+      },
+      "rate": "-8%",
+      "focus_terms": ["how's work going", "deadline", "work from home", "take a break", "call it a day", "look forward to"],
+      "lines": [
+        {"sp": "G", "en": "Hey Linh! How's work going today? You've been typing nonstop all morning.", "vi": "Này Linh! Hôm nay công việc sao rồi? Sáng giờ thấy bạn gõ máy không ngừng luôn."},
+        {"sp": "R", "en": "Haha, tell me about it! We have a big deadline tomorrow, so I'm trying to get through everything early.", "vi": "Haha đúng luôn! Mai nhóm mình có hạn chót lớn nên mình đang cố xử lý xong sớm."},
+        {"sp": "G", "en": "Sounds intense! Let's take a break for ten minutes and grab a quick coffee.", "vi": "Nghe căng đấy! Nghỉ giải lao 10 phút đi uống ly cà phê nhanh đi."},
+        {"sp": "R", "en": "Yes please, I really need to take a break! How's work going on your side?", "vi": "Quá cần luôn, mình đúng là cần nghỉ một chút! Bên bạn công việc thế nào rồi?"},
+        {"sp": "G", "en": "Pretty productive actually! Yesterday I got to work from home, so I finished most of my slides in peace.", "vi": "Thật ra khá năng suất! Hôm qua mình được làm việc ở nhà nên làm xong gần hết slide rất yên tĩnh."},
+        {"sp": "R", "en": "Lucky! I love days when I can work from home because skipping the morning commute saves so much energy.", "vi": "Sướng thế! Mình thích mấy hôm được làm việc ở nhà vì đỡ phải chạy xe sáng sớm, tiết kiệm biết bao nhiêu sức."},
+        {"sp": "G", "en": "Totally! Once you beat that deadline tomorrow, what time are you planning to call it a day?", "vi": "Chuẩn luôn! Mai qua xong cái hạn chót đó, bạn tính mấy giờ nghỉ?"},
+        {"sp": "R", "en": "Around 5:30 sharp! I'm going to call it a day early, go home, and unwind with a good show.", "vi": "Đúng 5 giờ 30 luôn! Mình sẽ nghỉ sớm, về nhà thả lỏng rồi xem một bộ phim hay."},
+        {"sp": "G", "en": "You deserve it! Anything else you look forward to this weekend?", "vi": "Quá xứng đáng luôn! Cuối tuần này bạn còn mong chờ gì nữa không?"},
+        {"sp": "R", "en": "Honestly, I just look forward to sleeping in on Sunday without an alarm!", "vi": "Thật lòng thì mình chỉ mong tới sáng Chủ Nhật được ngủ nướng không cần báo thức thôi!"},
+        {"sp": "G", "en": "Haha same here! Best feeling ever. All right, back to our desks for one last push.", "vi": "Haha y hệt mình! Cảm giác sướng nhất trên đời. Thôi quay lại bàn làm nốt chặng cuối nhé."},
+        {"sp": "R", "en": "Let's do it! Thanks for the coffee break!", "vi": "Chiến thôi! Cảm ơn vì giờ nghỉ cà phê nhé!"}
+      ],
+      "quiz": []
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "t05-r1",
+      "situation": "Đồng nghiệp hoặc bạn gặp bạn buổi chiều và hỏi thăm công việc tuần này thế nào.",
+      "guest_voice": "en-GB-RyanNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "Hey! How's work going for you this week?",
+      "guest_vi": "Này! Tuần này công việc của bạn sao rồi?",
+      "avoid_en": "Normal. Very busy and very tired.",
+      "avoid_why": "Câu ngắn hơi khô; dùng 'hectic' hoặc 'tight deadline' nghe tự nhiên hơn hẳn.",
+      "model_en": "Pretty hectic this week! We have a tight deadline on Friday, so I'm trying to stay focused.",
+      "model_vi": "Tuần này hơi quay cuồng chút! Thứ Sáu có hạn chót sát nút nên mình đang cố tập trung.",
+      "choices": [
+        {"en": "Normal, very busy.", "ok": false, "why": "Hơi cụt và thiếu tự nhiên khi mở chuyện."},
+        {"en": "Pretty hectic this week! We have a tight deadline on Friday, so I'm trying to stay focused.", "ok": true, "why": "Tự nhiên, dùng đúng cụm A2-B1 'hectic' và 'tight deadline'."},
+        {"en": "I don't want to talk about my work.", "ok": false, "why": "Trả lời quá gắt với lời hỏi thăm xã giao."}
+      ]
+    },
+    {
+      "id": "t05-r2",
+      "situation": "Bạn và đồng nghiệp làm việc liên tục mấy tiếng, bạn muốn rủ nghỉ giải lao uống nước một lát.",
+      "guest_voice": "en-AU-NatashaNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "Ugh, my eyes are so tired from staring at this laptop since 9 AM.",
+      "guest_vi": "Trời ơi, nhìn màn hình từ 9 giờ sáng tới giờ mỏi mắt quá đi.",
+      "avoid_en": "Stop working and rest now.",
+      "avoid_why": "Nghe giống ra lệnh; rủ bằng 'Let's take a quick break' thân thiện hơn nhiều.",
+      "model_en": "Same here! Let's take a quick ten-minute break and grab some coffee.",
+      "model_vi": "Mình cũng vậy! Nghỉ giải lao nhanh 10 phút rồi đi làm ly cà phê đi.",
+      "choices": [
+        {"en": "Do a break right now.", "ok": false, "why": "Sai cụm từ ('take a break', không dùng 'do a break')."},
+        {"en": "Same here! Let's take a quick ten-minute break and grab some coffee.", "ok": true, "why": "Đồng cảm tự nhiên và rủ nghỉ cực mượt."},
+        {"en": "Keep working, don't be lazy.", "ok": false, "why": "Nghe quá căng thẳng với bạn bè hoặc đồng nghiệp."}
+      ]
+    },
+    {
+      "id": "t05-r3",
+      "situation": "Người bạn hỏi bạn thích làm việc ở nhà hay lên công ty hơn.",
+      "guest_voice": "en-US-BrianNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "Do you like working from home, or do you prefer going into the office?",
+      "guest_vi": "Bạn thích làm việc tại nhà hay thích lên văn phòng hơn?",
+      "avoid_en": "Work at house is good because no motorbike.",
+      "avoid_why": "Dùng 'work from home' và 'skip the commute' chuẩn bản xứ hơn hẳn.",
+      "model_en": "I love working from home a few days a week! Skipping the morning commute saves so much energy.",
+      "model_vi": "Mình thích làm ở nhà vài ngày mỗi tuần! Đỡ phải chạy xe sáng sớm tiết kiệm được bao nhiêu sức.",
+      "choices": [
+        {"en": "I work at house, no traffic jam.", "ok": false, "why": "Dịch sát từng từ tiếng Việt."},
+        {"en": "I love working from home a few days a week! Skipping the morning commute saves so much energy.", "ok": true, "why": "Mượt, rõ ý và dùng chuẩn cụm 'working from home' + 'commute'."},
+        {"en": "Both are bad, I hate working.", "ok": false, "why": "Hơi tiêu cực nếu nói chuyện xã giao nhẹ nhàng."}
+      ]
+    },
+    {
+      "id": "t05-r4",
+      "situation": "Đã gần 6 giờ tối và xong việc chính rồi, bạn muốn rủ dừng lại nghỉ thôi và khoe dự định xả hơi.",
+      "guest_voice": "en-GB-SoniaNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "I just sent the final file! What a long day. Are you still working?",
+      "guest_vi": "Mình vừa gửi xong file cuối rồi! Đúng là một ngày dài. Bạn vẫn đang làm à?",
+      "avoid_en": "Finish now! I go sleep.",
+      "avoid_why": "Quá cụt; dùng 'call it a day' nghe cực kỳ tự nhiên và có gu.",
+      "model_en": "Nice! I'm about to call it a day too. Can't wait to go home and unwind!",
+      "model_vi": "Tuyệt quá! Mình cũng sắp nghỉ đây. Chỉ mong về nhà thả lỏng xả hơi thôi!",
+      "choices": [
+        {"en": "Yes, stop job now, bye.", "ok": false, "why": "Sai cách diễn đạt ('stop job' nghĩa là nghỉ việc luôn!)."},
+        {"en": "Nice! I'm about to call it a day too. Can't wait to go home and unwind!", "ok": true, "why": "Chuẩn giọng bản xứ với 'call it a day' và 'unwind'."},
+        {"en": "You shouldn't leave before 7 PM.", "ok": false, "why": "Hơi cứng nhắc và mất vui."}
+      ]
+    }
+  ]
+}

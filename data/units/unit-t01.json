@@ -21,13 +21,13 @@
     },
     {
       "id": "t01-v02",
-      "w": "weekend",
-      "pos": "n",
-      "ipa": "/ˈwiːk.end/",
-      "vi": "cuối tuần",
-      "note": "Chủ đề mở đầu dễ nói nhất với bất kỳ ai ('How was your weekend?').",
-      "ex": "Do you have any fun plans for the weekend?",
-      "ex_vi": "Cuối tuần này bạn có dự định gì vui không?"
+      "w": "chill",
+      "pos": "adj/v",
+      "ipa": "/tʃɪl/",
+      "vi": "thoải mái / nhẹ nhàng dễ chịu",
+      "note": "Từ giao tiếp cực phổ biến để khen một quán, một khu phố hoặc tính cách thoải mái.",
+      "ex": "This neighborhood is super chill on Sunday mornings.",
+      "ex_vi": "Sáng Chủ Nhật khu phố này siêu yên bình và dễ chịu."
     },
     {
       "id": "t01-v03",
@@ -71,13 +71,13 @@
     },
     {
       "id": "t01-v07",
-      "w": "weather",
+      "w": "vibe",
       "pos": "n",
-      "ipa": "/ˈweð.ər/",
-      "vi": "thời tiết",
-      "note": "Chủ đề bắt chuyện an toàn nhất khi mới gặp người lạ.",
-      "ex": "The weather is so nice and sunny today, isn't it?",
-      "ex_vi": "Hôm nay trời nắng đẹp quá, bạn thấy vậy không?"
+      "ipa": "/vaɪb/",
+      "vi": "bầu không khí / cảm giác (của quán hay một người)",
+      "note": "Từ cực tự nhiên khi khen quán đẹp hoặc người dễ mến ('good vibes', 'cozy vibe').",
+      "ex": "I really love the warm, friendly vibe of this café.",
+      "ex_vi": "Mình rất thích bầu không khí ấm áp, thân thiện ở quán này."
     },
     {
       "id": "t01-v08",
@@ -91,13 +91,13 @@
     },
     {
       "id": "t01-v09",
-      "w": "friendly",
+      "w": "easygoing",
       "pos": "adj",
-      "ipa": "/ˈfrend.li/",
-      "vi": "thân thiện",
-      "note": "Dù có đuôi '-ly' nhưng đây là tính từ, không phải trạng từ.",
-      "ex": "Everyone I've met in Saigon is super friendly.",
-      "ex_vi": "Mọi người tôi gặp ở Sài Gòn ai cũng siêu thân thiện."
+      "ipa": "/ˌiː.ziˈɡoʊ.ɪŋ/",
+      "vi": "dễ tính / thoải mái dễ gần",
+      "note": "Đắt giá hơn nhiều so với chỉ nói 'nice' hay 'friendly'.",
+      "ex": "Sam is super easygoing, so it's really fun talking to him.",
+      "ex_vi": "Sam siêu dễ gần nên nói chuyện với cậu ấy vui lắm."
     },
     {
       "id": "t01-v10",
@@ -111,23 +111,23 @@
     },
     {
       "id": "t01-v11",
-      "w": "enjoy",
-      "pos": "v",
-      "ipa": "/ɪnˈdʒɔɪ/",
-      "vi": "thích thú / tận hưởng",
-      "note": "Sau 'enjoy' động từ luôn thêm '-ing' ('enjoy cooking', không dùng 'enjoy to cook').",
-      "ex": "I really enjoy listening to podcasts in the evening.",
-      "ex_vi": "Tôi rất thích nghe podcast vào buổi tối."
+      "w": "be into",
+      "pos": "phr",
+      "ipa": "/biː ˈɪn.tuː/",
+      "vi": "mê / rất thích một sở thích nào đó",
+      "note": "Cách nói cực bản xứ thay cho 'I really like...': 'I'm really into photography'.",
+      "ex": "I'm really into cooking and listening to podcasts lately.",
+      "ex_vi": "Dạo này mình đang mê nấu ăn với nghe podcast lắm."
     },
     {
       "id": "t01-v12",
-      "w": "busy",
+      "w": "hectic",
       "pos": "adj",
-      "ipa": "/ˈbɪz.i/",
-      "vi": "bận rộn",
-      "note": "Đi kèm 'a busy week', 'busy with work'.",
-      "ex": "It's been a busy week, so I'm glad it's Friday!",
-      "ex_vi": "Tuần này bận quá nên mừng vì tới thứ Sáu rồi!"
+      "ipa": "/ˈhek.tɪk/",
+      "vi": "bận rộn quay cuồng",
+      "note": "Tự nhiên và sinh động hơn hẳn việc chỉ nói 'very busy'.",
+      "ex": "It's been a hectic week, so I'm glad it's Friday!",
+      "ex_vi": "Tuần này bận quay cuồng nên mừng vì tới thứ Sáu rồi!"
     }
   ],
   "collocations": [
