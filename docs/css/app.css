@@ -1688,17 +1688,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
   pointer-events: none;
 }
 
-.ms-tip {
-  align-self: flex-end;
-  text-align: right;
-  max-width: min(82%, 560px);
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--muted);
-  padding-right: 4px;
-}
-.ms-tip b { color: var(--dv-video); font-weight: 600; }
-
 .ms-foot {
   flex: none;
   padding: 12px 18px;
@@ -1904,7 +1893,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px
   .ms-head-t p { display: none; }
   .ms-feed { padding: 14px 12px 16px; gap: 18px; overflow: visible; }
   .ms-bub { max-width: 88%; }
-  .ms-tip { max-width: 92%; }
   .ms-foot {
     padding: 10px 12px;
     flex-wrap: wrap;

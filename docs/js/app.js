@@ -1161,8 +1161,6 @@
                       ${isMasked ? `<span class="ms-veil">${isThinkNow ? "Tới lượt bạn nói..." : "Chạm để mở và nghe"}</span>` : ""}
                     </button>
                   </div>
-
-                  <div class="ms-tip"><b>Tránh nói:</b> "${esc(r.avoid_en)}" (${esc(r.avoid_why)})</div>
                 </div>
               `;
             }).join("")}
