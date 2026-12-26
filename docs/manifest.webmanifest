@@ -1,7 +1,7 @@
 {
-  "name": "Lobi - Lễ Tân Bcons",
+  "name": "Lobi - Giao Tiếp Bcons",
   "short_name": "Lobi",
-  "description": "App luyện giao tiếp tiếng Anh lễ tân Bcons cơ bản: từ vựng, cụm câu, bài nghe và luyện nói.",
+  "description": "App luyện giao tiếp tiếng Anh cơ bản cho lễ tân Bcons: từ vựng, cụm câu, bài nghe và luyện nói.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

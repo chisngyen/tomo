@@ -1,0 +1,356 @@
+{
+  "id": "b03",
+  "number": 3,
+  "code": "Bài 03",
+  "title": "Chỉ đường và hỏi thông tin",
+  "subtitle": "Directions & Info",
+  "level": "A2",
+  "estimated_min": 15,
+  "goal": "Chỉ lối đi thang máy, nhà vệ sinh, phòng họp, bãi xe; báo giờ mở cửa, mật khẩu Wi-Fi và chỉ quán cà phê, cửa hàng tiện lợi gần Bcons.",
+  "tip": "Chỉ đường dễ hiểu nhất là đi theo từng bước ngắn: 'Go straight -> turn left -> on your right'. Dùng 'on the 3rd floor' (không dùng 'in').",
+  "vocab": [
+    {
+      "id": "b03-v01",
+      "w": "elevator",
+      "pos": "n",
+      "ipa": "/ˈel.ə.veɪ.tər/",
+      "vi": "thang máy",
+      "note": "Anh-Mỹ gọi là 'elevator', Anh-Anh gọi là 'lift' (biết cả hai cho quen tai).",
+      "ex": "The elevators are right over there on your left.",
+      "ex_vi": "Thang máy nằm ngay đằng kia bên tay trái của anh ạ."
+    },
+    {
+      "id": "b03-v02",
+      "w": "floor",
+      "pos": "n",
+      "ipa": "/flɔːr/",
+      "vi": "tầng lầu",
+      "note": "Luôn dùng giới từ 'on': 'on the third floor' (ở tầng 3).",
+      "ex": "Our office is on the fifth floor.",
+      "ex_vi": "Văn phòng bên em ở tầng 5 ạ."
+    },
+    {
+      "id": "b03-v03",
+      "w": "restroom",
+      "pos": "n",
+      "ipa": "/ˈrest.ruːm/",
+      "vi": "nhà vệ sinh",
+      "note": "Lịch sự và phổ biến nhất (Anh-Anh hay hỏi 'toilet' hoặc 'washroom').",
+      "ex": "Excuse me, where is the nearest restroom?",
+      "ex_vi": "Xin lỗi, nhà vệ sinh gần nhất ở đâu vậy bạn?"
+    },
+    {
+      "id": "b03-v04",
+      "w": "meeting room",
+      "pos": "n",
+      "ipa": "/ˈmiː.tɪŋ ruːm/",
+      "vi": "phòng họp",
+      "note": "Khách và đối tác ghé tòa nhà Bcons hỏi vị trí phòng họp rất thường xuyên.",
+      "ex": "Meeting Room 3 is right next to the elevator.",
+      "ex_vi": "Phòng họp số 3 nằm ngay cạnh thang máy ạ."
+    },
+    {
+      "id": "b03-v05",
+      "w": "parking",
+      "pos": "n",
+      "ipa": "/ˈpɑːr.kɪŋ/",
+      "vi": "bãi đỗ xe / chỗ gửi xe",
+      "note": "Ví dụ: 'basement parking' (hầm gửi xe), 'parking ticket' (thẻ xe).",
+      "ex": "The parking entrance is right behind the building.",
+      "ex_vi": "Lối xuống bãi gửi xe nằm ngay phía sau tòa nhà ạ."
+    },
+    {
+      "id": "b03-v06",
+      "w": "entrance",
+      "pos": "n",
+      "ipa": "/ˈen.trəns/",
+      "vi": "lối vào / cổng chính",
+      "note": "Trái nghĩa với 'exit' (lối ra).",
+      "ex": "Your Grab driver can pick you up at the main entrance.",
+      "ex_vi": "Tài xế Grab có thể đón chị ngay cổng chính ạ."
+    },
+    {
+      "id": "b03-v07",
+      "w": "straight",
+      "pos": "adv",
+      "ipa": "/streɪt/",
+      "vi": "đi thẳng",
+      "note": "Đi cặp cực hay với 'go straight' hoặc 'straight ahead'.",
+      "ex": "Walk straight down this hall and turn right.",
+      "ex_vi": "Anh đi thẳng dọc hành lang này rồi rẽ phải nhé."
+    },
+    {
+      "id": "b03-v08",
+      "w": "corner",
+      "pos": "n",
+      "ipa": "/ˈkɔːr.nər/",
+      "vi": "góc đường / góc rẽ",
+      "note": "Cụm vàng khi chỉ chỗ gần: 'around the corner' (ngay góc rẽ bên cạnh).",
+      "ex": "There is a nice café on the corner.",
+      "ex_vi": "Có một quán cà phê đẹp ngay ở góc đường ạ."
+    },
+    {
+      "id": "b03-v09",
+      "w": "opposite",
+      "pos": "prep",
+      "ipa": "/ˈɑː.pə.zɪt/",
+      "vi": "đối diện",
+      "note": "Không cần thêm 'to': nói thẳng 'opposite the building' (đối diện tòa nhà).",
+      "ex": "The bank is right opposite our main gate.",
+      "ex_vi": "Ngân hàng nằm ngay đối diện cổng chính bên em ạ."
+    },
+    {
+      "id": "b03-v10",
+      "w": "nearby",
+      "pos": "adv/adj",
+      "ipa": "/ˌnɪrˈbaɪ/",
+      "vi": "ở gần đây",
+      "note": "Từ siêu tiện khi hỏi hoặc giới thiệu quán ăn, ATM, nhà thuốc xung quanh.",
+      "ex": "Is there a good coffee shop nearby?",
+      "ex_vi": "Gần đây có quán cà phê nào ngon không bạn?"
+    },
+    {
+      "id": "b03-v11",
+      "w": "open",
+      "pos": "adj/v",
+      "ipa": "/ˈoʊ.pən/",
+      "vi": "mở cửa",
+      "note": "Dùng như tính từ: 'We are open until 6 PM' (không cần nói 'opened').",
+      "ex": "The convenience store downstairs is open 24 hours.",
+      "ex_vi": "Cửa hàng tiện lợi ở tầng dưới mở cửa 24 giờ ạ."
+    },
+    {
+      "id": "b03-v12",
+      "w": "close",
+      "pos": "v",
+      "ipa": "/kloʊz/",
+      "vi": "đóng cửa",
+      "note": "Khi là động từ đọc /kloʊz/; tính từ 'gần' đọc /kloʊs/ ('very close').",
+      "ex": "What time does the coffee shop close tonight?",
+      "ex_vi": "Tối nay quán cà phê mấy giờ đóng cửa vậy bạn?"
+    }
+  ],
+  "collocations": [
+    {
+      "id": "b03-c01",
+      "phrase": "on the second floor",
+      "gap_sentence": "The meeting room is ___ the second floor.",
+      "answer": "on",
+      "options": ["on", "in", "at", "to"],
+      "pattern": "giới từ chỉ tầng",
+      "vi": "ở tầng hai",
+      "avoid": "Luôn dùng 'ON the ... floor', không dùng 'in the second floor'.",
+      "ex": "Our customer lounge is on the second floor.",
+      "ex_vi": "Phòng tiếp khách bên em nằm ở tầng hai ạ."
+    },
+    {
+      "id": "b03-c02",
+      "phrase": "turn left",
+      "gap_sentence": "Step out of the elevator and ___ left.",
+      "answer": "turn",
+      "options": ["turn", "move", "bend", "walk"],
+      "pattern": "cụm chỉ hướng",
+      "vi": "rẽ trái",
+      "avoid": "Ngắn gọn, dễ hiểu cho mọi vị khách quốc tế.",
+      "ex": "Go down the hall, turn left, and you'll see the restroom sign.",
+      "ex_vi": "Chị đi dọc hành lang rồi rẽ trái là thấy biển nhà vệ sinh ngay ạ."
+    },
+    {
+      "id": "b03-c03",
+      "phrase": "turn right",
+      "gap_sentence": "Walk past the lobby desk and ___ right at the corner.",
+      "answer": "turn",
+      "options": ["turn", "twist", "go", "take"],
+      "pattern": "cụm chỉ hướng",
+      "vi": "rẽ phải",
+      "avoid": "Dùng kèm 'at the corner' hoặc 'at the traffic light' cho rõ mốc.",
+      "ex": "When you leave the main entrance, turn right for the ATM.",
+      "ex_vi": "Ra khỏi cổng chính rồi rẽ phải là tới cây ATM ạ."
+    },
+    {
+      "id": "b03-c04",
+      "phrase": "go straight ahead",
+      "gap_sentence": "Just ___ straight ahead for two minutes and you can't miss it.",
+      "answer": "go",
+      "options": ["go", "run", "look", "face"],
+      "pattern": "cụm chỉ đường",
+      "vi": "đi thẳng về phía trước",
+      "avoid": "Tự nhiên và rõ hơn 'walk direct'.",
+      "ex": "Go straight ahead past the café; the elevators are on your right.",
+      "ex_vi": "Anh đi thẳng qua quán cà phê, thang máy nằm bên tay phải ạ."
+    },
+    {
+      "id": "b03-c05",
+      "phrase": "around the corner",
+      "gap_sentence": "There is a great coffee shop just ___ the corner.",
+      "answer": "around",
+      "options": ["around", "behind", "next", "under"],
+      "pattern": "cụm chỉ vị trí gần",
+      "vi": "ngay góc rẽ bên cạnh",
+      "avoid": "Rất hay dùng cho địa điểm đi bộ 1-2 phút là tới.",
+      "ex": "A pharmacy is right around the corner on your left.",
+      "ex_vi": "Nhà thuốc nằm ngay góc rẽ bên tay trái ạ."
+    },
+    {
+      "id": "b03-c06",
+      "phrase": "across the street",
+      "gap_sentence": "The convenience store is right ___ the street from Bcons.",
+      "answer": "across",
+      "options": ["across", "over", "front", "through"],
+      "pattern": "cụm chỉ vị trí đối diện",
+      "vi": "ngay bên kia đường",
+      "avoid": "Luôn có 'the': 'across the street', tránh nói thiếu 'across street'.",
+      "ex": "There is a popular banh mi shop right across the street.",
+      "ex_vi": "Ngay bên kia đường có tiệm bánh mì rất ngon ạ."
+    },
+    {
+      "id": "b03-c07",
+      "phrase": "within walking distance",
+      "gap_sentence": "Several lunch spots are ___ walking distance from here.",
+      "answer": "within",
+      "options": ["within", "inside", "near", "by"],
+      "pattern": "cụm khoảng cách",
+      "vi": "trong khoảng cách đi bộ được",
+      "avoid": "Tự nhiên hơn hẳn câu 'can walk by foot'.",
+      "ex": "The supermarket is within walking distance, about five minutes away.",
+      "ex_vi": "Siêu thị đi bộ tới được ạ, cách đây khoảng 5 phút thôi."
+    },
+    {
+      "id": "b03-c08",
+      "phrase": "open from ... to ...",
+      "gap_sentence": "Our front desk is ___ from 7:30 AM to 6 PM.",
+      "answer": "open",
+      "options": ["open", "opened", "opening", "start"],
+      "pattern": "cụm báo khung giờ",
+      "vi": "mở cửa từ ... đến ...",
+      "avoid": "Dùng tính từ 'is open', không cần chia 'is opened'.",
+      "ex": "The café downstairs is open from 7 AM to 9 PM daily.",
+      "ex_vi": "Quán cà phê tầng dưới mở cửa từ 7 giờ sáng đến 9 giờ tối mỗi ngày ạ."
+    },
+    {
+      "id": "b03-c09",
+      "phrase": "connect to the Wi-Fi",
+      "gap_sentence": "You can ___ to the Wi-Fi using the name BconsGuest.",
+      "answer": "connect",
+      "options": ["connect", "enter", "join", "open"],
+      "pattern": "động từ + giới từ",
+      "vi": "kết nối Wi-Fi",
+      "avoid": "Đi với giới từ 'to' ('connect to the Wi-Fi').",
+      "ex": "Let me know if you have trouble connecting to the Wi-Fi.",
+      "ex_vi": "Nếu chị gặp trục trặc khi vào Wi-Fi thì cứ báo em nhé."
+    },
+    {
+      "id": "b03-c10",
+      "phrase": "take a Grab",
+      "gap_sentence": "It's super easy to ___ a Grab right from the main entrance.",
+      "answer": "take",
+      "options": ["take", "drive", "ride", "make"],
+      "pattern": "động từ + phương tiện",
+      "vi": "đi xe Grab / đặt Grab",
+      "avoid": "Người nước ngoài sống hay công tác tại Việt Nam hiểu 'Grab' ngay lập tức.",
+      "ex": "You can take a Grab to the city center in about twenty minutes.",
+      "ex_vi": "Anh đặt Grab vào trung tâm mất khoảng 20 phút ạ."
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "b03-d1",
+      "img": "u04-d1.webp",
+      "tag": "Cơ bản · A2",
+      "title": "Chỉ thang máy, phòng họp, Wi-Fi và quán cà phê gần Bcons",
+      "context": "Khách đến sớm hơn giờ hẹn ở Bcons, hỏi đường ra nhà vệ sinh, phòng họp tầng 3, mật khẩu Wi-Fi và quán cà phê, cửa hàng tiện lợi gần đó.",
+      "accent_note": "Lễ tân giọng Mỹ · Khách giọng Anh",
+      "voices": {
+        "R": "en-US-JennyNeural",
+        "G": "en-GB-SoniaNeural"
+      },
+      "rate": "-8%",
+      "focus_terms": ["restroom", "elevator", "turn left", "connect to the Wi-Fi", "around the corner", "across the street"],
+      "lines": [
+        {"sp": "G", "en": "Excuse me! I have a quick question. Where is the restroom here?", "vi": "Xin lỗi! Cho tôi hỏi nhanh chút. Nhà vệ sinh ở đây chỗ nào nhỉ?"},
+        {"sp": "R", "en": "Sure! Walk straight past the elevator, then turn left. The restroom is right at the end of the hall.", "vi": "Dạ được ạ! Chị đi thẳng qua thang máy rồi rẽ trái. Nhà vệ sinh ở ngay cuối hành lang ạ."},
+        {"sp": "G", "en": "Past the elevator and turn left, got it! And which floor is Meeting Room 3 on?", "vi": "Qua thang máy rồi rẽ trái, tôi nhớ rồi! Thế phòng họp số 3 ở tầng mấy vậy bạn?"},
+        {"sp": "R", "en": "Meeting Room 3 is on the third floor. Just take the elevator up, turn left, and it's the second door on your right.", "vi": "Phòng họp số 3 ở tầng 3 ạ. Chị đi thang máy lên, rẽ trái, là cửa thứ hai bên tay phải."},
+        {"sp": "G", "en": "Super easy to follow! By the way, how do I connect to the Wi-Fi here?", "vi": "Dễ tìm quá! À nhân tiện, ở đây kết nối Wi-Fi thế nào nhỉ?"},
+        {"sp": "R", "en": "To connect to the Wi-Fi, just pick BconsGuest. The password is bcons2026, all lowercase.", "vi": "Để kết nối Wi-Fi chị chọn mạng BconsGuest ạ. Mật khẩu là bcons2026, viết thường hết nhé."},
+        {"sp": "G", "en": "Great, I'm online now! Since I'm twenty minutes early, is there a coffee shop nearby?", "vi": "Tuyệt, tôi vào mạng được rồi! Vì tôi tới sớm 20 phút, quanh đây có quán cà phê nào gần không?"},
+        {"sp": "R", "en": "Yes! There's a really nice café just around the corner on your right, about two minutes on foot.", "vi": "Dạ có ạ! Có quán cà phê dễ thương lắm ngay góc rẽ bên tay phải, đi bộ tầm 2 phút thôi."},
+        {"sp": "G", "en": "Nice! What about a convenience store or an ATM?", "vi": "Hay quá! Thế còn cửa hàng tiện lợi hay cây ATM thì sao?"},
+        {"sp": "R", "en": "There's a 24-hour convenience store right across the street from our main entrance, and an ATM is around the corner next to the café.", "vi": "Cửa hàng tiện lợi 24 giờ nằm ngay bên kia đường đối diện cổng chính ạ, còn cây ATM thì ngay góc rẽ cạnh quán cà phê luôn."},
+        {"sp": "G", "en": "Coffee around the corner, convenience store across the street, and restroom down the hall. You're so helpful!", "vi": "Cà phê ngay góc rẽ, cửa hàng tiện lợi bên kia đường, còn nhà vệ sinh cuối hành lang. Bạn nhiệt tình quá!"},
+        {"sp": "R", "en": "Happy to help! Take your time and let me know if you need anything else.", "vi": "Rất vui được giúp chị ạ! Chị cứ thong thả, cần thêm gì cứ báo em nhé."}
+      ],
+      "quiz": []
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "b03-r1",
+      "situation": "Khách vừa vào sảnh Bcons và hỏi nhà vệ sinh nằm ở đâu.",
+      "guest_voice": "en-GB-SoniaNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "Excuse me, could you tell me where the restroom is?",
+      "guest_vi": "Xin lỗi, bạn chỉ giúp tôi nhà vệ sinh ở đâu với?",
+      "avoid_en": "Go there, left, see door.",
+      "avoid_why": "Quá cụt và thiếu mốc cụ thể như thang máy hay hành lang.",
+      "model_en": "Sure! Go straight past the elevators, then turn left. It's at the end of the hall.",
+      "model_vi": "Dạ được ạ! Chị đi thẳng qua thang máy rồi rẽ trái. Ở ngay cuối hành lang ạ.",
+      "choices": [
+        {"en": "Go straight, left, finish.", "ok": false, "why": "Câu chắp vá, người nghe dễ lúng túng."},
+        {"en": "Sure! Go straight past the elevators, then turn left. It's at the end of the hall.", "ok": true, "why": "Ngắn gọn theo đúng 3 bước dễ hình dung."},
+        {"en": "Look for the sign yourself over there.", "ok": false, "why": "Thiếu nhiệt tình khi chỉ cần mất 3 giây để chỉ đường."}
+      ]
+    },
+    {
+      "id": "b03-r2",
+      "situation": "Khách hỏi lối lên phòng họp số 3 ở tầng 3.",
+      "guest_voice": "en-US-BrianNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "Hi, how do I get to Meeting Room 3?",
+      "guest_vi": "Chào bạn, lên phòng họp số 3 đi lối nào nhỉ?",
+      "avoid_en": "It is in floor 3, go up lift.",
+      "avoid_why": "Dùng sai giới từ 'in floor 3' (đúng phải là 'on the third floor').",
+      "model_en": "It's on the third floor. Take the elevator up, turn left, and it's on your right.",
+      "model_vi": "Phòng ở tầng 3 ạ. Anh đi thang máy lên, rẽ trái, rồi nhìn bên tay phải nhé.",
+      "choices": [
+        {"en": "Go in floor 3 and find room 3.", "ok": false, "why": "Sai giới từ tầng và không chỉ hướng rẽ sau khi ra thang máy."},
+        {"en": "It's on the third floor. Take the elevator up, turn left, and it's on your right.", "ok": true, "why": "Đúng chuẩn 'on the third floor', rõ lối đi từng bước."},
+        {"en": "Upstairs somewhere, I'm not sure.", "ok": false, "why": "Không giúp được khách tìm phòng."}
+      ]
+    },
+    {
+      "id": "b03-r3",
+      "situation": "Khách ngồi chờ ở sảnh và hỏi cách vào Wi-Fi miễn phí của Bcons.",
+      "guest_voice": "en-AU-NatashaNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "Hi, do you have free Wi-Fi here? What's the password?",
+      "guest_vi": "Chào bạn, ở đây có Wi-Fi miễn phí không? Mật khẩu là gì vậy?",
+      "avoid_en": "Wi-Fi BconsGuest, password bcons2026.",
+      "avoid_why": "Hơi cụt; thêm một động từ ngắn sẽ nghe thân thiện hơn hẳn.",
+      "model_en": "Yes! Connect to the Wi-Fi called BconsGuest. The password is bcons2026, all lowercase.",
+      "model_vi": "Dạ có ạ! Chị kết nối Wi-Fi tên BconsGuest nhé. Mật khẩu là bcons2026, viết thường hết.",
+      "choices": [
+        {"en": "Use BconsGuest, bcons2026.", "ok": false, "why": "Hơi cộc và chưa nói rõ viết thường hay viết hoa."},
+        {"en": "Yes! Connect to the Wi-Fi called BconsGuest. The password is bcons2026, all lowercase.", "ok": true, "why": "Đủ tên mạng, mật khẩu, ghi chú chữ thường và rất tự nhiên."},
+        {"en": "Maybe Wi-Fi is slow today, use your 4G.", "ok": false, "why": "Chưa đưa mật khẩu đã bảo khách tự dùng 4G."}
+      ]
+    },
+    {
+      "id": "b03-r4",
+      "situation": "Khách hỏi gần Bcons có quán cà phê hay cửa hàng tiện lợi nào đi bộ ra được không.",
+      "guest_voice": "en-GB-RyanNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "Is there a coffee shop or convenience store close by?",
+      "guest_vi": "Gần đây có quán cà phê hay cửa hàng tiện lợi nào không bạn?",
+      "avoid_en": "Yes, very near, walk outside and see.",
+      "avoid_why": "Không chỉ rõ bên trái, bên phải hay bên kia đường.",
+      "model_en": "Yes, there's a café around the corner to your right, and a store across the street.",
+      "model_vi": "Dạ có, có quán cà phê ngay góc phải, còn cửa hàng tiện lợi ngay bên kia đường ạ.",
+      "choices": [
+        {"en": "Yes, go out and look around.", "ok": false, "why": "Quá mơ hồ, không có hướng đi cụ thể."},
+        {"en": "Yes, there's a café around the corner to your right, and a store across the street.", "ok": true, "why": "Dùng gọn 2 cụm vàng 'around the corner' và 'across the street'."},
+        {"en": "I don't go there so I don't know.", "ok": false, "why": "Nên nắm sẵn 2-3 địa điểm cơ bản quanh tòa nhà để chỉ khách."}
+      ]
+    }
+  ]
+}

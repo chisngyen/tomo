@@ -15,13 +15,13 @@ AUDIO_DIR = ROOT / "docs" / "audio"
 IMG_DIR = ROOT / "docs" / "img"
 OUT_PATH = ROOT / "docs" / "data" / "content.json"
 
-# Gói mở đầu: Trọn 1 vòng khách ở (4 ca + 4 bài nghe A2).
-# Các ca còn lại (u03, u04, u06, u07) và bài B1 (-d2) vẫn lưu nguyên trong data/units/, thêm vào đây khi cần mở rộng.
-ACTIVE_UNITS = ["u01", "u02", "u05", "u08"]
-ACTIVE_DIALOGUES = {"u01-d1", "u02-d1", "u05-d1", "u08-d1"}
+# Gói mở đầu: 4 chủ đề giao tiếp cơ bản hằng ngày gắn với quầy lễ tân Bcons (không thuần khách sạn).
+# Kho 8 ca khách sạn (u01..u08) và bài B1 (-d2) vẫn lưu nguyên trong data/units/, thêm vào đây khi cần mở rộng.
+ACTIVE_UNITS = ["b01", "b02", "b03", "b04"]
+ACTIVE_DIALOGUES = {"b01-d1", "b02-d1", "b03-d1", "b04-d1"}
 
 ROUNDS = [
-    {"id": 1, "name": "Đợt 1", "title": "Trọn 1 vòng khách ở", "level": "A2", "ids": ["u01-d1", "u02-d1", "u05-d1", "u08-d1"]},
+    {"id": 1, "name": "Đợt 1", "title": "Giao tiếp cơ bản ở Bcons", "level": "A2", "ids": ["b01-d1", "b02-d1", "b03-d1", "b04-d1"]},
 ]
 ROUND_BY_ID = {did: r["id"] for r in ROUNDS for did in r["ids"]}
 
@@ -108,7 +108,8 @@ def main() -> int:
                 errors.append(f"Duplicate id: {did}")
             seen_ids.add(did)
             d["audio"] = check_audio(f"dialogues/{did}.mp3", errors)
-            d["img"] = check_img(f"{did}.webp", errors)
+            img_rel = d.get("img") or f"{did}.webp"
+            d["img"] = check_img(img_rel, errors)
             d["round"] = ROUND_BY_ID.get(did, 1)
             t_info = timings.get(did)
             if not t_info:
@@ -127,7 +128,7 @@ def main() -> int:
                     errors.append(f"{did}.quiz[{qi}]: line_idx out of range")
             totals["dialogues"] += 1
 
-        u["thumb"] = f"img/{u['id']}-d1.webp"
+        u["thumb"] = u["dialogues"][0]["img"] if u["dialogues"] else f"img/{u['id']}-d1.webp"
 
         for r in u["roleplays"]:
             if r["id"] in seen_ids:
@@ -157,7 +158,7 @@ def main() -> int:
         "version": 2,
         "meta": {
             "app_name": "Lobi",
-            "tagline": "Tiếng Anh lễ tân Bcons",
+            "tagline": "Giao tiếp tiếng Anh Bcons",
             "units_count": len(units),
             **totals,
         },

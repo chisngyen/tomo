@@ -23,9 +23,10 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def start_server() -> tuple[socketserver.TCPServer, int]:
+def start_server() -> tuple[http.server.ThreadingHTTPServer, int]:
     handler = functools.partial(QuietHandler, directory=str(DOCS))
-    httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    httpd.daemon_threads = True
     port = httpd.server_address[1]
     thread = threading.Thread(target=httpd.serve_forever, daemon=True)
     thread.start()
@@ -87,7 +88,7 @@ def main() -> int:
             )
 
             # 1. Từ vựng -> verify exact 3 nav tabs + 4 core unit tabs (single clean row)
-            page.goto(base_url, wait_until="networkidle")
+            page.goto(base_url, wait_until="load")
             page.wait_for_selector(".ak-stage")
             nav_count = page.locator(".ng-nav .ng-ntab").count()
             assert nav_count == 3, f"Expected 3 nav tabs, got {nav_count}"
@@ -100,7 +101,7 @@ def main() -> int:
             assert_images_loaded(page, "desktop-vocab")
             page.screenshot(path=str(SHOTS / "desktop-01-vocab.png"))
             page.click('[data-v-grade="1"]')
-            page.locator('.rt-head [data-toggle-set-done="u01"]').click()
+            page.locator('.rt-head [data-toggle-set-done="b01"]').click()
 
             # 2. Collocation + Điền từ
             page.click('[data-voc-kind="colloc"]')
@@ -178,8 +179,9 @@ def main() -> int:
                 else None,
             )
 
-            mpage.goto(base_url, wait_until="networkidle")
+            mpage.goto(base_url, wait_until="load")
             mpage.wait_for_selector(".bottom-nav")
+            mpage.wait_for_selector(".ak-stage")
             assert mpage.locator(".bottom-nav .bnav-btn").count() == 3, "Expected 3 mobile bottom tabs"
             mpage.click("[data-v-flip]")
             mpage.wait_for_selector(".ak-ans")

@@ -4,6 +4,10 @@
   const AudioCtl = window.FDAudio;
 
   const TAB_NAME = {
+    b01: "Chào hỏi",
+    b02: "Điện thoại",
+    b03: "Chỉ đường",
+    b04: "Hỗ trợ",
     u01: "Đặt phòng",
     u02: "Nhận phòng",
     u03: "Đánh vần",
@@ -21,7 +25,7 @@
   const S = {
     // Từ vựng (giống roots.js + anki.js)
     vocKind: "word",      // mix | word | colloc | custom
-    vocSel: "u01",        // u01..u08
+    vocSel: "b01",        // b01..b04 (hoặc u01..u08)
     vocWay: "flip",       // flip | type
     vocAllMode: false,
     vocPane: "list",      // list | quiz | nato
@@ -38,7 +42,7 @@
 
     // Luyện nghe (giống nghe.js: 4 bài / đợt, mặc định ẩn dịch cho thoáng)
     listenRound: 1,       // 1..4
-    listenId: "u01-d1",
+    listenId: "b01-d1",
     listenPane: "lines",  // lines | quiz
     listenHide: false,
     listenVi: false,
@@ -47,8 +51,8 @@
     listenQuizPicked: {},
     dState: { time: 0, duration: 0, paused: true, index: -1, loopIndex: -1 },
 
-    // Luyện nói (phản xạ quầy)
-    speakUnit: "u01",
+    // Luyện nói (phản xạ giao tiếp)
+    speakUnit: "b01",
     speakIdx: 0,
     speakMode: "self",    // self | choice
     speakHideGuest: false,
@@ -274,7 +278,7 @@
     }
     const custom = cardsForSet("custom", "custom");
     if (custom.length) {
-      sets.push({ key: "custom:my", kind: "custom", kindShort: "Tự thêm", unitId: "custom", name: "Từ ngoài quầy", cards: custom });
+      sets.push({ key: "custom:my", kind: "custom", kindShort: "Tự thêm", unitId: "custom", name: "Từ tự thêm", cards: custom });
     }
     return sets;
   }
@@ -476,7 +480,7 @@
       const emptyMsg = S.vocKind === "mix"
         ? (learnedMixSets().length ? "Hôm nay đã ôn hết thẻ đến hạn" : "Chưa có bộ nào được đánh dấu đã học")
         : S.vocKind === "custom"
-          ? "Chưa có từ ngoài quầy nào"
+          ? "Chưa có từ tự thêm nào"
           : "Xong lượt ôn bộ này";
       const subMsg = S.vocKind === "mix" && !learnedMixSets().length
         ? "Mở một bộ bên Từ cốt lõi hoặc Collocation rồi bấm vòng tròn đã học, hệ thống sẽ tự gom vào đây."
@@ -680,8 +684,8 @@
         <div class="rt-card ${S.vocHideMean && S.vocWay === "flip" ? "is-masked" : ""}">
           <div class="rt-head">
             <div class="rt-title">
-              <span class="rt-g">Từ ngoài quầy</span>
-              <span class="rt-m">tự thêm khi gặp lúc đi làm</span>
+              <span class="rt-g">Từ tự thêm</span>
+              <span class="rt-m">lưu lại các câu gặp hằng ngày</span>
             </div>
           </div>
           <form id="custom-word-form" class="form-grid">
@@ -738,7 +742,7 @@
     const isDone = !!Store.getUnitSteps(u.id)[stepKey];
     const cards = cardsForSet(S.vocKind, u.id);
     const hasQuiz = S.vocKind === "colloc";
-    const hasNato = S.vocKind === "word" && u.id === "u03";
+    const hasNato = S.vocKind === "word" && (u.id === "b02" || u.id === "u03");
     const hasBar = hasQuiz || hasNato;
     const activePane = hasQuiz ? (S.vocPane === "quiz" ? "quiz" : "list")
       : hasNato ? (S.vocPane === "nato" ? "nato" : "list")
@@ -1119,7 +1123,7 @@
           <div class="rt-head">
             <div class="rt-title">
               <span class="rt-g">${esc(u.title)}</span>
-              <span class="rt-m">4 tình huống tại quầy</span>
+              <span class="rt-m">4 tình huống giao tiếp</span>
             </div>
             ${ringHtml(unitDone, `data-sp-unit-done="${esc(u.id)}"`, true)}
           </div>
@@ -1390,7 +1394,7 @@
     if (selEl) {
       S.vocSel = selEl.dataset.vocSel;
       S.vocAllMode = false;
-      if (S.vocPane === "nato" && S.vocSel !== "u03") S.vocPane = "list";
+      if (S.vocPane === "nato" && S.vocSel !== "b02" && S.vocSel !== "u03") S.vocPane = "list";
       Store.setActiveUnit(S.vocSel);
       buildVocabQueue();
       if (S.vocKind === "colloc" && S.vocPane === "quiz") buildQuizQueue();
@@ -1526,7 +1530,7 @@
     if (mixOpen) {
       e.stopPropagation();
       S.vocKind = mixOpen.dataset.mixOpenKind;
-      if (mixOpen.dataset.mixOpenU.startsWith("u")) S.vocSel = mixOpen.dataset.mixOpenU;
+      if (mixOpen.dataset.mixOpenU !== "custom") S.vocSel = mixOpen.dataset.mixOpenU;
       S.vocAllMode = false;
       S.vocPane = "list";
       buildVocabQueue();
@@ -1832,7 +1836,7 @@
       return;
     }
 
-    const saved = Store.get().activeUnit || "u01";
+    const saved = Store.get().activeUnit || "b01";
     S.vocSel = getUnit(saved).id;
     S.speakUnit = S.vocSel;
     S.vocKind = learnedMixSets().length ? "mix" : "word";

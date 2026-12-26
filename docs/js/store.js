@@ -34,7 +34,7 @@ window.FDStore = (() => {
       v: 1,
       theme: "light",
       speed: 1,
-      activeUnit: "u01",
+      activeUnit: "b01",
       srs: {},          // id -> { ivl, due, lapses, reps, seen }
       off: {},          // id -> true (unchecked / skipped from review, like bo_on in Obsidian)
       steps: {},        // unitId -> { vocab, colloc, listen, roleplay }

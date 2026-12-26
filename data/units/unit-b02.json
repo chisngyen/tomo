@@ -1,0 +1,356 @@
+{
+  "id": "b02",
+  "number": 2,
+  "code": "Bài 02",
+  "title": "Nghe tên, số và điện thoại",
+  "subtitle": "Names, Numbers & Calls",
+  "level": "A2",
+  "estimated_min": 15,
+  "goal": "Nhờ người nói chậm lại hoặc nhắc lại lịch sự, xin đánh vần tên và email, đọc lại số điện thoại cho chuẩn và ghi lời nhắn qua điện thoại.",
+  "tip": "Nghe không kịp là chuyện cực bình thường! Chỉ cần nói 'Sorry, I didn't catch that. Could you speak a bit slower?' là người nước ngoài sẽ rất vui lòng nói chậm lại ngay.",
+  "vocab": [
+    {
+      "id": "b02-v01",
+      "w": "repeat",
+      "pos": "v",
+      "ipa": "/rɪˈpiːt/",
+      "vi": "nhắc lại / nói lại",
+      "note": "Dùng kèm 'Could you repeat that, please?' thay vì nói cụt 'Say again'.",
+      "ex": "Sorry, could you repeat your phone number, please?",
+      "ex_vi": "Xin lỗi, anh nhắc lại số điện thoại giúp em được không ạ?"
+    },
+    {
+      "id": "b02-v02",
+      "w": "spell",
+      "pos": "v",
+      "ipa": "/spel/",
+      "vi": "đánh vần",
+      "note": "Rất hay dùng với tên riêng và địa chỉ email qua điện thoại.",
+      "ex": "Could you spell your last name for me?",
+      "ex_vi": "Anh vui lòng đánh vần họ của mình giúp em được không ạ?"
+    },
+    {
+      "id": "b02-v03",
+      "w": "last name",
+      "pos": "n",
+      "ipa": "/læst neɪm/",
+      "vi": "họ (tên gia đình)",
+      "note": "Quen thuộc và dễ nói hơn 'surname'; người Anh hay dùng 'surname'.",
+      "ex": "Let me write down your first and last name.",
+      "ex_vi": "Để em ghi lại cả tên và họ của anh nhé."
+    },
+    {
+      "id": "b02-v04",
+      "w": "phone number",
+      "pos": "n",
+      "ipa": "/foʊn ˈnʌm.bər/",
+      "vi": "số điện thoại",
+      "note": "Khi đọc số điện thoại, số 0 hay được đọc là 'oh' hoặc 'zero'.",
+      "ex": "What is the best phone number to reach you?",
+      "ex_vi": "Số điện thoại nào tiện liên hệ nhất với anh ạ?"
+    },
+    {
+      "id": "b02-v05",
+      "w": "email",
+      "pos": "n/v",
+      "ipa": "/ˈiː.meɪl/",
+      "vi": "thư điện tử / gửi email",
+      "note": "Ký hiệu '@' đọc là 'at', dấu '.' đọc là 'dot'.",
+      "ex": "I will send the details to your email today.",
+      "ex_vi": "Hôm nay em sẽ gửi chi tiết vào email của chị ạ."
+    },
+    {
+      "id": "b02-v06",
+      "w": "message",
+      "pos": "n",
+      "ipa": "/ˈmes.ɪdʒ/",
+      "vi": "lời nhắn / tin nhắn",
+      "note": "Khách dùng 'leave a message' (để lại lời nhắn), mình dùng 'take a message' (ghi lời nhắn).",
+      "ex": "I'll pass your message to Mr. Huy right after his meeting.",
+      "ex_vi": "Em sẽ chuyển lời nhắn cho anh Huy ngay sau khi anh ấy họp xong ạ."
+    },
+    {
+      "id": "b02-v07",
+      "w": "hold",
+      "pos": "v",
+      "ipa": "/hoʊld/",
+      "vi": "giữ máy / chờ trên dây",
+      "note": "Hay dùng qua điện thoại: 'Please hold for a second' hoặc 'hold the line'.",
+      "ex": "Thanks for holding! I found your information.",
+      "ex_vi": "Cảm ơn anh đã chờ máy! Em thấy thông tin của anh rồi ạ."
+    },
+    {
+      "id": "b02-v08",
+      "w": "connect",
+      "pos": "v",
+      "ipa": "/kəˈnekt/",
+      "vi": "nối máy / kết nối",
+      "note": "Dùng khi chuyển cuộc gọi hoặc kết nối người nói với bộ phận cần gặp.",
+      "ex": "Hold on, let me connect you to our office.",
+      "ex_vi": "Anh giữ máy nhé, để em nối máy sang văn phòng ạ."
+    },
+    {
+      "id": "b02-v09",
+      "w": "date",
+      "pos": "n",
+      "ipa": "/deɪt/",
+      "vi": "ngày tháng",
+      "note": "Khi hẹn lịch, luôn nhắc cả thứ và ngày cho đỡ nhầm (ví dụ: Tuesday, May 14th).",
+      "ex": "Let's confirm the date and time for next week.",
+      "ex_vi": "Mình chốt lại ngày giờ cho tuần sau nhé ạ."
+    },
+    {
+      "id": "b02-v10",
+      "w": "correct",
+      "pos": "adj",
+      "ipa": "/kəˈrekt/",
+      "vi": "đúng / chính xác",
+      "note": "Rất gọn khi đọc lại thông tin rồi hỏi cuối câu: 'Is that correct?'.",
+      "ex": "That's 0908-514-220. Is that correct?",
+      "ex_vi": "Số là 0908-514-220. Đúng chưa anh ạ?"
+    },
+    {
+      "id": "b02-v11",
+      "w": "clear",
+      "pos": "adj",
+      "ipa": "/klɪr/",
+      "vi": "rõ ràng",
+      "note": "Dùng khi đường dây điện thoại rè ('the line isn't very clear') hoặc khi đã hiểu rõ.",
+      "ex": "Sorry, the line isn't very clear right now.",
+      "ex_vi": "Xin lỗi, hiện đường dây nghe hơi không rõ ạ."
+    },
+    {
+      "id": "b02-v12",
+      "w": "busy",
+      "pos": "adj",
+      "ipa": "/ˈbɪz.i/",
+      "vi": "bận rộn",
+      "note": "Từ cơ bản cực hay dùng khi báo ai đó đang bận họp hoặc máy đang bận.",
+      "ex": "I'm sorry, Mr. Huy is busy in a meeting right now.",
+      "ex_vi": "Em xin lỗi, hiện anh Huy đang bận họp ạ."
+    }
+  ],
+  "collocations": [
+    {
+      "id": "b02-c01",
+      "phrase": "didn't catch that",
+      "gap_sentence": "Sorry, I ___ catch that. Could you say it again?",
+      "answer": "didn't",
+      "options": ["didn't", "don't", "wasn't", "can't"],
+      "pattern": "cụm nghe không kịp",
+      "vi": "chưa nghe kịp câu vừa rồi",
+      "avoid": "Tự nhiên và nhẹ nhàng hơn hẳn 'I don't understand!'.",
+      "ex": "I'm sorry, I didn't catch your last name.",
+      "ex_vi": "Em xin lỗi, em chưa nghe kịp họ của anh ạ."
+    },
+    {
+      "id": "b02-c02",
+      "phrase": "speak a bit slower",
+      "gap_sentence": "Could you ___ a bit slower, please? I want to write it down.",
+      "answer": "speak",
+      "options": ["speak", "say", "tell", "listen"],
+      "pattern": "cụm nhờ nói chậm",
+      "vi": "nói chậm lại một chút",
+      "avoid": "Tránh nói 'You speak too fast!' vì nghe như trách người gọi.",
+      "ex": "Excuse me, could you speak a bit slower so I get the number right?",
+      "ex_vi": "Xin lỗi, anh nói chậm lại một chút để em ghi đúng số nhé ạ?"
+    },
+    {
+      "id": "b02-c03",
+      "phrase": "spell your name",
+      "gap_sentence": "Could you please ___ your name for me?",
+      "answer": "spell",
+      "options": ["spell", "read", "call", "say"],
+      "pattern": "động từ + danh từ",
+      "vi": "đánh vần tên của bạn",
+      "avoid": "Không nói 'read each letter of your name'.",
+      "ex": "Sorry, how do you spell your name?",
+      "ex_vi": "Xin lỗi, tên của anh đánh vần thế nào ạ?"
+    },
+    {
+      "id": "b02-c04",
+      "phrase": "hold the line",
+      "gap_sentence": "Please ___ the line for a second while I check.",
+      "answer": "hold",
+      "options": ["hold", "keep", "stay", "wait"],
+      "pattern": "cụm điện thoại cơ bản",
+      "vi": "giữ máy một chút",
+      "avoid": "Hoặc dùng 'put you on hold for a moment', tránh nói 'Wait on the phone'.",
+      "ex": "Could you hold the line? I'll check if she is at her desk.",
+      "ex_vi": "Chị giữ máy giúp em một lát nhé? Em xem chị ấy có ở bàn không."
+    },
+    {
+      "id": "b02-c05",
+      "phrase": "leave a message",
+      "gap_sentence": "He isn't at his desk right now. Would you like to ___ a message?",
+      "answer": "leave",
+      "options": ["leave", "put", "send", "drop"],
+      "pattern": "động từ + danh từ",
+      "vi": "để lại lời nhắn",
+      "avoid": "Người gọi dùng 'leave a message', lễ tân ghi lại dùng 'take a message'.",
+      "ex": "Yes, I'd like to leave a quick message for Mr. Huy.",
+      "ex_vi": "Ừ, tôi muốn để lại một lời nhắn ngắn cho anh Huy."
+    },
+    {
+      "id": "b02-c06",
+      "phrase": "take a message",
+      "gap_sentence": "Sure, I can ___ a message and give it to him right away.",
+      "answer": "take",
+      "options": ["take", "bring", "catch", "hold"],
+      "pattern": "động từ + danh từ",
+      "vi": "ghi lại lời nhắn giúp",
+      "avoid": "Không dùng 'receive a message' khi đang trực điện thoại ghi lại lời nhắn.",
+      "ex": "May I take a message and your phone number?",
+      "ex_vi": "Em ghi lại lời nhắn và số điện thoại của anh nhé?"
+    },
+    {
+      "id": "b02-c07",
+      "phrase": "call someone back",
+      "gap_sentence": "I will ask Mr. Huy to ___ you back this afternoon.",
+      "answer": "call",
+      "options": ["call", "ring", "talk", "answer"],
+      "pattern": "cụm động từ",
+      "vi": "gọi lại cho ai đó",
+      "avoid": "Đặt người nhận ở giữa: 'call you back', không nói 'call back you'.",
+      "ex": "When is a good time for him to call you back?",
+      "ex_vi": "Khoảng mấy giờ anh ấy gọi lại thì tiện cho anh ạ?"
+    },
+    {
+      "id": "b02-c08",
+      "phrase": "double-check",
+      "gap_sentence": "Let me ___ the number so I don't make a mistake.",
+      "answer": "double-check",
+      "options": ["double-check", "two-check", "again-check", "more-check"],
+      "pattern": "động từ ghép",
+      "vi": "kiểm tra lại lần nữa cho chắc",
+      "avoid": "Không bao giờ nói 'check two times'.",
+      "ex": "Let me double-check your email address before we hang up.",
+      "ex_vi": "Để em kiểm tra lại địa chỉ email của anh trước khi cúp máy nhé."
+    },
+    {
+      "id": "b02-c09",
+      "phrase": "send an email",
+      "gap_sentence": "I can ___ an email with the meeting link right now.",
+      "answer": "send",
+      "options": ["send", "give", "bring", "push"],
+      "pattern": "động từ + danh từ",
+      "vi": "gửi email",
+      "avoid": "Đơn giản, rõ ràng, dùng hằng ngày cả trong và ngoài văn phòng.",
+      "ex": "Could you send an email to confirm tomorrow's time?",
+      "ex_vi": "Anh gửi email xác nhận giờ hẹn ngày mai giúp em được không ạ?"
+    },
+    {
+      "id": "b02-c10",
+      "phrase": "get back to someone",
+      "gap_sentence": "Let me ask the team and ___ back to you before 3 PM.",
+      "answer": "get",
+      "options": ["get", "go", "come", "return"],
+      "pattern": "cụm động từ",
+      "vi": "phản hồi lại cho ai đó",
+      "avoid": "Dùng được cho cả gọi lại lẫn nhắn tin/email lại, rất tự nhiên.",
+      "ex": "I'll check right away and get back to you in ten minutes.",
+      "ex_vi": "Em kiểm tra ngay và báo lại anh trong vòng 10 phút nhé."
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "b02-d1",
+      "img": "u01-d1.webp",
+      "tag": "Cơ bản · A2",
+      "title": "Nghe điện thoại, xin nói chậm và ghi lời nhắn",
+      "context": "Khách gọi tới Bcons tìm anh Huy và nói hơi nhanh; luyện cách xin nói chậm, đánh vần tên, đọc lại số điện thoại, email và ghi lời nhắn gọi lại.",
+      "accent_note": "Lễ tân giọng Mỹ · Khách giọng Úc",
+      "voices": {
+        "R": "en-US-JennyNeural",
+        "G": "en-AU-WilliamNeural"
+      },
+      "rate": "-8%",
+      "focus_terms": ["speak a bit slower", "spell your name", "leave a message", "phone number", "call someone back", "email"],
+      "lines": [
+        {"sp": "R", "en": "Good afternoon, Bcons Front Desk, Linh speaking. How can I help you?", "vi": "Chào buổi chiều, lễ tân Bcons, em Linh xin nghe. Em có thể giúp gì ạ?"},
+        {"sp": "G", "en": "Hi! This is Mark Henderson calling for Mr. Huy about our meeting tomorrow at 2:15.", "vi": "Chào bạn! Tôi là Mark Henderson gọi tìm anh Huy về cuộc họp ngày mai lúc 2 giờ 15."},
+        {"sp": "R", "en": "Sorry, the line is a bit quiet. Could you speak a bit slower, please?", "vi": "Xin lỗi, đường dây hơi nhỏ ạ. Anh nói chậm lại một chút giúp em được không?"},
+        {"sp": "G", "en": "Oh, sorry! Let me speak a bit slower. I'm Mark Henderson, looking for Mr. Huy.", "vi": "Ồ xin lỗi nhé! Để tôi nói chậm lại chút. Tôi là Mark Henderson, cần tìm anh Huy."},
+        {"sp": "R", "en": "Thanks so much! Could you spell your name for me so I write it down right?", "vi": "Cảm ơn anh nhiều! Anh đánh vần tên giúp em để em ghi lại cho đúng nhé?"},
+        {"sp": "G", "en": "Sure, I'll spell my name: Mark, M-A-R-K, and Henderson, H-E-N-D-E-R-S-O-N.", "vi": "Được, tôi đánh vần tên nhé: Mark, M-A-R-K, và Henderson, H-E-N-D-E-R-S-O-N."},
+        {"sp": "R", "en": "Got it, thank you. Mr. Huy is in a meeting right now. Would you like to leave a message?", "vi": "Em ghi rồi ạ, cảm ơn anh. Hiện anh Huy đang bận họp. Anh có muốn để lại lời nhắn không ạ?"},
+        {"sp": "G", "en": "Yes, please. I'll leave a message: can we move tomorrow's meeting to 3 PM? He has my phone number, or I can share it again.", "vi": "Có nhé. Tôi để lại lời nhắn: mình đổi cuộc họp ngày mai sang 3 giờ chiều được không? Anh ấy có số điện thoại của tôi, hoặc tôi đọc lại nhé."},
+        {"sp": "R", "en": "Let me write down your phone number just to be sure, so he can call you back right away.", "vi": "Để em ghi lại số điện thoại của anh cho chắc nhé, để anh ấy gọi lại ngay cho anh."},
+        {"sp": "G", "en": "It's 0908-514-220. He can call me back anytime after 4 PM, or send an email to mark at bright dot com.", "vi": "Số là 0908-514-220. Anh ấy gọi lại cho tôi lúc nào sau 4 giờ chiều cũng được, hoặc gửi email về mark@bright.com."},
+        {"sp": "R", "en": "Let me double-check: phone number 0908-514-220, and email mark at bright dot com. Is that correct?", "vi": "Em kiểm tra lại nhé: số điện thoại 0908-514-220, và email mark@bright.com. Đúng chưa anh ạ?"},
+        {"sp": "G", "en": "Yes, 100 percent correct! Thanks for your help, Linh!", "vi": "Đúng 100% luôn! Cảm ơn Linh đã hỗ trợ nhé!"}
+      ],
+      "quiz": []
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "b02-r1",
+      "situation": "Khách nói hơi nhanh qua điện thoại khiến bạn chưa nghe kịp tên và giờ hẹn.",
+      "guest_voice": "en-AU-WilliamNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "Hi, I'm calling to change my appointment to Thursday at 3:15 PM.",
+      "guest_vi": "Chào bạn, tôi gọi để đổi lịch hẹn sang thứ Năm lúc 3 giờ 15 chiều.",
+      "avoid_en": "You speak too fast! Say again!",
+      "avoid_why": "Đổ lỗi cho người gọi và ra lệnh 'Say again' nghe rất căng thẳng.",
+      "model_en": "Sorry, I didn't catch that. Could you speak a bit slower and repeat the time?",
+      "model_vi": "Em xin lỗi, em chưa nghe kịp ạ. Anh nói chậm lại chút và nhắc lại giờ giúp em nhé?",
+      "choices": [
+        {"en": "You talk too fast, I can't hear.", "ok": false, "why": "Đổ lỗi trực diện cho khách nghe thiếu tế nhị."},
+        {"en": "Sorry, I didn't catch that. Could you speak a bit slower and repeat the time?", "ok": true, "why": "Nhẹ nhàng, ngắn gọn và cực kỳ tự nhiên trong mọi cuộc gọi."},
+        {"en": "What? Repeat please.", "ok": false, "why": "Dùng 'What?' nghe cộc lốc khi giao tiếp."}
+      ]
+    },
+    {
+      "id": "b02-r2",
+      "situation": "Khách đọc tên nước ngoài khó viết, bạn cần nhờ khách đánh vần từng chữ.",
+      "guest_voice": "en-GB-RyanNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "My last name is Kowalski, and my email is alex.kowalski@mail.com.",
+      "guest_vi": "Họ của tôi là Kowalski, còn email là alex.kowalski@mail.com.",
+      "avoid_en": "Your name is too hard. Write it yourself.",
+      "avoid_why": "Không nên chê tên khách khó, chỉ cần xin đánh vần bình thường.",
+      "model_en": "Could you spell your last name for me, please? I want to make sure it's right.",
+      "model_vi": "Anh vui lòng đánh vần họ giúp em nhé? Em muốn ghi lại cho thật chính xác ạ.",
+      "choices": [
+        {"en": "Your name is hard, read every letter.", "ok": false, "why": "Chê tên khách và dùng sai cụm 'read every letter'."},
+        {"en": "Could you spell your last name for me, please? I want to make sure it's right.", "ok": true, "why": "Lịch sự, rõ lý do và cực dễ áp dụng hằng ngày."},
+        {"en": "Never mind, I will just guess it.", "ok": false, "why": "Đoán bừa dễ sai thông tin liên hệ và email."}
+      ]
+    },
+    {
+      "id": "b02-r3",
+      "situation": "Khách gọi tìm chị Lan nhưng chị Lan đang bận họp, bạn muốn hỏi khách có nhắn gì lại không.",
+      "guest_voice": "en-US-BrianNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "Hello, could I speak with Ms. Lan, please?",
+      "guest_vi": "Alo, cho tôi nói chuyện với chị Lan được không?",
+      "avoid_en": "She is busy. Call later.",
+      "avoid_why": "Cúp gọn quá nhanh mà không hỏi lời nhắn hay số điện thoại gọi lại.",
+      "model_en": "I'm sorry, Ms. Lan is in a meeting right now. Can I take a message for her?",
+      "model_vi": "Em xin lỗi, hiện chị Lan đang họp ạ. Em ghi lại lời nhắn gửi chị ấy nhé?",
+      "choices": [
+        {"en": "She is busy, bye.", "ok": false, "why": "Quá cụt và bỏ qua bước hỗ trợ ghi lời nhắn."},
+        {"en": "I'm sorry, Ms. Lan is in a meeting right now. Can I take a message for her?", "ok": true, "why": "Đúng quy trình, ngắn gọn dễ bật ra ngay."},
+        {"en": "I don't know where she went.", "ok": false, "why": "Nghe thiếu chuyên nghiệp với người gọi đến."}
+      ]
+    },
+    {
+      "id": "b02-r4",
+      "situation": "Khách hỏi kiểm tra nhanh một thông tin trên máy tính, bạn cần xin khách giữ máy khoảng 20 giây.",
+      "guest_voice": "en-GB-SoniaNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "Could you check if my package arrived at the Bcons front desk today?",
+      "guest_vi": "Bạn kiểm tra giúp xem kiện hàng của tôi hôm nay đã tới quầy Bcons chưa nhé?",
+      "avoid_en": "Wait here, don't close phone.",
+      "avoid_why": "Dịch sát từ tiếng Việt ('close phone'), không phải cách nói tự nhiên.",
+      "model_en": "Sure! Could you hold the line for a moment while I check?",
+      "model_vi": "Dạ được ạ! Chị giữ máy một lát để em kiểm tra nhé?",
+      "choices": [
+        {"en": "Wait, don't close the phone.", "ok": false, "why": "Sai cách dùng từ tiếng Anh cho điện thoại."},
+        {"en": "Sure! Could you hold the line for a moment while I check?", "ok": true, "why": "Đúng cụm 'hold the line', cực ngắn và thân thiện."},
+        {"en": "Please call again next hour.", "ok": false, "why": "Bắt khách gọi lại cho việc kiểm tra chỉ mất vài giây."}
+      ]
+    }
+  ]
+}

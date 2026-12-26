@@ -1,6 +1,6 @@
 {
-  "title": "Bảng đánh vần tên khách (NATO)",
-  "tip": "Khi khách đọc họ lạ hoặc mã đặt phòng qua điện thoại, hãy đọc lại từng chữ bằng bảng này để tránh nhầm B/P/V, M/N, S/F.",
+  "title": "Bảng đánh vần tên và email (NATO)",
+  "tip": "Khi khách đọc họ lạ hoặc địa chỉ email qua điện thoại, hãy đọc lại từng chữ bằng bảng này để tránh nhầm B/P/V, M/N, S/F.",
   "items": [
     {"letter": "A", "word": "Alpha", "ipa": "/ˈæl.fə/", "sample": "A as in Alpha"},
     {"letter": "B", "word": "Bravo", "ipa": "/ˈbrɑː.voʊ/", "sample": "B as in Bravo"},

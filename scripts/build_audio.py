@@ -26,7 +26,7 @@ VOICE_WORD = "en-US-AndrewNeural"
 VOICE_COLLOC = "en-US-JennyNeural"
 VOICE_NATO = "en-GB-RyanNeural"
 TURN_GAP_SEC = 0.45
-MAX_CONCURRENCY = 8
+MAX_CONCURRENCY = 5
 
 
 def sha(obj: object) -> str:
@@ -62,7 +62,7 @@ def run_ffmpeg(args: list[str]) -> None:
 async def synth_raw_mp3(text: str, voice: str, rate: str, dest: Path, sem: asyncio.Semaphore) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     last_err: Exception | None = None
-    for attempt in range(3):
+    for attempt in range(5):
         try:
             async with sem:
                 comm = edge_tts.Communicate(text=text, voice=voice, rate=rate)
@@ -72,8 +72,8 @@ async def synth_raw_mp3(text: str, voice: str, rate: str, dest: Path, sem: async
             raise RuntimeError(f"Empty audio for {dest.name}")
         except Exception as exc:  # noqa: BLE001
             last_err = exc
-            await asyncio.sleep(1.2 * (attempt + 1))
-    raise RuntimeError(f"Failed TTS after 3 tries ({voice}): {text[:40]!r}: {last_err}")
+            await asyncio.sleep(1.5 * (attempt + 1))
+    raise RuntimeError(f"Failed TTS after 5 tries ({voice}): {text[:40]!r}: {last_err}")
 
 
 async def synth_compact_clip(
@@ -269,14 +269,15 @@ async def main() -> int:
 
     print(f"Syncing {len(clip_jobs)} single clips + {len(dialogue_jobs)} dialogues...")
 
-    # Run clip batches and dialogues concurrently
-    await asyncio.gather(
-        *(synth_compact_clip(rel, txt, vc, rt, cache, sem, stats) for rel, txt, vc, rt in clip_jobs),
-        *(synth_dialogue(d, cache, timings, sem, stats) for d in dialogue_jobs),
-    )
-
-    CACHE_PATH.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
-    TIMINGS_PATH.write_text(json.dumps(timings, ensure_ascii=False, indent=2), encoding="utf-8")
+    # Run clip batches and dialogues concurrently, saving cache even on partial failure
+    try:
+        await asyncio.gather(
+            *(synth_compact_clip(rel, txt, vc, rt, cache, sem, stats) for rel, txt, vc, rt in clip_jobs),
+            *(synth_dialogue(d, cache, timings, sem, stats) for d in dialogue_jobs),
+        )
+    finally:
+        CACHE_PATH.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
+        TIMINGS_PATH.write_text(json.dumps(timings, ensure_ascii=False, indent=2), encoding="utf-8")
 
     total_bytes = sum(p.stat().st_size for p in AUDIO_OUT.rglob("*.mp3"))
     dt = time.time() - t0
