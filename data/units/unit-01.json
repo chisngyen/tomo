@@ -1,0 +1,416 @@
+{
+  "id": "u01",
+  "number": 1,
+  "code": "Ca 01",
+  "title": "Đặt phòng và hỏi giá",
+  "subtitle": "Booking & Inquiries",
+  "level": "A2",
+  "estimated_min": 20,
+  "goal": "Hỏi được ngày nhận trả phòng, phân biệt các loại phòng, báo giá rõ ràng và chốt đặt cọc lịch sự.",
+  "tip": "Khi khách sạn hết phòng, tránh đáp cụt 'No room'. Mở bằng 'I'm afraid we're fully booked...' rồi gợi ý ngày khác hoặc hạng phòng khác.",
+  "vocab": [
+    {
+      "id": "u01-v01",
+      "w": "reservation",
+      "pos": "n",
+      "ipa": "/ˌrez.ərˈveɪ.ʃən/",
+      "vi": "đặt phòng trước",
+      "note": "Trang trọng hơn 'booking', dùng thường xuyên tại quầy 3-5 sao.",
+      "ex": "Do you have a reservation with us tonight?",
+      "ex_vi": "Tối nay quý khách có đặt phòng trước với khách sạn không ạ?"
+    },
+    {
+      "id": "u01-v02",
+      "w": "availability",
+      "pos": "n",
+      "ipa": "/əˌveɪ.ləˈbɪl.ə.ti/",
+      "vi": "tình trạng phòng trống",
+      "note": "Danh từ không đếm được, đi rất hay với động từ 'check'.",
+      "ex": "Let me check our availability for next Friday.",
+      "ex_vi": "Để em kiểm tra phòng trống cho thứ Sáu tới ạ."
+    },
+    {
+      "id": "u01-v03",
+      "w": "vacancy",
+      "pos": "n",
+      "ipa": "/ˈveɪ.kən.si/",
+      "vi": "phòng còn trống",
+      "note": "Khách walk-in rất hay hỏi 'Do you have any vacancies?'.",
+      "ex": "We still have a few vacancies on the sixth floor.",
+      "ex_vi": "Bên em vẫn còn vài phòng trống ở tầng sáu ạ."
+    },
+    {
+      "id": "u01-v04",
+      "w": "rate",
+      "pos": "n",
+      "ipa": "/reɪt/",
+      "vi": "mức giá phòng",
+      "note": "Trong khách sạn dùng 'room rate' tự nhiên hơn 'room price'.",
+      "ex": "The rate for a deluxe room is 85 dollars per night.",
+      "ex_vi": "Giá phòng Deluxe là 85 đô một đêm ạ."
+    },
+    {
+      "id": "u01-v05",
+      "w": "deposit",
+      "pos": "n",
+      "ipa": "/dɪˈpɑː.zɪt/",
+      "vi": "tiền đặt cọc",
+      "note": "Có thể là tiền cọc giữ phòng hoặc tiền cọc đảm bảo lúc check-in.",
+      "ex": "We require a one-night deposit to guarantee your booking.",
+      "ex_vi": "Bên em cần đặt cọc một đêm để đảm bảo giữ phòng ạ."
+    },
+    {
+      "id": "u01-v06",
+      "w": "complimentary",
+      "pos": "adj",
+      "ipa": "/ˌkɑːm.pləˈmen.tər.i/",
+      "vi": "miễn phí (tặng kèm khách)",
+      "note": "Nghe sang và chuyên nghiệp hơn hẳn chữ 'free'.",
+      "ex": "Breakfast and high-speed Wi-Fi are complimentary.",
+      "ex_vi": "Bữa sáng và Wi-Fi tốc độ cao được miễn phí kèm theo ạ."
+    },
+    {
+      "id": "u01-v07",
+      "w": "double room",
+      "pos": "n",
+      "ipa": "/ˈdʌb.əl ruːm/",
+      "vi": "phòng một giường đôi lớn",
+      "note": "Phân biệt kỹ với 'twin room' kẻo xếp nhầm giường cho khách đi công tác.",
+      "ex": "Would you prefer a double room or a twin room?",
+      "ex_vi": "Quý khách muốn phòng một giường đôi hay hai giường đơn ạ?"
+    },
+    {
+      "id": "u01-v08",
+      "w": "twin room",
+      "pos": "n",
+      "ipa": "/twɪn ruːm/",
+      "vi": "phòng hai giường đơn",
+      "note": "Rất hay dùng cho hai người bạn hoặc hai đồng nghiệp ở chung.",
+      "ex": "We have a quiet twin room overlooking the garden.",
+      "ex_vi": "Bên em có phòng hai giường đơn yên tĩnh nhìn ra vườn ạ."
+    },
+    {
+      "id": "u01-v09",
+      "w": "suite",
+      "pos": "n",
+      "ipa": "/swiːt/",
+      "vi": "phòng hạng sang có khu tiếp khách riêng",
+      "note": "Đọc là /swiːt/ giống từ 'sweet', KHÔNG đọc là /suːt/ (suit).",
+      "ex": "Our junior suite includes a separate living area and a balcony.",
+      "ex_vi": "Phòng Junior Suite có khu tiếp khách riêng và ban công ạ."
+    },
+    {
+      "id": "u01-v10",
+      "w": "connecting room",
+      "pos": "n",
+      "ipa": "/kəˈnek.tɪŋ ruːm/",
+      "vi": "hai phòng có cửa thông nhau bên trong",
+      "note": "Gia đình có trẻ nhỏ cực kỳ hay yêu cầu loại này.",
+      "ex": "We can arrange two connecting rooms for your family.",
+      "ex_vi": "Bên em có thể sắp xếp hai phòng thông nhau cho gia đình mình ạ."
+    },
+    {
+      "id": "u01-v11",
+      "w": "peak season",
+      "pos": "n",
+      "ipa": "/piːk ˈsiː.zən/",
+      "vi": "mùa cao điểm du lịch",
+      "note": "Dùng để giải thích nhẹ nhàng vì sao giá phòng tăng hoặc hết phòng sớm.",
+      "ex": "Rates are slightly higher during peak season.",
+      "ex_vi": "Giá phòng có nhỉnh hơn một chút vào mùa cao điểm ạ."
+    },
+    {
+      "id": "u01-v12",
+      "w": "cancellation",
+      "pos": "n",
+      "ipa": "/ˌkæn.səˈleɪ.ʃən/",
+      "vi": "việc hủy đặt phòng",
+      "note": "Thường đi kèm 'free cancellation' hoặc 'cancellation policy'.",
+      "ex": "Free cancellation is available up to 24 hours before arrival.",
+      "ex_vi": "Quý khách được hủy miễn phí trước giờ nhận phòng 24 tiếng ạ."
+    }
+  ],
+  "collocations": [
+    {
+      "id": "u01-c01",
+      "phrase": "make a reservation",
+      "gap_sentence": "I would like to ___ a reservation for two nights.",
+      "answer": "make",
+      "options": ["make", "do", "open", "take"],
+      "pattern": "động từ + danh từ",
+      "vi": "đặt phòng trước",
+      "avoid": "Tránh dịch sát thành 'do a reservation' hoặc 'order a room'.",
+      "ex": "Would you like to make a reservation for this weekend?",
+      "ex_vi": "Quý khách có muốn đặt phòng cho cuối tuần này không ạ?"
+    },
+    {
+      "id": "u01-c02",
+      "phrase": "check availability",
+      "gap_sentence": "Please hold a moment while I ___ availability for those dates.",
+      "answer": "check",
+      "options": ["check", "look", "watch", "see"],
+      "pattern": "động từ + danh từ",
+      "vi": "kiểm tra phòng trống",
+      "avoid": "Tránh nói 'look the empty room'.",
+      "ex": "Let me check availability for the 12th to the 14th.",
+      "ex_vi": "Để em kiểm tra phòng trống từ ngày 12 đến ngày 14 ạ."
+    },
+    {
+      "id": "u01-c03",
+      "phrase": "fully booked",
+      "gap_sentence": "I'm afraid we are ___ booked for tonight.",
+      "answer": "fully",
+      "options": ["fully", "very", "all", "totally"],
+      "pattern": "trạng từ + tính từ",
+      "vi": "đã kín hết phòng",
+      "avoid": "Tự nhiên hơn hẳn câu 'all rooms are full'.",
+      "ex": "We are fully booked on Saturday, but we have rooms on Sunday.",
+      "ex_vi": "Thứ Bảy bên em kín phòng rồi ạ, nhưng Chủ Nhật vẫn còn."
+    },
+    {
+      "id": "u01-c04",
+      "phrase": "confirm a booking",
+      "gap_sentence": "I will send an email to ___ your booking right away.",
+      "answer": "confirm",
+      "options": ["confirm", "agree", "accept", "sure"],
+      "pattern": "động từ + danh từ",
+      "vi": "xác nhận đơn đặt phòng",
+      "avoid": "Không dùng 'sure your booking'.",
+      "ex": "May I have your email address to confirm your booking?",
+      "ex_vi": "Em xin địa chỉ email để gửi xác nhận đặt phòng cho mình ạ."
+    },
+    {
+      "id": "u01-c05",
+      "phrase": "under the name of",
+      "gap_sentence": "The booking is ___ the name of David Miller.",
+      "answer": "under",
+      "options": ["under", "in", "by", "on"],
+      "pattern": "giới từ + danh từ",
+      "vi": "đứng tên (ai đó trên đơn đặt)",
+      "avoid": "Rất hay nhầm giới từ thành 'in the name' hoặc 'by the name'.",
+      "ex": "Could I ask what name the reservation is under?",
+      "ex_vi": "Cho em hỏi phòng được đặt dưới tên ai ạ?"
+    },
+    {
+      "id": "u01-c06",
+      "phrase": "breakfast included",
+      "gap_sentence": "The deluxe rate is 90 dollars per night, breakfast ___.",
+      "answer": "included",
+      "options": ["included", "inside", "having", "added"],
+      "pattern": "danh từ + phân từ",
+      "vi": "đã bao gồm bữa sáng",
+      "avoid": "Dùng 'included' (bị động), tránh nói 'breakfast include'.",
+      "ex": "Is breakfast included in this room rate?",
+      "ex_vi": "Giá phòng này đã bao gồm bữa sáng chưa ạ?"
+    },
+    {
+      "id": "u01-c07",
+      "phrase": "cancel a booking",
+      "gap_sentence": "If your plans change, you can ___ your booking free of charge.",
+      "answer": "cancel",
+      "options": ["cancel", "close", "delete", "break"],
+      "pattern": "động từ + danh từ",
+      "vi": "hủy đặt phòng",
+      "avoid": "Không dùng 'delete a booking' khi nói chuyện với khách.",
+      "ex": "You may cancel your booking up to 24 hours in advance.",
+      "ex_vi": "Quý khách có thể hủy phòng trước 24 giờ ạ."
+    },
+    {
+      "id": "u01-c08",
+      "phrase": "non-refundable rate",
+      "gap_sentence": "This promotional offer is a ___ rate, so it cannot be changed.",
+      "answer": "non-refundable",
+      "options": ["non-refundable", "no-return", "unpaid", "no-money"],
+      "pattern": "tính từ + danh từ",
+      "vi": "mức giá không hoàn hủy",
+      "avoid": "Cần nói rõ trước khi khách chốt trả tiền để tránh tranh cãi sau này.",
+      "ex": "Please note that the discounted option is a non-refundable rate.",
+      "ex_vi": "Xin lưu ý gói giảm giá này là hạng không hoàn hủy ạ."
+    },
+    {
+      "id": "u01-c09",
+      "phrase": "hold a room",
+      "gap_sentence": "We can ___ the room for you until 6 PM today.",
+      "answer": "hold",
+      "options": ["hold", "catch", "lock", "stop"],
+      "pattern": "động từ + danh từ",
+      "vi": "giữ phòng cho khách",
+      "avoid": "Dùng 'hold a room' chuẩn ngành hơn 'keep a room'.",
+      "ex": "We will need a credit card to hold the room for a late arrival.",
+      "ex_vi": "Bên em cần thông tin thẻ tín dụng để giữ phòng nếu quý khách đến muộn ạ."
+    },
+    {
+      "id": "u01-c10",
+      "phrase": "subject to availability",
+      "gap_sentence": "A sea-view room is ___ to availability at check-in.",
+      "answer": "subject",
+      "options": ["subject", "depend", "based", "open"],
+      "pattern": "cụm cố định",
+      "vi": "tùy tình trạng phòng trống thực tế",
+      "avoid": "Cụm cực kỳ hữu ích để không hứa chắc 100% điều khó đảm bảo.",
+      "ex": "Early check-in is always subject to availability.",
+      "ex_vi": "Nhận phòng sớm luôn tùy vào tình trạng phòng trống thực tế ạ."
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "u01-d1",
+      "tag": "Cơ bản · A2",
+      "title": "Khách gọi điện đặt phòng 2 đêm",
+      "context": "Khách gọi từ nước ngoài hỏi đặt phòng giường đôi cho cuối tuần, hỏi giá phòng và chính sách bữa sáng.",
+      "accent_note": "Lễ tân giọng Mỹ · Khách giọng Anh",
+      "voices": {
+        "R": "en-US-JennyNeural",
+        "G": "en-GB-RyanNeural"
+      },
+      "rate": "-8%",
+      "focus_terms": ["make a reservation", "availability", "double room", "rate", "breakfast included", "confirm a booking"],
+      "lines": [
+        {"sp": "R", "en": "Good morning, Saigon Harbor Hotel, Front Desk. How may I assist you?", "vi": "Chào buổi sáng, khách sạn Saigon Harbor, bộ phận lễ tân xin nghe. Em có thể hỗ trợ gì ạ?"},
+        {"sp": "G", "en": "Hello. I would like to make a reservation for this Friday and Saturday.", "vi": "Chào bạn. Tôi muốn đặt phòng cho thứ Sáu và thứ Bảy tuần này."},
+        {"sp": "R", "en": "Certainly, sir. Let me check our availability for two nights, checking out on Sunday. What room type would you prefer?", "vi": "Vâng thưa anh. Để em kiểm tra phòng trống cho 2 đêm, trả phòng Chủ Nhật. Anh muốn loại phòng nào ạ?"},
+        {"sp": "G", "en": "A double room for two guests, please. How much is the room rate?", "vi": "Cho tôi một phòng giường đôi cho hai người. Giá phòng bao nhiêu vậy?"},
+        {"sp": "R", "en": "We have a deluxe double room available at 85 dollars per night, with buffet breakfast included.", "vi": "Bên em còn phòng Deluxe giường đôi giá 85 đô một đêm, đã bao gồm bữa sáng buffet ạ."},
+        {"sp": "G", "en": "That sounds great. Is there free cancellation if my flight changes?", "vi": "Nghe ổn đấy. Nếu chuyến bay thay đổi thì có được hủy miễn phí không?"},
+        {"sp": "R", "en": "Yes, free cancellation is available up to 24 hours before arrival. May I take your full name and email to confirm your booking?", "vi": "Dạ có, anh được hủy miễn phí trước giờ đến 24 tiếng ạ. Cho em xin họ tên đầy đủ và email để gửi xác nhận đặt phòng nhé."}
+      ],
+      "quiz": [
+        {
+          "q": "Khách đặt loại phòng nào và trả phòng vào thứ mấy?",
+          "options": ["Phòng 2 giường đơn, trả phòng thứ Bảy", "Phòng 1 giường đôi, trả phòng Chủ Nhật", "Phòng Suite, trả phòng Chủ Nhật", "Phòng 1 giường đôi, trả phòng thứ Hai"],
+          "ans": 1,
+          "line_idx": 2,
+          "explain": "Khách ở thứ Sáu và thứ Bảy (2 đêm), trả phòng Chủ Nhật, chọn 'a double room'."
+        },
+        {
+          "q": "Giá phòng 85 đô mỗi đêm có kèm bữa sáng không?",
+          "options": ["Không kèm bữa sáng", "Chỉ kèm cho 1 người", "Có, đã kèm bữa sáng buffet", "Phải trả thêm 15 đô"],
+          "ans": 2,
+          "line_idx": 4,
+          "explain": "Lễ tân nói rõ 'with buffet breakfast included'."
+        },
+        {
+          "q": "Khách được hủy miễn phí chậm nhất trước bao lâu?",
+          "options": ["12 tiếng trước khi đến", "24 tiếng trước khi đến", "48 tiếng trước khi đến", "Không hoàn hủy"],
+          "ans": 1,
+          "line_idx": 6,
+          "explain": "Lễ tân nói 'up to 24 hours before arrival'."
+        }
+      ]
+    },
+    {
+      "id": "u01-d2",
+      "tag": "Thực chiến · B1",
+      "title": "Khách walk-in gặp tối kín phòng thường",
+      "context": "Khách đến trực tiếp quầy hỏi phòng tối nay, loại Standard đã hết nên lễ tân khéo léo giới thiệu Junior Suite và giải thích đặt cọc.",
+      "accent_note": "Lễ tân giọng Mỹ · Khách giọng Úc",
+      "voices": {
+        "R": "en-US-AndrewNeural",
+        "G": "en-AU-NatashaNeural"
+      },
+      "rate": "+0%",
+      "focus_terms": ["vacancy", "fully booked", "suite", "complimentary", "deposit", "non-refundable rate"],
+      "lines": [
+        {"sp": "G", "en": "Hi there! My earlier booking fell through. Do you happen to have any vacancies for tonight?", "vi": "Chào bạn! Đơn đặt phòng trước của tôi bị trục trặc. Tối nay bên bạn có còn phòng trống nào không?"},
+        {"sp": "R", "en": "Good evening, madam. Let me check right away. I'm afraid our standard and deluxe rooms are fully booked tonight.", "vi": "Chào buổi tối chị. Để em kiểm tra ngay ạ. Rất tiếc phòng Standard và Deluxe tối nay bên em đã kín hết rồi."},
+        {"sp": "G", "en": "Oh no, really? Do you have anything left at all?", "vi": "Ôi trời, thật sao? Không còn phòng nào hết luôn à?"},
+        {"sp": "R", "en": "We do have one junior suite left on the tenth floor. Because it's a last-minute walk-in, I can offer a special rate of 120 dollars with complimentary breakfast and late check-out.", "vi": "Bên em vẫn còn một phòng Junior Suite ở tầng 10 ạ. Vì chị nhận phòng sát giờ, em có thể áp mức giá ưu đãi 120 đô, tặng kèm bữa sáng và trả phòng trễ."},
+        {"sp": "G", "en": "All right, 120 dollars works for me. Is it a non-refundable rate?", "vi": "Được rồi, 120 đô với tôi thì ổn. Đây là giá không hoàn hủy à?"},
+        {"sp": "R", "en": "Yes, since you are checking in tonight, full payment is taken at check-in along with a small refundable deposit for incidentals.", "vi": "Dạ đúng, vì mình nhận phòng tối nay nên sẽ thanh toán tiền phòng luôn kèm một khoản cọc nhỏ có hoàn lại cho chi phí phát sinh ạ."}
+      ],
+      "quiz": [
+        {
+          "q": "Vì sao khách đến tìm phòng đột xuất?",
+          "options": ["Khách muốn đổi khách sạn gần biển", "Đơn đặt phòng trước bị trục trặc", "Chuyến bay bị hủy", "Khách đi nhầm địa chỉ"],
+          "ans": 1,
+          "line_idx": 0,
+          "explain": "Khách nói 'My earlier booking fell through' (đơn đặt trước bị hỏng/trục trặc)."
+        },
+        {
+          "q": "Khách sạn chỉ còn duy nhất loại phòng nào?",
+          "options": ["Standard twin", "Deluxe double", "Junior suite ở tầng 10", "Connecting room"],
+          "ans": 2,
+          "line_idx": 3,
+          "explain": "Lễ tân báo 'one junior suite left on the tenth floor'."
+        },
+        {
+          "q": "Ngoài bữa sáng miễn phí, lễ tân tặng thêm quyền lợi gì?",
+          "options": ["Xe đưa sân bay", "Trả phòng trễ (late check-out)", "Voucher spa", "Miễn phí minibar"],
+          "ans": 1,
+          "line_idx": 3,
+          "explain": "Lễ tân nói 'with complimentary breakfast and late check-out'."
+        }
+      ]
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "u01-r1",
+      "situation": "Khách bước tới quầy hỏi phòng tối nay nhưng khách sạn đã kín phòng.",
+      "guest_voice": "en-GB-RyanNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "Excuse me, do you have any rooms available for tonight?",
+      "guest_vi": "Xin lỗi, tối nay khách sạn mình còn phòng trống nào không?",
+      "avoid_en": "No, we don't have any room tonight.",
+      "avoid_why": "Đáp thẳng 'No' nghe cụt và thiếu thiện chí phục vụ.",
+      "model_en": "I'm afraid we are fully booked for tonight. Would you like me to check availability for tomorrow or recommend a nearby hotel?",
+      "model_vi": "Rất tiếc tối nay bên em đã kín phòng ạ. Anh có muốn em kiểm tra phòng ngày mai hoặc gợi ý một khách sạn gần đây không?",
+      "choices": [
+        {"en": "No room tonight, sorry.", "ok": false, "why": "Câu quá cụt, thiếu từ lịch sự và không đưa gợi ý hỗ trợ."},
+        {"en": "I'm afraid we are fully booked for tonight. Would you like me to check availability for tomorrow or recommend a nearby hotel?", "ok": true, "why": "Mở đầu mềm bằng 'I'm afraid', dùng đúng 'fully booked' và chủ động giúp khách."},
+        {"en": "All rooms are full, you must go to another hotel.", "ok": false, "why": "Dùng 'you must' nghe ra lệnh và đẩy khách đi."}
+      ]
+    },
+    {
+      "id": "u01-r2",
+      "situation": "Khách đi cùng gia đình 4 người hỏi đặt hai phòng thông nhau.",
+      "guest_voice": "en-AU-NatashaNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "We are traveling with two young kids. Can we get two rooms with a door between them?",
+      "guest_vi": "Chúng tôi đi cùng hai bé nhỏ. Có thể lấy hai phòng có cửa thông ở giữa không?",
+      "avoid_en": "Maybe, I don't know until you come.",
+      "avoid_why": "'I don't know' làm khách thấy lễ tân thiếu chuyên nghiệp.",
+      "model_en": "I'll gladly note your request for connecting rooms. They are subject to availability, and we will do our best to arrange them for your family.",
+      "model_vi": "Em rất sẵn lòng ghi chú yêu cầu hai phòng thông nhau ạ. Phòng sẽ tùy tình trạng trống thực tế và bên em sẽ cố gắng sắp xếp cho gia đình mình.",
+      "choices": [
+        {"en": "Maybe, I don't know until you come.", "ok": false, "why": "Thiếu chuyên nghiệp và không xác nhận đã ghi chú yêu cầu."},
+        {"en": "Yes, 100 percent guaranteed, no problem.", "ok": false, "why": "Hứa chắc chắn khi chưa khóa phòng dễ gây khiếu nại lúc check-in."},
+        {"en": "I'll gladly note your request for connecting rooms. They are subject to availability, and we will do our best to arrange them for your family.", "ok": true, "why": "Dùng đúng thuật ngữ 'connecting rooms' và cụm an toàn 'subject to availability'."}
+      ]
+    },
+    {
+      "id": "u01-r3",
+      "situation": "Khách hỏi giá phòng và bữa sáng có miễn phí không.",
+      "guest_voice": "en-US-BrianNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "How much is a twin room, and do I have to pay extra for breakfast?",
+      "guest_vi": "Phòng hai giường đơn bao nhiêu tiền, và bữa sáng có phải trả thêm không?",
+      "avoid_en": "Twin room is 75 dollars. Breakfast is free.",
+      "avoid_why": "Hiểu được nhưng chưa trơn tru và 'free' kém trang trọng hơn 'complimentary' / 'included'.",
+      "model_en": "Our twin room rate is 75 dollars per night, with complimentary buffet breakfast included for two guests.",
+      "model_vi": "Giá phòng hai giường đơn là 75 đô một đêm, đã bao gồm bữa sáng buffet miễn phí cho hai khách ạ.",
+      "choices": [
+        {"en": "Twin room cost 75 dollar and free food.", "ok": false, "why": "Sai ngữ pháp và từ 'free food' nghe không chuẩn khách sạn."},
+        {"en": "Our twin room rate is 75 dollars per night, with complimentary buffet breakfast included for two guests.", "ok": true, "why": "Rõ ràng giá theo đêm, dùng 'rate', 'complimentary' và nói rõ số khách được kèm."},
+        {"en": "You pay 75 dollars and eat breakfast without money.", "ok": false, "why": "Dịch sát từ tiếng Việt ('without money'), người bản xứ không dùng."}
+      ]
+    },
+    {
+      "id": "u01-r4",
+      "situation": "Khách nói sẽ đến khuya lúc 11 giờ đêm và hỏi khách sạn có giữ phòng không.",
+      "guest_voice": "en-GB-SoniaNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "My flight lands late, so I won't arrive until 11 PM. Will you still keep my room?",
+      "guest_vi": "Chuyến bay của tôi hạ cánh muộn nên 11 giờ đêm mới tới. Bên bạn vẫn giữ phòng chứ?",
+      "avoid_en": "Give me your card number or we cancel it.",
+      "avoid_why": "Nghe như đang đe dọa khách thay vì hướng dẫn thủ tục.",
+      "model_en": "Of course, madam. We can hold your room for a late arrival once we have a credit card on file to guarantee the reservation.",
+      "model_vi": "Dạ tất nhiên rồi chị. Bên em có thể giữ phòng cho khách đến muộn khi có thông tin thẻ tín dụng đảm bảo đặt phòng ạ.",
+      "choices": [
+        {"en": "Give me your card number or we cancel your room.", "ok": false, "why": "Giọng điệu nặng nề, dễ làm khách khó chịu."},
+        {"en": "Of course, madam. We can hold your room for a late arrival once we have a credit card on file to guarantee the reservation.", "ok": true, "why": "Trấn an khách trước ('Of course'), rồi giải thích nhẹ nhàng điều kiện giữ phòng."},
+        {"en": "11 PM is too late, please come earlier.", "ok": false, "why": "Không thể yêu cầu khách đổi giờ bay, lễ tân luôn hỗ trợ late arrival."}
+      ]
+    }
+  ]
+}

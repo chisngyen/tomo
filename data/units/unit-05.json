@@ -1,0 +1,415 @@
+{
+  "id": "u05",
+  "number": 5,
+  "code": "Ca 05",
+  "title": "Yêu cầu trong thời gian ở",
+  "subtitle": "In-Stay & Housekeeping",
+  "level": "A2-B1",
+  "estimated_min": 20,
+  "goal": "Nhận nhanh yêu cầu thêm đồ buồng phòng, đặt báo thức, giặt ủi, gia hạn ngày ở và xử lý yêu cầu trả phòng trễ có thu phí.",
+  "tip": "Nhận yêu cầu luôn xác nhận lại số phòng + món cần gửi + thời gian dự kiến ('I'll send housekeeping up right away'), kết câu bằng 'Is there anything else I can assist you with?'.",
+  "vocab": [
+    {
+      "id": "u05-v01",
+      "w": "housekeeping",
+      "pos": "n",
+      "ipa": "/ˈhaʊsˌkiː.pɪŋ/",
+      "vi": "bộ phận buồng phòng",
+      "note": "Bộ phận dọn phòng, thay khăn, bổ sung gối và đồ dùng phòng tắm.",
+      "ex": "I will notify housekeeping to bring extra towels to your room.",
+      "ex_vi": "Em sẽ báo bộ phận buồng phòng mang thêm khăn lên phòng mình ạ."
+    },
+    {
+      "id": "u05-v02",
+      "w": "toiletries",
+      "pos": "n",
+      "ipa": "/ˈtɔɪ.lə.triz/",
+      "vi": "đồ dùng phòng tắm (bàn chải, sữa tắm, dầu gội)",
+      "note": "Luôn dùng ở dạng số nhiều.",
+      "ex": "Would you like us to refill the toiletries in your bathroom?",
+      "ex_vi": "Quý khách có cần bổ sung đồ dùng phòng tắm không ạ?"
+    },
+    {
+      "id": "u05-v03",
+      "w": "adapter",
+      "pos": "n",
+      "ipa": "/əˈdæp.tər/",
+      "vi": "ổ cắm chuyển đổi nguồn điện",
+      "note": "Khách Anh/Úc hay mượn 'universal power adapter' khi sang Việt Nam.",
+      "ex": "We have universal power adapters available to borrow at the front desk.",
+      "ex_vi": "Quầy lễ tân có sẵn ổ cắm chuyển đổi đa năng cho khách mượn ạ."
+    },
+    {
+      "id": "u05-v04",
+      "w": "iron",
+      "pos": "n",
+      "ipa": "/ˈaɪ.ərn/",
+      "vi": "bàn ủi (bàn là)",
+      "note": "Chú ý chữ 'r' không đọc rõ; hay đi cặp với 'ironing board' (cầu là).",
+      "ex": "Could you send an iron and ironing board to room 610?",
+      "ex_vi": "Bạn có thể gửi một cái bàn ủi và cầu là lên phòng 610 không?"
+    },
+    {
+      "id": "u05-v05",
+      "w": "wake-up call",
+      "pos": "n",
+      "ipa": "/ˈweɪk.ʌp kɔːl/",
+      "vi": "cuộc gọi báo thức",
+      "note": "Rất hay dùng cho khách bay chuyến sáng sớm.",
+      "ex": "I have scheduled your wake-up call for 5:30 AM tomorrow.",
+      "ex_vi": "Em đã đặt cuộc gọi báo thức cho anh lúc 5 giờ 30 sáng mai ạ."
+    },
+    {
+      "id": "u05-v06",
+      "w": "laundry",
+      "pos": "n",
+      "ipa": "/ˈlɔːn.dri/",
+      "vi": "dịch vụ giặt ủi",
+      "note": "Có thể phân biệt 'regular laundry' (giặt thường) và 'express laundry' (giặt nhanh trong ngày).",
+      "ex": "If you leave your laundry bag before 9 AM, it will be returned the same evening.",
+      "ex_vi": "Nếu anh gửi túi đồ giặt trước 9 giờ sáng, đồ sẽ được trả lại ngay tối cùng ngày ạ."
+    },
+    {
+      "id": "u05-v07",
+      "w": "dry cleaning",
+      "pos": "n",
+      "ipa": "/ˌdraɪ ˈkliː.nɪŋ/",
+      "vi": "giặt khô (cho vest, lụa)",
+      "note": "Khách đi công tác mặc áo vest rất hay hỏi dịch vụ này.",
+      "ex": "Yes, we offer dry cleaning service for suits and dresses.",
+      "ex_vi": "Dạ có, bên em có dịch vụ giặt khô cho đồ vest và váy ạ."
+    },
+    {
+      "id": "u05-v08",
+      "w": "extra bed",
+      "pos": "n",
+      "ipa": "/ˈek.strə bed/",
+      "vi": "giường phụ kê thêm",
+      "note": "Hoặc gọi là 'rollaway bed'. Thường có phụ thu mỗi đêm.",
+      "ex": "We can place an extra bed in your room for an additional 25 dollars per night.",
+      "ex_vi": "Bên em có thể kê thêm một giường phụ với phụ thu 25 đô mỗi đêm ạ."
+    },
+    {
+      "id": "u05-v09",
+      "w": "do not disturb",
+      "pos": "n",
+      "ipa": "/duː nɑːt dɪˈstɜːrb/",
+      "vi": "biển 'Không làm phiền' (DND)",
+      "note": "Khi phòng treo biển này, buồng phòng sẽ không gõ cửa dọn.",
+      "ex": "Housekeeping did not enter because the Do Not Disturb sign was on your door.",
+      "ex_vi": "Nhân viên buồng phòng chưa vào dọn vì cửa phòng đang treo biển Không làm phiền ạ."
+    },
+    {
+      "id": "u05-v10",
+      "w": "late check-out",
+      "pos": "n",
+      "ipa": "/leɪt ˈtʃek.aʊt/",
+      "vi": "trả phòng trễ hơn giờ chuẩn (12h trưa)",
+      "note": "Thường miễn phí 1 tiếng nếu trống phòng, sau 2h-6h chiều tính 50% giá phòng.",
+      "ex": "Late check-out until 4 PM incurs a half-day charge.",
+      "ex_vi": "Trả phòng trễ tới 4 giờ chiều có phụ thu nửa ngày tiền phòng ạ."
+    },
+    {
+      "id": "u05-v11",
+      "w": "extend",
+      "pos": "v",
+      "ipa": "/ɪkˈstend/",
+      "vi": "gia hạn (ở thêm đêm)",
+      "note": "Cụm chuẩn: 'extend your stay' (ở thêm ngày).",
+      "ex": "I would like to extend my stay for one more night, please.",
+      "ex_vi": "Tôi muốn gia hạn ở thêm một đêm nữa nhé."
+    },
+    {
+      "id": "u05-v12",
+      "w": "pillow",
+      "pos": "n",
+      "ipa": "/ˈpɪl.oʊ/",
+      "vi": "gối nằm",
+      "note": "Kèm thêm 'blanket' (chăn/mền), 'hanger' (móc áo), 'slippers' (dép đi trong phòng).",
+      "ex": "May I have two extra pillows and an extra blanket?",
+      "ex_vi": "Cho tôi thêm hai cái gối và một cái chăn được không?"
+    }
+  ],
+  "collocations": [
+    {
+      "id": "u05-c01",
+      "phrase": "send someone up",
+      "gap_sentence": "I will ___ someone up with extra towels right away.",
+      "answer": "send",
+      "options": ["send", "give", "bring", "move"],
+      "pattern": "cụm động từ",
+      "vi": "cho nhân viên mang đồ lên phòng",
+      "avoid": "Đừng nói 'I go up' nếu bạn đang trực quầy, dùng 'send someone up' hoặc 'have housekeeping bring...'.",
+      "ex": "I'll send someone up to room 405 within five minutes.",
+      "ex_vi": "Em sẽ cho nhân viên mang lên phòng 405 trong vòng 5 phút ạ."
+    },
+    {
+      "id": "u05-c02",
+      "phrase": "make up the room",
+      "gap_sentence": "Could you please ___ up my room while I'm out for lunch?",
+      "answer": "make",
+      "options": ["make", "do", "build", "wash"],
+      "pattern": "cụm ngành khách sạn",
+      "vi": "dọn phòng (thay ga, dọn vệ sinh)",
+      "avoid": "Đúng thuật ngữ trên thẻ treo cửa ('Make up room'), tự nhiên hơn 'clean the room'.",
+      "ex": "Housekeeping will make up your room between 11 AM and 1 PM.",
+      "ex_vi": "Bộ phận buồng phòng sẽ dọn phòng mình trong khoảng 11 giờ đến 1 giờ trưa ạ."
+    },
+    {
+      "id": "u05-c03",
+      "phrase": "set a wake-up call",
+      "gap_sentence": "Would you like me to ___ a wake-up call for 6:00 AM?",
+      "answer": "set",
+      "options": ["set", "open", "ring", "put"],
+      "pattern": "động từ + danh từ",
+      "vi": "cài đặt cuộc gọi báo thức",
+      "avoid": "Dùng 'set' hoặc 'arrange / schedule a wake-up call'.",
+      "ex": "I've set a wake-up call for room 812 at 6:30 tomorrow morning.",
+      "ex_vi": "Em đã đặt báo thức cho phòng 812 lúc 6:30 sáng mai rồi ạ."
+    },
+    {
+      "id": "u05-c04",
+      "phrase": "extend your stay",
+      "gap_sentence": "We would be delighted to ___ your stay for two extra nights.",
+      "answer": "extend",
+      "options": ["extend", "longer", "add", "stretch"],
+      "pattern": "động từ + danh từ",
+      "vi": "gia hạn thời gian lưu trú",
+      "avoid": "Không dùng 'add your stay' hay 'stay longer nights'.",
+      "ex": "If you decide to extend your stay, please let us know before noon.",
+      "ex_vi": "Nếu anh quyết định ở thêm đêm, vui lòng báo quầy trước 12 giờ trưa nhé."
+    },
+    {
+      "id": "u05-c05",
+      "phrase": "arrange an airport transfer",
+      "gap_sentence": "Shall I ___ an airport transfer for your departure tomorrow?",
+      "answer": "arrange",
+      "options": ["arrange", "drive", "send", "make"],
+      "pattern": "động từ + danh từ",
+      "vi": "sắp xếp xe đưa đón sân bay",
+      "avoid": "Trang trọng và chuẩn mực hơn 'find a car to airport'.",
+      "ex": "I have arranged a private airport transfer to pick you up at 2 PM.",
+      "ex_vi": "Em đã đặt xe riêng ra sân bay đón anh lúc 2 giờ chiều ạ."
+    },
+    {
+      "id": "u05-c06",
+      "phrase": "additional charge",
+      "gap_sentence": "There is an ___ charge of 30 dollars for late check-out until 4 PM.",
+      "answer": "additional",
+      "options": ["additional", "more", "plus", "bigger"],
+      "pattern": "tính từ + danh từ",
+      "vi": "khoản phụ thu thêm",
+      "avoid": "Lịch sự hơn 'more money' hoặc 'extra pay'.",
+      "ex": "Extra pillows and adapters are provided at no additional charge.",
+      "ex_vi": "Gối thêm và ổ cắm chuyển đổi được cung cấp hoàn toàn không tính thêm phí ạ."
+    },
+    {
+      "id": "u05-c07",
+      "phrase": "right away",
+      "gap_sentence": "Certainly, madam. We will take care of that ___ away.",
+      "answer": "right",
+      "options": ["right", "fast", "quick", "soon"],
+      "pattern": "trạng ngữ thời gian",
+      "vi": "ngay lập tức",
+      "avoid": "Nhanh gọn, tạo cảm giác chuyên nghiệp hơn 'very fast'.",
+      "ex": "I'll send a power adapter up to your room right away.",
+      "ex_vi": "Em sẽ cho người mang ổ cắm chuyển đổi lên phòng mình ngay ạ."
+    },
+    {
+      "id": "u05-c08",
+      "phrase": "free of charge",
+      "gap_sentence": "You can keep the room until 1 PM ___ of charge.",
+      "answer": "free",
+      "options": ["free", "zero", "empty", "out"],
+      "pattern": "cụm cố định",
+      "vi": "miễn phí (không tính tiền)",
+      "avoid": "Đứng cuối câu rất mượt, không dùng 'free of money'.",
+      "ex": "We can extend your check-out by one hour free of charge.",
+      "ex_vi": "Bên em có thể hỗ trợ anh trả phòng muộn thêm một tiếng miễn phí ạ."
+    },
+    {
+      "id": "u05-c09",
+      "phrase": "request extra towels",
+      "gap_sentence": "Guests can dial zero anytime to ___ extra towels or pillows.",
+      "answer": "request",
+      "options": ["request", "tell", "say", "want"],
+      "pattern": "động từ + danh từ",
+      "vi": "yêu cầu thêm khăn tắm",
+      "avoid": "Dùng 'request' trang trọng hơn 'ask for' trong thông báo và giao tiếp quầy.",
+      "ex": "You requested two extra bath towels for room 503, correct?",
+      "ex_vi": "Chị yêu cầu thêm hai khăn tắm cho phòng 503 đúng không ạ?"
+    },
+    {
+      "id": "u05-c10",
+      "phrase": "anything else I can assist with",
+      "gap_sentence": "Is there ___ else I can assist you with tonight?",
+      "answer": "anything",
+      "options": ["anything", "something", "nothing", "everything"],
+      "pattern": "câu kết chuẩn 5 sao",
+      "vi": "còn việc gì khác em có thể hỗ trợ không ạ",
+      "avoid": "Câu hỏi dùng 'anything', không dùng 'something' ở mẫu câu chuẩn này.",
+      "ex": "Your wake-up call is set. Is there anything else I can assist you with?",
+      "ex_vi": "Em đã đặt báo thức xong ạ. Quý khách còn cần em hỗ trợ thêm gì nữa không ạ?"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "u05-d1",
+      "tag": "Cơ bản · A2",
+      "title": "Khách gọi xin thêm gối, ổ cắm và đặt báo thức",
+      "context": "Buổi tối khách ở phòng 408 gọi xuống quầy xin thêm gối, mượn ổ cắm chuyển đổi và đặt cuộc gọi báo thức sáng mai.",
+      "accent_note": "Lễ tân giọng Mỹ · Khách giọng Anh",
+      "voices": {
+        "R": "en-US-JennyNeural",
+        "G": "en-GB-SoniaNeural"
+      },
+      "rate": "-8%",
+      "focus_terms": ["pillow", "adapter", "send someone up", "right away", "set a wake-up call", "anything else I can assist with"],
+      "lines": [
+        {"sp": "R", "en": "Good evening, Front Desk, Linh speaking. How may I help you?", "vi": "Chào buổi tối, bộ phận lễ tân, em Linh xin nghe. Em có thể giúp gì ạ?"},
+        {"sp": "G", "en": "Hi Linh, this is room 408. Could I request two extra pillows and a UK power adapter, please?", "vi": "Chào Linh, tôi ở phòng 408. Cho tôi xin thêm hai cái gối và một ổ cắm chuyển đổi chuẩn Anh nhé?"},
+        {"sp": "R", "en": "Certainly, madam. Two extra pillows and a universal adapter for room 408, free of charge. I'll send someone up right away.", "vi": "Dạ vâng thưa chị. Hai gối thêm và một ổ cắm chuyển đổi đa năng cho phòng 408, hoàn toàn miễn phí ạ. Em sẽ cho người mang lên ngay."},
+        {"sp": "G", "en": "Thank you so much. Also, I have an early tour tomorrow. Could you set a wake-up call for 6:15 AM?", "vi": "Cảm ơn bạn nhiều nhé. Ngoài ra sáng mai tôi có tour sớm. Bạn đặt cuộc gọi báo thức lúc 6 giờ 15 sáng giúp tôi được không?"},
+        {"sp": "R", "en": "Of course. Let me confirm: a wake-up call for room 408 at 6:15 AM tomorrow. Is there anything else I can assist you with tonight?", "vi": "Dạ được ạ. Em xác nhận lại: cuộc gọi báo thức cho phòng 408 lúc 6 giờ 15 sáng mai. Tối nay chị còn cần em hỗ trợ thêm gì nữa không ạ?"},
+        {"sp": "G", "en": "No, that's everything. Good night!", "vi": "Không, thế là đủ rồi. Chúc ngủ ngon nhé!"}
+      ],
+      "quiz": [
+        {
+          "q": "Khách phòng 408 yêu cầu mang lên những đồ gì?",
+          "options": ["2 khăn tắm và bàn ủi", "2 cái gối và 1 ổ cắm chuyển đổi", "1 chăn thêm và nước suối", "1 giường phụ và bàn ủi"],
+          "ans": 1,
+          "line_idx": 1,
+          "explain": "Khách xin 'two extra pillows and a UK power adapter'."
+        },
+        {
+          "q": "Khách đặt cuộc gọi báo thức vào lúc mấy giờ?",
+          "options": ["6:00 sáng", "6:15 sáng", "6:30 sáng", "6:50 sáng"],
+          "ans": 1,
+          "line_idx": 3,
+          "explain": "Khách nhờ đặt báo thức 'for 6:15 AM'."
+        },
+        {
+          "q": "Khách có phải trả thêm phí cho gối và ổ cắm không?",
+          "options": ["Có, 5 đô", "Phải cọc 10 đô", "Không, miễn phí (free of charge)", "Chỉ miễn phí gối"],
+          "ans": 2,
+          "line_idx": 2,
+          "explain": "Lễ tân xác nhận rõ 'free of charge'."
+        }
+      ]
+    },
+    {
+      "id": "u05-d2",
+      "tag": "Thực chiến · B1",
+      "title": "Xin trả phòng trễ lúc 4 giờ chiều và đặt xe ra sân bay",
+      "context": "Khách có chuyến bay tối nên muốn giữ phòng đến 4 giờ chiều; lễ tân báo rõ mức phụ thu nửa ngày và sắp xếp xe đón sân bay.",
+      "accent_note": "Lễ tân giọng Mỹ · Khách giọng Úc",
+      "voices": {
+        "R": "en-US-AndrewNeural",
+        "G": "en-AU-WilliamNeural"
+      },
+      "rate": "+0%",
+      "focus_terms": ["late check-out", "free of charge", "additional charge", "arrange an airport transfer", "store your luggage"],
+      "lines": [
+        {"sp": "G", "en": "Morning! My flight back to Sydney isn't until 8 PM tonight. Is it possible to get a late check-out around 4 PM?", "vi": "Chào buổi sáng! Chuyến bay về Sydney của tôi tận 8 giờ tối nay mới cất cánh. Tôi có thể trả phòng trễ tầm 4 giờ chiều được không?"},
+        {"sp": "R", "en": "Good morning, Mr. Reid. Let me check our arrivals for room 902. We can extend your check-out until 1 PM free of charge, or until 4 PM for an additional charge of 40 dollars, which is half a night's rate.", "vi": "Chào buổi sáng anh Reid. Để em kiểm tra lịch nhận phòng của phòng 902 nhé. Bên em hỗ trợ anh giữ phòng đến 1 giờ trưa miễn phí, hoặc đến 4 giờ chiều với phụ thu 40 đô, tương đương nửa đêm phòng ạ."},
+        {"sp": "G", "en": "40 dollars to stay until 4 PM sounds fair, especially so I can shower before the flight. Let's do that.", "vi": "40 đô để ở tới 4 giờ chiều cũng hợp lý, nhất là tôi có thể tắm rửa trước khi bay. Chốt phương án đó nhé."},
+        {"sp": "R", "en": "Wonderful! I have updated your room key so it works until 4 PM. Would you also like me to arrange an airport transfer for you?", "vi": "Tuyệt vời ạ! Em vừa cập nhật thẻ phòng để hoạt động tới 4 giờ chiều rồi. Anh có muốn em đặt luôn xe đưa ra sân bay không ạ?"},
+        {"sp": "G", "en": "Yes please, what time should I leave to avoid traffic?", "vi": "Có chứ, mấy giờ xuất phát thì tránh được kẹt xe nhỉ?"},
+        {"sp": "R", "en": "Since traffic gets heavy around 5 PM, I recommend leaving at 4:30 PM. A private sedan is 18 dollars and can be added to your room bill.", "vi": "Vì tầm 5 giờ chiều đường bắt đầu đông, em khuyên anh nên xuất phát lúc 4:30 chiều ạ. Xe sedan riêng giá 18 đô và có thể cộng thẳng vào hóa đơn phòng."}
+      ],
+      "quiz": [
+        {
+          "q": "Nếu khách muốn ở miễn phí thêm, khách được giữ phòng tới mấy giờ?",
+          "options": ["12 giờ trưa", "1 giờ trưa", "2 giờ chiều", "4 giờ chiều"],
+          "ans": 1,
+          "line_idx": 1,
+          "explain": "Lễ tân báo 'extend your check-out until 1 PM free of charge'."
+        },
+        {
+          "q": "Khách chọn phương án nào và phí là bao nhiêu?",
+          "options": ["Ở đến 1 giờ trưa, miễn phí", "Ở đến 4 giờ chiều, phụ thu 40 đô", "Ở thêm 1 đêm, 80 đô", "Gửi hành lý ở sảnh"],
+          "ans": 1,
+          "line_idx": 2,
+          "explain": "Khách đồng ý trả 40 đô để giữ phòng tới 4 giờ chiều."
+        },
+        {
+          "q": "Lễ tân khuyên xe sân bay đón lúc mấy giờ và vì sao?",
+          "options": ["4:00 chiều vì sân bay xa", "4:30 chiều để tránh kẹt xe lúc 5 giờ", "5:30 chiều cho dư thời gian", "6:00 chiều vì đường vắng"],
+          "ans": 1,
+          "line_idx": 5,
+          "explain": "Lễ tân khuyên 'leaving at 4:30 PM' vì 'traffic gets heavy around 5 PM'."
+        }
+      ]
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "u05-r1",
+      "situation": "Khách gọi từ phòng 705 hỏi mượn bàn ủi để là áo sơ mi dự họp.",
+      "guest_voice": "en-US-BrianNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "Hello, this is room 705. Do you have an iron I could borrow for a quick meeting?",
+      "guest_vi": "Alo, phòng 705 đây. Bên bạn có bàn ủi cho tôi mượn một lát chuẩn bị họp không?",
+      "avoid_en": "Yes, wait, housekeeping bring soon.",
+      "avoid_why": "Câu thiếu động từ chính và không nhắc cả cầu là (ironing board).",
+      "model_en": "Certainly, sir. I'll send housekeeping up to room 705 with an iron and ironing board right away. Is there anything else I can assist you with?",
+      "model_vi": "Dạ vâng thưa anh. Em sẽ cho nhân viên buồng phòng mang bàn ủi và cầu là lên phòng 705 ngay ạ. Anh còn cần em hỗ trợ thêm gì nữa không ạ?",
+      "choices": [
+        {"en": "Yes, wait five minute, I tell staff.", "ok": false, "why": "Ngữ pháp lủng củng và thiếu chuyên nghiệp."},
+        {"en": "Certainly, sir. I'll send housekeeping up to room 705 with an iron and ironing board right away. Is there anything else I can assist you with?", "ok": true, "why": "Xác nhận lại số phòng, chủ động gửi kèm cầu là và kết câu hỏi mở chuẩn 5 sao."},
+        {"en": "Please come down to the lobby to take it.", "ok": false, "why": "Bàn ủi và cầu là cồng kềnh, buồng phòng luôn mang lên tận phòng khách."}
+      ]
+    },
+    {
+      "id": "u05-r2",
+      "situation": "Khách muốn trả phòng trễ lúc 3 giờ chiều nhưng hôm nay khách sạn kín khách đặt phòng đó.",
+      "guest_voice": "en-GB-SoniaNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "Could I keep my room until 3 PM today? My train leaves at 5.",
+      "guest_vi": "Hôm nay tôi giữ phòng đến 3 giờ chiều được không? Tàu của tôi 5 giờ mới chạy.",
+      "avoid_en": "No, another guest already booked your room.",
+      "avoid_why": "Từ chối thẳng mà không đưa ra phương án gửi hành lý và khu nghỉ chờ.",
+      "model_en": "I'm afraid we are fully booked today, so we'll need the room at noon. However, we can store your luggage free of charge and you are welcome to use our lounge and shower facilities.",
+      "model_vi": "Rất tiếc hôm nay khách sạn kín phòng nên bên em cần nhận lại phòng lúc 12 giờ trưa ạ. Tuy nhiên bên em có thể giữ hành lý miễn phí và mời chị dùng khu sảnh chờ cùng phòng tắm tiện ích ạ.",
+      "choices": [
+        {"en": "No, you must check out at 12 PM.", "ok": false, "why": "Từ chối cứng nhắc, dùng 'must' gây áp lực."},
+        {"en": "I'm afraid we are fully booked today, so we'll need the room at noon. However, we can store your luggage free of charge and you are welcome to use our lounge and shower facilities.", "ok": true, "why": "Từ chối mềm mại và lập tức đưa giải pháp thay thế rất chu đáo."},
+        {"en": "Okay, stay until 3 PM even if we are full.", "ok": false, "why": "Gây trễ phòng cho khách đến lượt sau."}
+      ]
+    },
+    {
+      "id": "u05-r3",
+      "situation": "Khách hỏi vì sao hôm nay đi chơi về mà phòng chưa được dọn.",
+      "guest_voice": "en-AU-NatashaNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "Excuse me, I just got back and noticed my room wasn't cleaned today.",
+      "guest_vi": "Xin lỗi, tôi mới về và thấy hôm nay phòng tôi chưa được dọn.",
+      "avoid_en": "Because you put the red sign on the door!",
+      "avoid_why": "Nghe như đang trách ngược khách hàng.",
+      "model_en": "I apologize for the inconvenience, madam. Our team noticed the Do Not Disturb sign earlier, so they respected your privacy. Would you like me to send housekeeping to make up your room right now?",
+      "model_vi": "Em xin lỗi vì sự bất tiện này ạ. Ban nãy nhân viên thấy biển Không làm phiền nên chưa dám vào ạ. Chị có muốn em cho buồng phòng lên dọn phòng mình ngay bây giờ không?",
+      "choices": [
+        {"en": "It's your fault because you left the Do Not Disturb sign on.", "ok": false, "why": "Cấm kỵ: không bao giờ đổ lỗi trực diện cho khách."},
+        {"en": "I apologize for the inconvenience, madam. Our team noticed the Do Not Disturb sign earlier, so they respected your privacy. Would you like me to send housekeeping to make up your room right now?", "ok": true, "why": "Giải thích tinh tế ('respected your privacy') và đề xuất giải quyết ngay."},
+        {"en": "Housekeeping already went home, wait until tomorrow.", "ok": false, "why": "Khách vẫn cần khăn sạch/dọn nhanh ngay trong buổi tối."}
+      ]
+    },
+    {
+      "id": "u05-r4",
+      "situation": "Khách thích khách sạn quá nên muốn gia hạn ở thêm 1 đêm nữa.",
+      "guest_voice": "en-GB-RyanNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "We're loving Saigon! Can we stay one extra night in the same room?",
+      "guest_vi": "Chúng tôi thích Sài Gòn quá! Có thể ở thêm một đêm nữa trong đúng phòng này không?",
+      "avoid_en": "Okay, give me money for one more night.",
+      "avoid_why": "Chưa kiểm tra hệ thống và cách nói hỏi tiền quá thô.",
+      "model_en": "We'd be delighted to extend your stay! Let me check availability so you can stay in the same room, and I'll confirm the rate for tomorrow night.",
+      "model_vi": "Bên em rất vui được gia hạn kỳ nghỉ cho anh chị ạ! Để em kiểm tra phòng trống để mình giữ nguyên phòng này và báo lại mức giá cho đêm mai nhé.",
+      "choices": [
+        {"en": "We'd be delighted to extend your stay! Let me check availability so you can stay in the same room, and I'll confirm the rate for tomorrow night.", "ok": true, "why": "Thể hiện sự niềm nở, kiểm tra hệ thống và xác nhận rõ giá đêm thêm."},
+        {"en": "Yes, pay me 85 dollars now.", "ok": false, "why": "Quá vội vàng và thiếu kiểm tra phòng trống trước."},
+        {"en": "Go book online yourself, I can't do it.", "ok": false, "why": "Lễ tân luôn hỗ trợ gia hạn trực tiếp tại quầy rất dễ dàng."}
+      ]
+    }
+  ]
+}

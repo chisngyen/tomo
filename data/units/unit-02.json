@@ -1,0 +1,416 @@
+{
+  "id": "u02",
+  "number": 2,
+  "code": "Ca 02",
+  "title": "Làm thủ tục nhận phòng",
+  "subtitle": "Check-in & Welcome",
+  "level": "A2",
+  "estimated_min": 20,
+  "goal": "Chào đón ấm áp, xin hộ chiếu và thẻ cọc đúng chuẩn, giải thích ngắn gọn bữa sáng, Wi-Fi và xử lý khách đến sớm.",
+  "tip": "Nhớ quy trình 5 nhịp khi check-in: Chào + Hỏi tên -> Xin hộ chiếu -> Giải thích thẻ cọc -> Giao thẻ phòng + Đọc tầng -> Báo giờ ăn sáng và Wi-Fi.",
+  "vocab": [
+    {
+      "id": "u02-v01",
+      "w": "check-in",
+      "pos": "n",
+      "ipa": "/ˈtʃek.ɪn/",
+      "vi": "thủ tục nhận phòng",
+      "note": "Danh từ có gạch nối ('check-in time'), động từ viết tách ('check in').",
+      "ex": "Our standard check-in time is 2 PM.",
+      "ex_vi": "Giờ nhận phòng tiêu chuẩn của khách sạn là 2 giờ chiều ạ."
+    },
+    {
+      "id": "u02-v02",
+      "w": "passport",
+      "pos": "n",
+      "ipa": "/ˈpæs.pɔːrt/",
+      "vi": "hộ chiếu",
+      "note": "Luôn dùng 'May I have your passport?' thay vì 'Give me your passport'.",
+      "ex": "May I have your passport for registration, please?",
+      "ex_vi": "Cho em mượn hộ chiếu để làm thủ tục đăng ký lưu trú ạ."
+    },
+    {
+      "id": "u02-v03",
+      "w": "registration form",
+      "pos": "n",
+      "ipa": "/ˌredʒ.ɪˈstreɪ.ʃən fɔːrm/",
+      "vi": "phiếu đăng ký nhận phòng",
+      "note": "Hoặc gọi ngắn là 'reg card' trong nội bộ khách sạn.",
+      "ex": "Could you please check the details and sign the registration form?",
+      "ex_vi": "Quý khách vui lòng kiểm tra thông tin và ký vào phiếu đăng ký ạ."
+    },
+    {
+      "id": "u02-v04",
+      "w": "signature",
+      "pos": "n",
+      "ipa": "/ˈsɪɡ.nə.tʃər/",
+      "vi": "chữ ký",
+      "note": "Danh từ của động từ 'sign'. Trọng âm rơi vào âm tiết đầu.",
+      "ex": "I just need your signature at the bottom of the page.",
+      "ex_vi": "Em chỉ cần chữ ký của anh ở cuối trang này thôi ạ."
+    },
+    {
+      "id": "u02-v05",
+      "w": "incidental",
+      "pos": "n",
+      "ipa": "/ˌɪn.sɪˈden.təl/",
+      "vi": "chi phí phát sinh (minibar, giặt ủi...)",
+      "note": "Thường dùng số nhiều 'incidentals' khi giải thích tiền cọc.",
+      "ex": "The deposit is only to cover incidentals such as minibar or room service.",
+      "ex_vi": "Khoản cọc chỉ để đảm bảo chi phí phát sinh như minibar hoặc gọi đồ ăn tại phòng ạ."
+    },
+    {
+      "id": "u02-v06",
+      "w": "pre-authorization",
+      "pos": "n",
+      "ipa": "/ˌpriː.ɔː.θər.əˈzeɪ.ʃən/",
+      "vi": "tạm khóa hạn mức thẻ (không trừ tiền)",
+      "note": "Từ sống còn để giải thích cho khách đỡ hoảng khi thấy tin nhắn ngân hàng.",
+      "ex": "This is just a temporary pre-authorization, not an actual charge.",
+      "ex_vi": "Đây chỉ là lệnh tạm giữ hạn mức thẻ, chưa phải giao dịch trừ tiền thật ạ."
+    },
+    {
+      "id": "u02-v07",
+      "w": "key card",
+      "pos": "n",
+      "ipa": "/ˈkiː kɑːrd/",
+      "vi": "thẻ từ mở cửa phòng",
+      "note": "Cũng dùng để quẹt thang máy và cắm bật điện trong phòng.",
+      "ex": "Here are two key cards for your room on the seventh floor.",
+      "ex_vi": "Đây là hai thẻ phòng của anh chị ở tầng bảy ạ."
+    },
+    {
+      "id": "u02-v08",
+      "w": "luggage",
+      "pos": "n",
+      "ipa": "/ˈlʌɡ.ɪdʒ/",
+      "vi": "hành lý",
+      "note": "Danh từ KHÔNG đếm được: không thêm 's' ('luggages' là sai), dùng 'pieces of luggage'.",
+      "ex": "We would be happy to store your luggage until your room is ready.",
+      "ex_vi": "Bên em rất sẵn lòng giữ hành lý giúp mình tới khi phòng sẵn sàng ạ."
+    },
+    {
+      "id": "u02-v09",
+      "w": "bellboy",
+      "pos": "n",
+      "ipa": "/ˈbel.bɔɪ/",
+      "vi": "nhân viên hành lý (bellman)",
+      "note": "Ở khách sạn 5 sao còn gọi lịch sự là 'bellman' hoặc 'bell attendant'.",
+      "ex": "Our bellboy will escort you to your room with your bags.",
+      "ex_vi": "Nhân viên hành lý sẽ dẫn anh chị lên phòng cùng vali ạ."
+    },
+    {
+      "id": "u02-v10",
+      "w": "elevator",
+      "pos": "n",
+      "ipa": "/ˈel.ə.veɪ.tər/",
+      "vi": "thang máy",
+      "note": "Tiếng Mỹ dùng 'elevator', tiếng Anh dùng 'lift' (nên nghe quen cả hai).",
+      "ex": "The elevators are just around the corner on your right.",
+      "ex_vi": "Thang máy nằm ngay góc rẽ bên tay phải của chị ạ."
+    },
+    {
+      "id": "u02-v11",
+      "w": "early check-in",
+      "pos": "n",
+      "ipa": "/ˈɜːr.li ˈtʃek.ɪn/",
+      "vi": "nhận phòng sớm hơn giờ quy định",
+      "note": "Rất hay gặp với khách bay chuyến đêm tới Việt Nam sáng sớm.",
+      "ex": "Early check-in before 11 AM is subject to availability.",
+      "ex_vi": "Nhận phòng sớm trước 11 giờ sáng tùy tình trạng phòng trống ạ."
+    },
+    {
+      "id": "u02-v12",
+      "w": "upgrade",
+      "pos": "n/v",
+      "ipa": "/ˈʌp.ɡreɪd/",
+      "vi": "nâng hạng phòng",
+      "note": "Rất tạo thiện cảm nếu khách sạn tặng nâng hạng miễn phí ('complimentary upgrade').",
+      "ex": "We are pleased to offer you a complimentary upgrade to a city-view room.",
+      "ex_vi": "Bên em hân hạnh tặng anh chị nâng hạng miễn phí lên phòng hướng thành phố ạ."
+    }
+  ],
+  "collocations": [
+    {
+      "id": "u02-c01",
+      "phrase": "fill out a form",
+      "gap_sentence": "Could you please ___ out this registration form?",
+      "answer": "fill",
+      "options": ["fill", "write", "draw", "make"],
+      "pattern": "cụm động từ",
+      "vi": "điền vào biểu mẫu",
+      "avoid": "Tránh nói 'write this form'. Anh-Anh cũng dùng 'fill in a form'.",
+      "ex": "Please fill out your email and phone number on this form.",
+      "ex_vi": "Quý khách vui lòng điền email và số điện thoại vào phiếu này ạ."
+    },
+    {
+      "id": "u02-c02",
+      "phrase": "present your passport",
+      "gap_sentence": "All guests are required to ___ their passport at check-in.",
+      "answer": "present",
+      "options": ["present", "open", "lend", "send"],
+      "pattern": "động từ + danh từ",
+      "vi": "xuất trình hộ chiếu",
+      "avoid": "Khi nói trực tiếp dùng 'May I see / have your passport?' cho tự nhiên.",
+      "ex": "Thank you for presenting your passport, I'll return it in a moment.",
+      "ex_vi": "Cảm ơn anh đã đưa hộ chiếu, em sẽ gửi lại ngay sau khi quét xong ạ."
+    },
+    {
+      "id": "u02-c03",
+      "phrase": "put a hold on a card",
+      "gap_sentence": "We will ___ a temporary hold of 50 dollars on your credit card.",
+      "answer": "put",
+      "options": ["put", "push", "keep", "stay"],
+      "pattern": "cụm cố định",
+      "vi": "tạm giữ một khoản trên thẻ tín dụng",
+      "avoid": "Đừng nói 'take 50 dollars' vì khách sẽ tưởng bị thu mất tiền.",
+      "ex": "We only put a hold on your card; it will be released at check-out.",
+      "ex_vi": "Bên em chỉ tạm giữ hạn mức thẻ thôi, sẽ mở lại khi anh trả phòng ạ."
+    },
+    {
+      "id": "u02-c04",
+      "phrase": "issue a key card",
+      "gap_sentence": "Let me ___ two key cards for room 608.",
+      "answer": "issue",
+      "options": ["issue", "do", "born", "push"],
+      "pattern": "động từ + danh từ",
+      "vi": "cấp/kích hoạt thẻ phòng",
+      "avoid": "Dùng 'issue' hoặc 'program' nghe rất chuẩn nghiệp vụ.",
+      "ex": "I have issued two key cards so you and your partner each have one.",
+      "ex_vi": "Em đã cấp hai thẻ phòng để anh và chị mỗi người cầm một thẻ ạ."
+    },
+    {
+      "id": "u02-c05",
+      "phrase": "complimentary upgrade",
+      "gap_sentence": "As a welcome gesture, we arranged a ___ upgrade for you.",
+      "answer": "complimentary",
+      "options": ["complimentary", "cheap", "zero", "gift"],
+      "pattern": "tính từ + danh từ",
+      "vi": "nâng hạng phòng miễn phí",
+      "avoid": "Nghe sang trọng hơn hẳn 'free upgrade'.",
+      "ex": "Enjoy your complimentary upgrade to our river-view floor.",
+      "ex_vi": "Chúc anh chị tận hưởng phòng nâng hạng miễn phí hướng sông ạ."
+    },
+    {
+      "id": "u02-c06",
+      "phrase": "store your luggage",
+      "gap_sentence": "We can safely ___ your luggage in our storage room.",
+      "answer": "store",
+      "options": ["store", "save", "hide", "park"],
+      "pattern": "động từ + danh từ",
+      "vi": "gửi/cất giữ hành lý giúp khách",
+      "avoid": "Không dùng 'save your luggage'.",
+      "ex": "Would you like us to store your luggage while you grab lunch?",
+      "ex_vi": "Chị có muốn gửi hành lý tại đây trong lúc đi ăn trưa không ạ?"
+    },
+    {
+      "id": "u02-c07",
+      "phrase": "sign at the bottom",
+      "gap_sentence": "Everything looks right. Could you just ___ at the bottom?",
+      "answer": "sign",
+      "options": ["sign", "mark", "name", "draw"],
+      "pattern": "động từ + cụm giới từ",
+      "vi": "ký tên ở phần cuối trang",
+      "avoid": "Rất ngắn gọn, dễ hiểu cho khách quốc tế.",
+      "ex": "Please review your stay dates and sign at the bottom here.",
+      "ex_vi": "Anh xem lại ngày lưu trú rồi ký ở góc dưới này giúp em ạ."
+    },
+    {
+      "id": "u02-c08",
+      "phrase": "tap your key card",
+      "gap_sentence": "Inside the elevator, please ___ your key card before pressing floor 8.",
+      "answer": "tap",
+      "options": ["tap", "hit", "knock", "beat"],
+      "pattern": "động từ + danh từ",
+      "vi": "chạm/quẹt thẻ từ",
+      "avoid": "Dùng 'tap' (chạm thẻ từ) hoặc 'swipe' (quẹt rãnh), tránh 'hit'.",
+      "ex": "Simply tap your key card on the sensor to unlock the door.",
+      "ex_vi": "Chỉ cần chạm nhẹ thẻ vào mắt đọc để mở cửa phòng ạ."
+    },
+    {
+      "id": "u02-c09",
+      "phrase": "standard check-in time",
+      "gap_sentence": "Our ___ check-in time is 2 PM, and check-out is at noon.",
+      "answer": "standard",
+      "options": ["standard", "normal", "basic", "common"],
+      "pattern": "tính từ + danh từ",
+      "vi": "giờ nhận phòng tiêu chuẩn",
+      "avoid": "Dùng 'standard check-in time' chuẩn văn phong khách sạn hơn 'normal time'.",
+      "ex": "Since you arrived before standard check-in time, your room is still being prepared.",
+      "ex_vi": "Vì anh tới trước giờ nhận phòng tiêu chuẩn nên phòng vẫn đang được dọn ạ."
+    },
+    {
+      "id": "u02-c10",
+      "phrase": "enjoy your stay",
+      "gap_sentence": "Here are your keys. We hope you ___ your stay with us!",
+      "answer": "enjoy",
+      "options": ["enjoy", "happy", "love", "like"],
+      "pattern": "cụm chào kết",
+      "vi": "chúc quý khách có kỳ nghỉ vui vẻ",
+      "avoid": "Câu kết vàng khi kết thúc mọi lượt check-in.",
+      "ex": "Please let us know if you need anything, and enjoy your stay.",
+      "ex_vi": "Cần gì anh chị cứ báo quầy nhé, chúc anh chị có kỳ nghỉ thật vui ạ."
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "u02-d1",
+      "tag": "Cơ bản · A2",
+      "title": "Check-in chuẩn cho khách đã đặt trước",
+      "context": "Khách đã đặt phòng qua mạng tới nhận phòng lúc 3 giờ chiều; lễ tân kiểm tra hộ chiếu, lấy cọc thẻ và dặn giờ ăn sáng cùng Wi-Fi.",
+      "accent_note": "Lễ tân giọng Mỹ · Khách giọng Anh",
+      "voices": {
+        "R": "en-US-JennyNeural",
+        "G": "en-GB-SoniaNeural"
+      },
+      "rate": "-8%",
+      "focus_terms": ["passport", "registration form", "signature", "put a hold on a card", "key card", "tap your key card", "enjoy your stay"],
+      "lines": [
+        {"sp": "R", "en": "Good afternoon and welcome to Saigon Harbor Hotel. Are you checking in today?", "vi": "Chào buổi chiều và chào mừng chị tới khách sạn Saigon Harbor. Hôm nay chị làm thủ tục nhận phòng ạ?"},
+        {"sp": "G", "en": "Yes, I have a reservation under Sarah Bennett for three nights.", "vi": "Đúng rồi, tôi đặt phòng dưới tên Sarah Bennett cho ba đêm."},
+        {"sp": "R", "en": "Thank you, Ms. Bennett. May I have your passport, please?", "vi": "Cảm ơn chị Bennett. Em xin mượn hộ chiếu của chị một chút ạ."},
+        {"sp": "G", "en": "Sure, here you go. I already paid online through Booking.", "vi": "Đây nhé. Tôi đã thanh toán online trên Booking rồi."},
+        {"sp": "R", "en": "Yes, I see your room is prepaid. We just need to put a 50-dollar temporary hold on a credit card for incidentals, and your signature at the bottom of the registration form.", "vi": "Dạ em thấy tiền phòng đã thanh toán trước rồi ạ. Bên em chỉ cần tạm giữ 50 đô trên thẻ tín dụng cho chi phí phát sinh và chữ ký của chị ở cuối phiếu đăng ký thôi ạ."},
+        {"sp": "G", "en": "No problem, here is my card.", "vi": "Không vấn đề gì, thẻ của tôi đây."},
+        {"sp": "R", "en": "All set! Here is your passport back and your key card for room 712 on the seventh floor. Remember to tap your key card in the elevator. Breakfast is served from 6:30 to 10 AM on the second floor, and the Wi-Fi password is written inside your key folder. Enjoy your stay!", "vi": "Xong hết rồi ạ! Em gửi lại hộ chiếu và thẻ phòng 712 ở tầng 7. Chị nhớ chạm thẻ trong thang máy nhé. Bữa sáng phục vụ từ 6:30 đến 10 giờ sáng ở tầng 2, mật khẩu Wi-Fi ghi trong bìa thẻ ạ. Chúc chị có kỳ nghỉ vui vẻ!"}
+      ],
+      "quiz": [
+        {
+          "q": "Vì sao lễ tân vẫn hỏi thẻ tín dụng dù khách đã trả tiền phòng online?",
+          "options": ["Thu thêm thuế VAT", "Tạm giữ cọc 50 đô cho chi phí phát sinh", "Thu phí bữa sáng", "Đổi tiền mặt"],
+          "ans": 1,
+          "line_idx": 4,
+          "explain": "Lễ tân giải thích rõ 'put a 50-dollar temporary hold on a credit card for incidentals'."
+        },
+        {
+          "q": "Phòng của chị Bennett ở tầng mấy và số bao nhiêu?",
+          "options": ["Tầng 2, phòng 212", "Tầng 7, phòng 712", "Tầng 7, phòng 720", "Tầng 12, phòng 1207"],
+          "ans": 1,
+          "line_idx": 6,
+          "explain": "Lễ tân nói 'room 712 on the seventh floor'."
+        },
+        {
+          "q": "Mật khẩu Wi-Fi được đặt ở đâu?",
+          "options": ["Dán trên tường thang máy", "Ghi trong bìa đựng thẻ phòng", "Gửi qua SMS", "Không cần mật khẩu"],
+          "ans": 1,
+          "line_idx": 6,
+          "explain": "Lễ tân dặn 'the Wi-Fi password is written inside your key folder'."
+        }
+      ]
+    },
+    {
+      "id": "u02-d2",
+      "tag": "Thực chiến · B1",
+      "title": "Khách bay đêm tới sớm lúc 10 giờ sáng",
+      "context": "Khách mệt vì chuyến bay sớm và muốn nhận phòng ngay, nhưng phòng chưa dọn xong; lễ tân khéo léo xử lý giữ hành lý và ưu tiên dọn phòng.",
+      "accent_note": "Lễ tân giọng Mỹ · Khách giọng Anh",
+      "voices": {
+        "R": "en-US-AndrewNeural",
+        "G": "en-GB-RyanNeural"
+      },
+      "rate": "+0%",
+      "focus_terms": ["early check-in", "standard check-in time", "store your luggage", "complimentary upgrade", "pre-authorization"],
+      "lines": [
+        {"sp": "G", "en": "Morning. I know I'm quite early, I just landed from London. Any chance my room is ready now?", "vi": "Chào buổi sáng. Tôi biết mình tới hơi sớm, tôi vừa hạ cánh từ London. Phòng tôi đã xong chưa nhỉ?"},
+        {"sp": "R", "en": "Welcome, Mr. Parker. Let me check with housekeeping right away. Our standard check-in time is 2 PM, and your deluxe twin is currently being cleaned.", "vi": "Chào mừng anh Parker. Để em kiểm tra ngay với bộ phận buồng phòng ạ. Giờ nhận phòng chuẩn là 2 giờ chiều và phòng Deluxe hai giường đơn của anh hiện đang được dọn."},
+        {"sp": "G", "en": "Ah, I'm pretty exhausted after a twelve-hour flight. How long will it take?", "vi": "À, tôi hơi đuối sau chuyến bay 12 tiếng. Phải chờ bao lâu nữa?"},
+        {"sp": "R", "en": "I completely understand. I will mark your room as priority so it should be ready around 11:30 AM. In the meantime, we can complete your registration and store your luggage safely, and you're welcome to relax in our lobby lounge with complimentary tea or coffee.", "vi": "Em rất hiểu ạ. Em sẽ báo ưu tiên dọn phòng mình để khoảng 11 giờ 30 là vào được. Trong lúc chờ, mình làm trước thủ tục đăng ký và gửi hành lý ở đây, rồi anh cứ nghỉ ngơi ở sảnh lounge kèm trà hoặc cà phê miễn phí nhé."},
+        {"sp": "G", "en": "That's really kind of you. Could you message me on WhatsApp as soon as it's ready?", "vi": "Bạn chu đáo quá. Khi nào xong bạn nhắn WhatsApp cho tôi ngay được không?"},
+        {"sp": "R", "en": "Certainly! Let's note down your number and handle the card pre-authorization now, so when you return you only need to pick up your key card.", "vi": "Dạ chắc chắn rồi! Mình ghi số điện thoại và quẹt tạm giữ cọc thẻ luôn bây giờ, để lát anh quay lại chỉ việc lấy thẻ lên thẳng phòng thôi ạ."}
+      ],
+      "quiz": [
+        {
+          "q": "Lễ tân dự kiến phòng của anh Parker sẽ sẵn sàng lúc mấy giờ?",
+          "options": ["10 giờ sáng", "11 giờ 30 sáng", "2 giờ chiều", "3 giờ chiều"],
+          "ans": 1,
+          "line_idx": 3,
+          "explain": "Lễ tân báo ưu tiên dọn để phòng sẵn sàng 'around 11:30 AM'."
+        },
+        {
+          "q": "Trong lúc chờ, lễ tân đề xuất hỗ trợ gì cho khách?",
+          "options": ["Hoàn tiền một đêm", "Cất giữ hành lý và mời trà/cà phê miễn phí ở lounge", "Chở khách đi dạo phố", "Cho ngủ tạm phòng nhân viên"],
+          "ans": 1,
+          "line_idx": 3,
+          "explain": "Lễ tân nói 'store your luggage safely' và 'relax in our lobby lounge with complimentary tea or coffee'."
+        },
+        {
+          "q": "Lễ tân làm trước thủ tục đăng ký và quẹt cọc thẻ để làm gì?",
+          "options": ["Thu thêm phí early check-in", "Để lát quay lại khách chỉ cần lấy thẻ phòng ngay", "Vì sợ khách hủy phòng", "Để báo công an ngay"],
+          "ans": 1,
+          "line_idx": 5,
+          "explain": "Lễ tân nói 'so when you return you only need to pick up your key card'."
+        }
+      ]
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "u02-r1",
+      "situation": "Khách bước tới quầy nói muốn check-in, bạn cần mượn hộ chiếu của khách.",
+      "guest_voice": "en-US-BrianNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "Hi, I'm checking in under the name Michael Chen.",
+      "guest_vi": "Chào bạn, tôi làm thủ tục nhận phòng dưới tên Michael Chen.",
+      "avoid_en": "Give me your passport.",
+      "avoid_why": "Câu mệnh lệnh thẳng nghe rất thô khi nói với khách hàng.",
+      "model_en": "Welcome, Mr. Chen. May I have your passport for a quick registration, please?",
+      "model_vi": "Chào mừng anh Chen. Cho em xin mượn hộ chiếu để đăng ký nhanh nhé ạ?",
+      "choices": [
+        {"en": "Give me your passport now.", "ok": false, "why": "Giọng ra lệnh, thiếu lịch sự."},
+        {"en": "Welcome, Mr. Chen. May I have your passport for a quick registration, please?", "ok": true, "why": "Gọi đúng họ khách ('Mr. Chen') và dùng cấu trúc xin lịch sự 'May I have... please?'."},
+        {"en": "Where is your passport? Show me.", "ok": false, "why": "Nghe như đang thẩm vấn thay vì đón tiếp."}
+      ]
+    },
+    {
+      "id": "u02-r2",
+      "situation": "Khách thấy tin nhắn ngân hàng báo 50 đô và lo lắng tưởng bị trừ tiền hai lần.",
+      "guest_voice": "en-AU-NatashaNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "Wait, why did my bank app show 50 dollars? I already paid for the room!",
+      "guest_vi": "Khoan đã, sao app ngân hàng báo 50 đô vậy? Tôi trả tiền phòng rồi mà!",
+      "avoid_en": "That is hotel rule, you must pay 50 dollars.",
+      "avoid_why": "Gây căng thẳng và làm khách hiểu nhầm là bị thu tiền thật.",
+      "model_en": "Don't worry, madam. That is only a temporary pre-authorization for incidentals, not an actual charge. It will be released automatically when you check out.",
+      "model_vi": "Chị đừng lo ạ. Đó chỉ là lệnh tạm khóa hạn mức cho chi phí phát sinh chứ chưa trừ tiền thật. Khoản này sẽ tự động mở lại khi chị trả phòng ạ.",
+      "choices": [
+        {"en": "That is our rule, you have to pay 50 dollars.", "ok": false, "why": "Trả lời cứng nhắc và nói sai bản chất (không phải thu tiền)."},
+        {"en": "Don't worry, madam. That is only a temporary pre-authorization for incidentals, not an actual charge. It will be released automatically when you check out.", "ok": true, "why": "Trấn an trước, phân biệt rõ 'pre-authorization' vs 'actual charge' và nói rõ lúc nào mở cọc."},
+        {"en": "I don't know, please call your bank.", "ok": false, "why": "Đẩy trách nhiệm khiến khách mất niềm tin."}
+      ]
+    },
+    {
+      "id": "u02-r3",
+      "situation": "Khách đến lúc 9 giờ sáng khi phòng chưa sẵn sàng và hỏi phải làm sao với 2 vali lớn.",
+      "guest_voice": "en-GB-RyanNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "I have two heavy suitcases. What can I do with them until 2 PM?",
+      "guest_vi": "Tôi có hai vali khá nặng. Giờ tới 2 giờ chiều biết để đâu bây giờ?",
+      "avoid_en": "You can put them in the corner there.",
+      "avoid_why": "Bảo khách tự để hành lý ở góc sảnh rất thiếu an toàn và thiếu chu đáo.",
+      "model_en": "We'd be happy to store your luggage in our secure luggage room for free. Here is your luggage tag to claim them later.",
+      "model_vi": "Bên em rất sẵn lòng cất giữ hành lý miễn phí trong phòng hành lý an toàn ạ. Em gửi anh thẻ nhận lại hành lý nhé.",
+      "choices": [
+        {"en": "Just leave them near the door, it's okay.", "ok": false, "why": "Không an toàn cho tài sản của khách."},
+        {"en": "We'd be happy to store your luggage in our secure luggage room for free. Here is your luggage tag to claim them later.", "ok": true, "why": "Dùng đúng cụm 'store your luggage' và nhắc thẻ giữ hành lý chuyên nghiệp."},
+        {"en": "You need to carry them until 2 PM.", "ok": false, "why": "Khách sạn nào cũng hỗ trợ giữ hành lý miễn phí cho khách nhận phòng."}
+      ]
+    },
+    {
+      "id": "u02-r4",
+      "situation": "Bạn vừa đưa thẻ phòng 508, cần dặn ngắn gọn cách dùng thang máy và giờ ăn sáng.",
+      "guest_voice": "en-GB-SoniaNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "Thank you! How do I get to my room, and what time is breakfast?",
+      "guest_vi": "Cảm ơn bạn! Tôi lên phòng bằng lối nào, và mấy giờ ăn sáng nhỉ?",
+      "avoid_en": "Go right, use card, eat morning 6:30.",
+      "avoid_why": "Cắt cụt động từ và sai cụm 'eat morning'.",
+      "model_en": "The elevators are to your right. Just tap your key card inside before pressing floor 5. Breakfast is served from 6:30 to 10 AM on the second floor.",
+      "model_vi": "Thang máy ở bên phải chị ạ. Chị chỉ cần chạm thẻ phòng bên trong rồi bấm tầng 5. Bữa sáng phục vụ từ 6:30 đến 10 giờ sáng ở tầng 2 ạ.",
+      "choices": [
+        {"en": "The elevators are to your right. Just tap your key card inside before pressing floor 5. Breakfast is served from 6:30 to 10 AM on the second floor.", "ok": true, "why": "Rõ ràng đủ 3 ý: hướng thang máy, cách quẹt thẻ, giờ và tầng ăn sáng."},
+        {"en": "Go straight, hit card in lift, breakfast morning floor 2.", "ok": false, "why": "Sai cấu trúc câu và thiếu giờ ăn sáng."},
+        {"en": "Read the paper inside the card, everything is there.", "ok": false, "why": "Bắt khách tự đọc nghe lạnh nhạt dù thông tin có ghi sẵn."}
+      ]
+    }
+  ]
+}

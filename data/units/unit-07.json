@@ -1,0 +1,415 @@
+{
+  "id": "u07",
+  "number": 7,
+  "code": "Ca 07",
+  "title": "Đồ thất lạc và tình huống khẩn cấp",
+  "subtitle": "Lost & Found & Emergencies",
+  "level": "B1",
+  "estimated_min": 20,
+  "goal": "Xác minh danh tính an ninh khi cấp lại thẻ phòng, tiếp nhận báo mất đồ bình tĩnh và hỗ trợ y tế hoặc khẩn cấp chính xác.",
+  "tip": "An ninh khách sạn là số 1: KHÔNG BAO GIỜ cấp thẻ mới hay đọc to số phòng của khách trước khi kiểm tra hộ chiếu hoặc xác minh họ tên + thông tin đăng ký.",
+  "vocab": [
+    {
+      "id": "u07-v01",
+      "w": "lost and found",
+      "pos": "n",
+      "ipa": "/ˌlɔːst ənd ˈfaʊnd/",
+      "vi": "bộ phận / sổ lưu đồ thất lạc",
+      "note": "Nơi lưu toàn bộ đồ khách bỏ quên ở sảnh, nhà hàng hoặc phòng.",
+      "ex": "Let me check our lost and found log right away.",
+      "ex_vi": "Để em kiểm tra sổ đồ thất lạc ngay lập tức ạ."
+    },
+    {
+      "id": "u07-v02",
+      "w": "belongings",
+      "pos": "n",
+      "ipa": "/bɪˈlɔːŋ.ɪŋz/",
+      "vi": "đồ đạc cá nhân",
+      "note": "Luôn dùng số nhiều; trang trọng hơn 'things' hoặc 'stuff'.",
+      "ex": "Please double-check that you haven't left any personal belongings behind.",
+      "ex_vi": "Quý khách nhớ kiểm tra kỹ để không bỏ quên đồ đạc cá nhân nhé ạ."
+    },
+    {
+      "id": "u07-v03",
+      "w": "locked out",
+      "pos": "adj",
+      "ipa": "/lɑːkt aʊt/",
+      "vi": "bị khóa ở ngoài phòng (quên thẻ bên trong)",
+      "note": "Khách hay nói: 'I locked myself out of my room'.",
+      "ex": "Don't worry if you're locked out; we can verify your ID and issue a new key card.",
+      "ex_vi": "Anh đừng lo nếu lỡ bị khóa ngoài phòng, bên em xác minh danh tính rồi cấp thẻ mới ngay ạ."
+    },
+    {
+      "id": "u07-v04",
+      "w": "deactivate",
+      "pos": "v",
+      "ipa": "/diːˈæk.tɪ.veɪt/",
+      "vi": "hủy kích hoạt / vô hiệu hóa (thẻ từ cũ)",
+      "note": "Từ quan trọng giúp khách yên tâm khi làm rơi mất thẻ phòng.",
+      "ex": "Once I program the new card, the lost key card will be deactivated automatically.",
+      "ex_vi": "Khi em tạo thẻ mới, thẻ bị mất sẽ tự động bị vô hiệu hóa ạ."
+    },
+    {
+      "id": "u07-v05",
+      "w": "reissue",
+      "pos": "v",
+      "ipa": "/ˌriːˈɪʃ.uː/",
+      "vi": "cấp lại (thẻ phòng, hóa đơn)",
+      "note": "Tiền tố 're-' nghĩa là làm lại.",
+      "ex": "I'll be happy to reissue a key card after verifying your name.",
+      "ex_vi": "Em rất sẵn lòng cấp lại thẻ phòng sau khi xác nhận lại tên của chị ạ."
+    },
+    {
+      "id": "u07-v06",
+      "w": "verify",
+      "pos": "v",
+      "ipa": "/ˈver.ə.faɪ/",
+      "vi": "xác minh (danh tính, thông tin)",
+      "note": "Luôn gắn kèm lý do 'for your security' để khách vui vẻ hợp tác.",
+      "ex": "For your security, may I verify your full name and date of birth?",
+      "ex_vi": "Để đảm bảo an ninh cho anh, em xin xác minh họ tên đầy đủ và ngày sinh ạ."
+    },
+    {
+      "id": "u07-v07",
+      "w": "safe",
+      "pos": "n",
+      "ipa": "/seɪf/",
+      "vi": "két sắt (trong tủ phòng)",
+      "note": "Danh từ là cái két sắt ('in-room safe'), khác với tính từ 'an toàn'.",
+      "ex": "If your in-room safe won't open, security can come up to reset it.",
+      "ex_vi": "Nếu két sắt trong phòng không mở được, an ninh sẽ lên hỗ trợ đặt lại mật khẩu ạ."
+    },
+    {
+      "id": "u07-v08",
+      "w": "pharmacy",
+      "pos": "n",
+      "ipa": "/ˈfɑːr.mə.si/",
+      "vi": "nhà thuốc tây",
+      "note": "Khách Anh-Úc còn gọi là 'chemist'.",
+      "ex": "There is a 24-hour pharmacy two minutes away on foot.",
+      "ex_vi": "Có nhà thuốc mở 24 giờ cách đây hai phút đi bộ ạ."
+    },
+    {
+      "id": "u07-v09",
+      "w": "clinic",
+      "pos": "n",
+      "ipa": "/ˈklɪn.ɪk/",
+      "vi": "phòng khám quốc tế / trạm y tế",
+      "note": "Cần thuộc tên 1-2 phòng khám quốc tế gần khách sạn có bác sĩ nói tiếng Anh.",
+      "ex": "We can call an English-speaking doctor or arrange a car to the international clinic.",
+      "ex_vi": "Bên em có thể gọi bác sĩ nói tiếng Anh hoặc đặt xe đưa chị tới phòng khám quốc tế ạ."
+    },
+    {
+      "id": "u07-v10",
+      "w": "ambulance",
+      "pos": "n",
+      "ipa": "/ˈæm.bjə.ləns/",
+      "vi": "xe cấp cứu",
+      "note": "Dùng cho ca khẩn cấp nặng (ngất, chấn thương, khó thở).",
+      "ex": "Please stay calm; we have already called an ambulance and notified our manager.",
+      "ex_vi": "Xin giữ bình tĩnh, bên em đã gọi xe cấp cứu và báo quản lý ngay rồi ạ."
+    },
+    {
+      "id": "u07-v11",
+      "w": "allergy",
+      "pos": "n",
+      "ipa": "/ˈæl.ər.dʒi/",
+      "vi": "dị ứng (đồ ăn, thuốc, bụi)",
+      "note": "Tính từ là 'allergic to...' ('I'm allergic to peanuts').",
+      "ex": "Do you have any food allergies we should inform the kitchen about?",
+      "ex_vi": "Quý khách có bị dị ứng món ăn nào để bên em báo trước cho nhà bếp không ạ?"
+    },
+    {
+      "id": "u07-v12",
+      "w": "emergency exit",
+      "pos": "n",
+      "ipa": "/ɪˈmɜːr.dʒən.si ˈek.sɪt/",
+      "vi": "lối thoát hiểm khẩn cấp",
+      "note": "Khi có báo cháy thật: luôn nhắc khách dùng cầu thang bộ thoát hiểm, KHÔNG dùng thang máy.",
+      "ex": "In case of fire, please use the emergency exit stairs and do not use the elevator.",
+      "ex_vi": "Trong trường hợp hỏa hoạn, xin vui lòng đi cầu thang thoát hiểm và không dùng thang máy ạ."
+    }
+  ],
+  "collocations": [
+    {
+      "id": "u07-c01",
+      "phrase": "verify your identity",
+      "gap_sentence": "For your safety, I need to ___ your identity before issuing a new key.",
+      "answer": "verify",
+      "options": ["verify", "prove", "look", "know"],
+      "pattern": "quy trình an ninh chuẩn",
+      "vi": "xác minh danh tính của khách",
+      "avoid": "Luôn mở bằng 'For your security / safety...' để khách thấy được bảo vệ chứ không bị nghi ngờ.",
+      "ex": "May I quickly verify your identity by checking your full name and email?",
+      "ex_vi": "Em xin xác minh nhanh danh tính bằng họ tên đầy đủ và email của anh nhé."
+    },
+    {
+      "id": "u07-c02",
+      "phrase": "deactivate the old card",
+      "gap_sentence": "Don't worry, we will ___ the old card so nobody else can enter your room.",
+      "answer": "deactivate",
+      "options": ["deactivate", "break", "kill", "stop"],
+      "pattern": "động từ + danh từ",
+      "vi": "vô hiệu hóa thẻ phòng cũ",
+      "avoid": "Tránh nói 'stop the old card' hay 'kill the card'.",
+      "ex": "Your lost key has been deactivated; only this new card will open the door.",
+      "ex_vi": "Thẻ bị mất đã bị vô hiệu hóa, giờ chỉ có thẻ mới này mở được cửa thôi ạ."
+    },
+    {
+      "id": "u07-c03",
+      "phrase": "leave something behind",
+      "gap_sentence": "I think I ___ my wallet behind in the taxi.",
+      "answer": "left",
+      "options": ["left", "forgot", "put", "dropped"],
+      "pattern": "cụm động từ",
+      "vi": "bỏ quên đồ lại đâu đó",
+      "avoid": "Đúng ngữ pháp khi có địa điểm đi kèm: 'leave + đồ + behind in...', tránh dùng 'forgot my wallet in the taxi'.",
+      "ex": "Could you describe the item you left behind in the restaurant?",
+      "ex_vi": "Chị vui lòng mô tả món đồ mình bỏ quên ở nhà hàng giúp em nhé."
+    },
+    {
+      "id": "u07-c04",
+      "phrase": "check with housekeeping",
+      "gap_sentence": "Let me ___ with housekeeping to see if they found your charger.",
+      "answer": "check",
+      "options": ["check", "ask", "call", "look"],
+      "pattern": "động từ + giới từ",
+      "vi": "liên hệ kiểm tra với bộ phận buồng phòng",
+      "avoid": "Rất tự nhiên, dùng 'check with + bộ phận/người' (nhớ giới từ 'with').",
+      "ex": "I'll check with housekeeping and our restaurant team right away.",
+      "ex_vi": "Em sẽ liên hệ hỏi ngay bộ phận buồng phòng và nhà hàng ạ."
+    },
+    {
+      "id": "u07-c05",
+      "phrase": "file a report",
+      "gap_sentence": "If your passport is missing, we can help you ___ a police report.",
+      "answer": "file",
+      "options": ["file", "do", "draw", "take"],
+      "pattern": "động từ + danh từ",
+      "vi": "lập biên bản / nộp đơn trình báo",
+      "avoid": "Cụm chuẩn cho trình báo mất đồ hoặc báo công an ('file a lost item report').",
+      "ex": "Let's file a lost and found report with your contact details so we can reach you.",
+      "ex_vi": "Mình lập biên bản báo mất đồ kèm thông tin liên hệ để khi tìm thấy bên em báo chị ngay nhé."
+    },
+    {
+      "id": "u07-c06",
+      "phrase": "contact the taxi company",
+      "gap_sentence": "Do you have the receipt? I can ___ the taxi company for you right now.",
+      "answer": "contact",
+      "options": ["contact", "talk", "speak", "tell"],
+      "pattern": "động từ + danh từ",
+      "vi": "liên hệ hãng taxi giúp khách",
+      "avoid": "Lưu ý 'contact' đi thẳng tân ngữ, KHÔNG thêm 'to' hay 'with' ('contact the company').",
+      "ex": "Let me contact the taxi company and ask them to check the back seat.",
+      "ex_vi": "Để em liên hệ hãng taxi nhờ kiểm tra hàng ghế sau giúp anh ngay ạ."
+    },
+    {
+      "id": "u07-c07",
+      "phrase": "call a doctor",
+      "gap_sentence": "You look pale. Would you like me to ___ a doctor to your room?",
+      "answer": "call",
+      "options": ["call", "invite", "order", "bring"],
+      "pattern": "động từ + danh từ",
+      "vi": "gọi bác sĩ hỗ trợ",
+      "avoid": "Cũng có thể nói 'arrange an on-call doctor' (bác sĩ trực gọi đến phòng).",
+      "ex": "We can call an English-speaking doctor for you anytime, day or night.",
+      "ex_vi": "Bên em có thể gọi bác sĩ nói tiếng Anh cho chị bất cứ lúc nào ạ."
+    },
+    {
+      "id": "u07-c08",
+      "phrase": "in case of emergency",
+      "gap_sentence": "___ case of emergency, please dial zero from any hotel phone.",
+      "answer": "In",
+      "options": ["In", "At", "On", "For"],
+      "pattern": "cụm giới từ cố định",
+      "vi": "trong trường hợp khẩn cấp",
+      "avoid": "Không thêm 'the' trước 'emergency' trong cụm cố định này.",
+      "ex": "In case of emergency, follow the green exit signs to the nearest stairwell.",
+      "ex_vi": "Trong trường hợp khẩn cấp, xin đi theo biển lối ra màu xanh tới cầu thang bộ gần nhất ạ."
+    },
+    {
+      "id": "u07-c09",
+      "phrase": "false alarm",
+      "gap_sentence": "Please stay calm; it was a ___ alarm during routine testing.",
+      "answer": "false",
+      "options": ["false", "wrong", "fake", "lie"],
+      "pattern": "tính từ + danh từ",
+      "vi": "báo động giả (báo cháy nhầm / kiểm tra định kỳ)",
+      "avoid": "Không dùng 'fake alarm' hay 'wrong alarm'.",
+      "ex": "We apologize for the fright. Our team confirmed it was just a false alarm.",
+      "ex_vi": "Em rất xin lỗi làm anh chị giật mình. Kỹ thuật xác nhận đó chỉ là báo động giả thôi ạ."
+    },
+    {
+      "id": "u07-c10",
+      "phrase": "keep it safe",
+      "gap_sentence": "We found your sunglasses in the lobby and ___ them safe at the front desk.",
+      "answer": "kept",
+      "options": ["kept", "saved", "held", "guarded"],
+      "pattern": "cụm cố định",
+      "vi": "cất giữ cẩn thận, an toàn",
+      "avoid": "Nghe rất ấm áp khi báo tin đã tìm thấy đồ giúp khách.",
+      "ex": "Don't worry, we'll keep your passport safe until you pick it up.",
+      "ex_vi": "Chị yên tâm, bên em sẽ giữ hộ chiếu thật cẩn thận tới khi chị xuống lấy ạ."
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "u07-d1",
+      "tag": "Cơ bản · A2",
+      "title": "Khách làm mất thẻ phòng và bị khóa bên ngoài",
+      "context": "Khách đi dạo về không thấy thẻ phòng đâu và lo lắng sợ người lạ nhặt được vào phòng; lễ tân xác minh danh tính, hủy thẻ cũ và cấp thẻ mới.",
+      "accent_note": "Lễ tân giọng Mỹ · Khách giọng Úc",
+      "voices": {
+        "R": "en-US-JennyNeural",
+        "G": "en-AU-NatashaNeural"
+      },
+      "rate": "-8%",
+      "focus_terms": ["locked out", "verify your identity", "deactivate the old card", "reissue", "safe"],
+      "lines": [
+        {"sp": "G", "en": "Hi, I'm so embarrassed. I think I lost my key card outside and now I'm locked out of room 607.", "vi": "Chào bạn, ngại quá. Hình như tôi làm rơi mất thẻ phòng ở ngoài rồi, giờ tôi bị khóa ngoài phòng 607."},
+        {"sp": "R", "en": "Don't worry at all, it happens all the time! For your security, may I verify your identity first? Could I see your ID or confirm your full name and email?", "vi": "Chị đừng ngại chút nào, chuyện này hay gặp lắm ạ! Để đảm bảo an ninh cho chị, em xin xác minh danh tính trước nhé. Chị cho em xem giấy tờ hoặc xác nhận họ tên đầy đủ và email ạ?"},
+        {"sp": "G", "en": "Sure, my name is Claire Dawson, and my email is claire.dawson at gmail dot com. Wait, what if someone found my old card?", "vi": "Được, tên tôi là Claire Dawson, email là claire.dawson@gmail.com. Khoan đã, lỡ có ai nhặt được thẻ cũ của tôi thì sao?"},
+        {"sp": "R", "en": "You're completely safe, Ms. Dawson. First, our key cards never have the room number printed on them. Second, as soon as I reissue this new card, it automatically deactivates the old card.", "vi": "Chị hoàn toàn yên tâm nhé chị Dawson. Thứ nhất, thẻ phòng bên em không bao giờ in số phòng lên thẻ. Thứ hai, ngay khi em cấp thẻ mới này, hệ thống sẽ tự động vô hiệu hóa thẻ cũ ạ."},
+        {"sp": "G", "en": "Oh, that's such a relief! Is there any fee for a lost key card?", "vi": "Ồ, nghe vậy yên tâm hẳn! Mất thẻ có bị tính phí gì không bạn?"},
+        {"sp": "R", "en": "No charge at all. Here is your new key card for room 607, and have a restful evening!", "vi": "Không tính phí đâu ạ. Em gửi chị thẻ mới phòng 607 nhé, chúc chị buổi tối nghỉ ngơi thoải mái!"}
+      ],
+      "quiz": [
+        {
+          "q": "Lễ tân làm gì ĐẦU TIÊN trước khi cấp thẻ mới cho chị Dawson?",
+          "options": ["Thu phí mất thẻ", "Xác minh danh tính (tên đầy đủ và email/giấy tờ)", "Gọi bảo vệ đi cùng", "Đổi sang phòng khác"],
+          "ans": 1,
+          "line_idx": 1,
+          "explain": "Lễ tân luôn 'verify your identity first' bằng giấy tờ hoặc tên đầy đủ + email."
+        },
+        {
+          "q": "Lễ tân nêu hai lý do nào để chị Dawson yên tâm không sợ người lạ vào phòng?",
+          "options": ["Có camera và bảo vệ ở hành lang", "Thẻ không in số phòng và thẻ cũ tự động bị vô hiệu hóa khi cấp thẻ mới", "Cửa có khóa vân tay", "Đổi mật khẩu két sắt"],
+          "ans": 1,
+          "line_idx": 3,
+          "explain": "Lễ tân giải thích 'never have the room number printed on them' và 'automatically deactivates the old card'."
+        },
+        {
+          "q": "Chị Dawson có phải trả tiền làm lại thẻ không?",
+          "options": ["Có, 5 đô", "Có, 10 đô", "Không mất phí (No charge at all)", "Cộng vào hóa đơn lúc check-out"],
+          "ans": 2,
+          "line_idx": 5,
+          "explain": "Lễ tân nói 'No charge at all'."
+        }
+      ]
+    },
+    {
+      "id": "u07-d2",
+      "tag": "Thực chiến · B1",
+      "title": "Khách bỏ quên ví trên taxi và cần thuốc đau bụng gấp",
+      "context": "Khách hốt hoảng vì quên ví trên xe taxi vừa đi về, đồng thời bị đau bụng cần mua thuốc; lễ tân hỗ trợ xử lý bình tĩnh từng việc một.",
+      "accent_note": "Lễ tân giọng Mỹ · Khách giọng Anh",
+      "voices": {
+        "R": "en-US-AndrewNeural",
+        "G": "en-GB-RyanNeural"
+      },
+      "rate": "+0%",
+      "focus_terms": ["leave something behind", "contact the taxi company", "file a report", "pharmacy", "call a doctor", "allergy"],
+      "lines": [
+        {"sp": "G", "en": "Excuse me, I need some help! I think I left my wallet behind in the taxi that just dropped me off ten minutes ago.", "vi": "Xin lỗi, tôi cần giúp gấp! Hình như tôi bỏ quên ví trên chiếc taxi vừa chở tôi về cách đây 10 phút."},
+        {"sp": "R", "en": "Please take a breath, sir, we'll help you right away. Did you book it through Grab or take a street taxi? And do you remember the color or company?", "vi": "Anh cứ bình tĩnh nhé, bên em hỗ trợ ngay ạ. Anh đặt qua Grab hay bắt taxi ngoài đường ạ? Anh có nhớ màu xe hay tên hãng không?"},
+        {"sp": "G", "en": "It was a green Mai Linh taxi, and I actually kept the paper receipt! Also, sorry, I'm having a bad stomachache, is there a pharmacy open now?", "vi": "Là taxi Mai Linh màu xanh lá, may quá tôi vẫn giữ hóa đơn giấy! Với lại xin lỗi, tôi đang hơi đau bụng nữa, giờ này có nhà thuốc nào mở không?"},
+        {"sp": "R", "en": "Having the receipt is fantastic, the driver's car number is right here. Let me contact the taxi company immediately and file a lost item report. For your stomachache, there's a 24-hour pharmacy directly across the street, or I can call an English-speaking doctor to your room if it gets worse.", "vi": "Còn hóa đơn là tuyệt quá, có sẵn số tài xe trên này rồi ạ. Để em gọi hãng taxi ngay và lập báo cáo đồ thất lạc. Còn về đau bụng, ngay bên kia đường có nhà thuốc 24 giờ, hoặc nếu đau nặng hơn em có thể gọi bác sĩ nói tiếng Anh lên phòng cho anh nhé."},
+        {"sp": "G", "en": "Thank you so much. Just to note, I have an allergy to aspirin.", "vi": "Cảm ơn bạn rất nhiều. Lưu ý giúp tôi là tôi bị dị ứng với thuốc aspirin nhé."},
+        {"sp": "R", "en": "I'll write that down in Vietnamese on a note so you can show the pharmacist clearly. Let me make this call to Mai Linh first and keep you updated right here.", "vi": "Em sẽ ghi rõ lưu ý đó bằng tiếng Việt ra giấy để anh đưa dược sĩ xem cho chuẩn nhé. Để em gọi hãng Mai Linh trước rồi báo tình hình cho anh ngay tại đây ạ."}
+      ],
+      "quiz": [
+        {
+          "q": "Nhờ món đồ nào mà lễ tân dễ dàng liên hệ đúng tài xế taxi?",
+          "options": ["Ảnh chụp biển số xe", "Hóa đơn giấy của hãng Mai Linh có số tài xe", "Lịch sử ứng dụng Grab", "Số điện thoại tài xế"],
+          "ans": 1,
+          "line_idx": 3,
+          "explain": "Khách giữ 'the paper receipt' của taxi Mai Linh, trên đó có 'the driver's car number'."
+        },
+        {
+          "q": "Khách lưu ý mình bị dị ứng với thứ gì?",
+          "options": ["Hải sản", "Đậu phộng", "Thuốc aspirin", "Kháng sinh penicillin"],
+          "ans": 2,
+          "line_idx": 4,
+          "explain": "Khách nói 'I have an allergy to aspirin'."
+        },
+        {
+          "q": "Lễ tân đã hỗ trợ thêm điều gì rất tinh tế khi khách đi mua thuốc?",
+          "options": ["Tự phát thuốc có sẵn ở quầy", "Viết lưu ý dị ứng bằng tiếng Việt ra giấy để khách đưa dược sĩ", "Bảo khách chờ tới sáng mai", "Chở khách vào bệnh viện ngay"],
+          "ans": 1,
+          "line_idx": 5,
+          "explain": "Lễ tân nói 'write that down in Vietnamese on a note so you can show the pharmacist clearly'."
+        }
+      ]
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "u07-r1",
+      "situation": "Một người lạ đến quầy hỏi số phòng của khách tên 'Sarah Bennett' và xin thêm một chiếc thẻ phòng.",
+      "guest_voice": "en-US-BrianNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "Hi, I'm Sarah Bennett's friend. What room is she in, and can you give me a spare key?",
+      "guest_vi": "Chào bạn, tôi là bạn của Sarah Bennett. Cô ấy ở phòng nào và cho tôi xin một thẻ dự phòng nhé?",
+      "avoid_en": "Sure, she is in room 712. Here is a key.",
+      "avoid_why": "VI PHẠM AN NINH NGHIÊM TRỌNG: tuyệt đối không tiết lộ số phòng hay cấp thẻ cho người không có tên trên hồ sơ.",
+      "model_en": "For our guests' privacy and security, I cannot share room numbers or issue key cards to unregistered guests. However, I would be happy to call Ms. Bennett's room to let her know you are in the lobby.",
+      "model_vi": "Vì quyền riêng tư và an ninh của khách, em không thể cung cấp số phòng hay cấp thẻ cho người chưa đăng ký lưu trú ạ. Tuy nhiên em rất sẵn lòng gọi lên phòng báo chị Bennett là anh đang chờ ở sảnh ạ.",
+      "choices": [
+        {"en": "She is in room 712, here is a spare key.", "ok": false, "why": "Vi phạm an ninh nghiêm trọng, nguy hiểm cho khách lưu trú."},
+        {"en": "For our guests' privacy and security, I cannot share room numbers or issue key cards to unregistered guests. However, I would be happy to call Ms. Bennett's room to let her know you are in the lobby.", "ok": true, "why": "Vừa giữ nguyên tắc an ninh tuyệt đối, vừa lịch sự và vẫn hỗ trợ gọi báo khách."},
+        {"en": "No! I don't believe you are her friend.", "ok": false, "why": "Nghe buộc tội khách, nên dẫn quy định an ninh chung của khách sạn."}
+      ]
+    },
+    {
+      "id": "u07-r2",
+      "situation": "Khách vừa ra sân bay gọi lại báo có vẻ đã bỏ quên sạc laptop trong phòng 508.",
+      "guest_voice": "en-AU-NatashaNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "Hi, I checked out of room 508 an hour ago and I think I left my laptop charger next to the bed!",
+      "guest_vi": "Chào bạn, tôi mới trả phòng 508 cách đây một tiếng và hình như bỏ quên sạc laptop cạnh giường!",
+      "avoid_en": "I don't see it here. Probably lost.",
+      "avoid_why": "Chưa gọi hỏi buồng phòng đã phủi tay khiến khách mất lòng tin.",
+      "model_en": "Don't worry, madam. Let me check with housekeeping immediately to inspect room 508. May I confirm your email or WhatsApp so I can get back to you within ten minutes and arrange to ship it or keep it safe?",
+      "model_vi": "Chị đừng lo ạ. Em sẽ liên hệ ngay với buồng phòng để kiểm tra phòng 508. Em xin xác nhận email hoặc WhatsApp để báo lại chị trong 10 phút và sắp xếp gửi chuyển phát hoặc giữ cẩn thận giúp chị nhé.",
+      "choices": [
+        {"en": "We are not responsible for lost items after check-out.", "ok": false, "why": "Lạnh lùng và máy móc dù có thể có điều khoản miễn trừ."},
+        {"en": "Don't worry, madam. Let me check with housekeeping immediately to inspect room 508. May I confirm your email or WhatsApp so I can get back to you within ten minutes and arrange to ship it or keep it safe?", "ok": true, "why": "Bình tĩnh trấn an, hành động ngay và hẹn rõ thời gian phản hồi."},
+        {"en": "Come back to the hotel and look yourself.", "ok": false, "why": "Khách đã ở ngoài sân bay, không thể quay lại tự tìm."}
+      ]
+    },
+    {
+      "id": "u07-r3",
+      "situation": "Khách hoảng hốt chạy xuống quầy hỏi khi chuông báo cháy kêu vài giây trong lúc bảo trì định kỳ.",
+      "guest_voice": "en-GB-SoniaNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "Why is the fire alarm ringing?! Is there a fire? Do we need to evacuate?",
+      "guest_vi": "Sao chuông báo cháy lại kêu?! Có cháy hả? Chúng tôi có cần sơ tán không?",
+      "avoid_en": "No fire, don't scare.",
+      "avoid_why": "Quá cộc và sai ngữ pháp ('don't scare'), chưa giải thích rõ nguyên nhân.",
+      "model_en": "Please stay calm, madam. Our engineering team has confirmed it was a false alarm during a brief sensor check. Everything is completely safe and no evacuation is needed.",
+      "model_vi": "Chị cứ yên tâm giữ bình tĩnh ạ. Đội kỹ thuật đã xác nhận đây chỉ là báo động giả trong lúc kiểm tra cảm biến ngắn thôi. Mọi thứ hoàn toàn an toàn và không cần sơ tán đâu ạ.",
+      "choices": [
+        {"en": "No fire, don't scare, go back to room.", "ok": false, "why": "Sai ngữ pháp và giọng điệu cụt lủn khi khách đang lo lắng."},
+        {"en": "Please stay calm, madam. Our engineering team has confirmed it was a false alarm during a brief sensor check. Everything is completely safe and no evacuation is needed.", "ok": true, "why": "Điềm tĩnh, dùng đúng cụm 'false alarm' và khẳng định an toàn rõ ràng."},
+        {"en": "I'm not sure, maybe wait and see if there is smoke.", "ok": false, "why": "Làm khách hoảng loạn thêm vì lễ tân không nắm tình hình."}
+      ]
+    },
+    {
+      "id": "u07-r4",
+      "situation": "Khách bị sốt cao vào ban đêm gọi xuống quầy hỏi cách gặp bác sĩ.",
+      "guest_voice": "en-GB-RyanNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "Hello, I have a high fever and feel really dizzy. Can you help me get a doctor?",
+      "guest_vi": "Alo, tôi đang sốt cao và chóng mặt lắm. Bạn giúp tôi gọi bác sĩ được không?",
+      "avoid_en": "Drink water and sleep, hospital is far.",
+      "avoid_why": "Tuyệt đối không tự ý tư vấn y tế thay bác sĩ khi khách sốt cao chóng mặt.",
+      "model_en": "I'm so sorry you're not feeling well, sir. We can either call our English-speaking on-call doctor to your room right now or arrange a car to the nearest international clinic. Would you like me to send our Duty Manager up to assist you?",
+      "model_vi": "Em rất tiếc khi anh thấy không khỏe ạ. Bên em có thể gọi bác sĩ nói tiếng Anh lên phòng ngay bây giờ hoặc đặt xe đưa anh tới phòng khám quốc tế gần nhất. Anh có muốn em mời Quản lý trực ca lên hỗ trợ anh không ạ?",
+      "choices": [
+        {"en": "I have some painkillers at the desk, take two.", "ok": false, "why": "Quy tắc an toàn khách sạn: lễ tân không tự ý phát thuốc uống cho khách."},
+        {"en": "I'm so sorry you're not feeling well, sir. We can either call our English-speaking on-call doctor to your room right now or arrange a car to the nearest international clinic. Would you like me to send our Duty Manager up to assist you?", "ok": true, "why": "Quan tâm đúng mực, đưa đúng hai lựa chọn y tế chuyên nghiệp và cử quản lý hỗ trợ."},
+        {"en": "Wait until 8 AM when the clinic opens.", "ok": false, "why": "Không để khách sốt cao chóng mặt chờ qua đêm."}
+      ]
+    }
+  ]
+}

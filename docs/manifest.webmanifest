@@ -1,0 +1,29 @@
+{
+  "name": "Front Desk English · Tiếng Anh Lễ Tân",
+  "short_name": "Front Desk",
+  "description": "App học tiếng Anh lễ tân khách sạn trình độ A2-B1: từ vựng, collocation, bài nghe 2 vai và phản xạ quầy.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f2f7",
+  "theme_color": "#0f766e",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
