@@ -52,6 +52,7 @@
     speakIdx: 0,
     speakMode: "self",    // self | choice
     speakHideGuest: false,
+    speakHint: false,
     speakRevealed: false,
     speakPicked: null
   };
@@ -496,7 +497,6 @@
       stageHtml = `
         <div class="ak-stage" data-v-flip="1">
           <div class="ak-word">${esc(cur.en)}</div>
-          ${cur.ipa ? `<div class="ak-ipa">${esc(cur.ipa)}</div>` : ""}
           ${S.vocFlipped ? `
             <div class="ak-ans">
               <div class="ak-mean">${esc(cur.vi)}</div>
@@ -593,9 +593,11 @@
   function renderWordRows(cards) {
     return cards.map((c) => {
       const off = Store.isOff(c.id);
-      const sub = c.kind === "colloc"
-        ? (c.trap || c.ex)
-        : (c.ipa ? `${c.ipa}  ${c.ex ? c.ex : ""}` : c.note);
+      const subHtml = c.kind === "word"
+        ? (c.ex ? highlightInSentence(c.ex, c.en) : esc(c.note || ""))
+        : c.kind === "colloc"
+          ? (c.ex ? highlightInSentence(c.ex, c.en) : esc(c.trap || ""))
+          : esc(c.note || "");
       return `
         <div class="rt-w ${off ? "is-off" : ""}" data-toggle-off="${esc(c.id)}" title="Bấm để bật hoặc tắt ôn từ này">
           <div class="rt-wt">
@@ -605,7 +607,7 @@
             <button class="rt-spk ${playingUrl === c.audio ? "is-playing" : ""}" data-play="${esc(c.audio)}" data-say="${esc(c.en)}" aria-label="Nghe ${esc(c.en)}">${IC.spk}</button>
             ${c.kind === "custom" ? `<button class="rt-spk" data-del-custom="${esc(c.id)}" aria-label="Xóa">${IC.trash}</button>` : ""}
           </div>
-          ${sub ? `<div class="rt-f">${c.kind === "word" && c.ex ? `${esc(c.ipa)}  ${highlightInSentence(c.ex, c.en)}` : esc(sub)}</div>` : ""}
+          ${subHtml ? `<div class="rt-f">${subHtml}</div>` : ""}
         </div>
       `;
     }).join("");
@@ -663,10 +665,7 @@
           ${DATA.nato.items.map((it) => `
             <button class="nato-tile" data-play="${esc(it.audio)}" data-say="${esc(it.sample)}">
               <span class="nato-letter">${esc(it.letter)}</span>
-              <div>
-                <div style="font-size:13.5px;font-weight:700">${esc(it.word)}</div>
-                <div style="font-size:11.5px;color:var(--muted)">${esc(it.ipa)}</div>
-              </div>
+              <span style="font-size:14px;font-weight:700">${esc(it.word)}</span>
             </button>
           `).join("")}
         </div>
@@ -847,7 +846,7 @@
       <div class="ng-play">
         <div class="ng-l">
           <div class="ng-cv" data-d-toggle="1" title="Bấm để phát hoặc tạm dừng">
-            <img src="${esc(cur.img)}" alt="${esc(cur.title)}">
+            <img src="${esc(cur.img)}" alt="">
             <span class="ng-lv">${esc(cur.levelBadge)}</span>
           </div>
 
@@ -926,7 +925,7 @@
                   const peek = !!S.listenPeek[`${cur.id}-${idx}`];
                   return `
                     <div class="ng-ln is-${ln.sp} ${ds.index === idx ? "is-on" : ""} ${peek ? "is-peek" : ""}" data-line-idx="${idx}">
-                      <img class="ng-ava-img" src="${esc(isR ? avas.R : avas.G)}" alt="${isR ? "Lễ tân" : "Khách"}">
+                      <img class="ng-ava-img" src="${esc(isR ? avas.R : avas.G)}" alt="">
                       <div class="ng-bb">
                         <div class="ng-tx">${highlightDialogue(ln.en, cur.focus_terms)}</div>
                         ${S.listenVi && (!S.listenHide || peek) ? `<div class="ng-vi">${esc(ln.vi)}</div>` : ""}
@@ -991,7 +990,7 @@
           return `
             <button class="ng-card ${isCur ? "is-cur" : ""} ${isD ? "is-done" : ""}" data-pick-dialogue="${esc(d.id)}">
               <div class="yp-thumb">
-                <img src="${esc(d.img)}" alt="${esc(d.title)}">
+                <img src="${esc(d.img)}" alt="">
                 ${badgeHtml}
                 <span class="ng-lv">${esc(d.levelBadge)}</span>
                 <span class="yp-dur">${mm(d.duration)}</span>
@@ -1009,6 +1008,27 @@
 
   /* ==================== TAB 3: LUYỆN NÓI ==================== */
 
+  function speakKeywords(unit, modelEn) {
+    const terms = [
+      ...unit.collocations.map((c) => c.phrase),
+      ...unit.vocab.map((v) => v.w)
+    ];
+    const hits = [];
+    const seen = new Set();
+    for (const t of terms) {
+      const re = buildTermRegex([t]);
+      if (re && re.test(modelEn)) {
+        const key = t.toLowerCase();
+        if (!seen.has(key)) { seen.add(key); hits.push(t); }
+      }
+      if (hits.length >= 3) break;
+    }
+    if (hits.length) return hits;
+    const stop = new Set(["sorry", "please", "would", "could", "should", "there", "their", "about", "while", "right", "thank", "hello", "morning", "madam"]);
+    const words = (modelEn.match(/[A-Za-z][A-Za-z'-]{3,}/g) || []).filter((w) => !stop.has(w.toLowerCase()));
+    return [...new Set(words)].slice(0, 3);
+  }
+
   function renderSpeakPage() {
     const u = getUnit(S.speakUnit);
     const items = u.roleplays;
@@ -1018,6 +1038,8 @@
     const choices = shuffle(cur.choices, cur.id);
     const st = Store.get();
     const unitDone = !!Store.getUnitSteps(u.id).roleplay;
+    const avas = DATA.avatars || { R: "img/ava-receptionist.webp", G: "img/ava-guest.webp" };
+    const hints = speakKeywords(u, cur.model_en);
 
     return `
       <div class="rt-tabs">
@@ -1046,36 +1068,52 @@
             <div class="ak-cnt">${idx + 1}/${items.length}</div>
           </div>
 
-          <div class="ak-stage" style="cursor:default;align-items:stretch;padding:16px 20px">
-            <div style="font-size:14px;font-weight:600;color:var(--muted);text-align:left;margin-bottom:10px">${esc(cur.situation)}</div>
-            <div class="sp-guest">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-                <span style="font-size:12px;font-weight:700;color:var(--muted)">Khách nói</span>
-                <button class="ak-spk ${playingUrl === cur.guest_audio ? "is-playing" : ""}" data-play="${esc(cur.guest_audio)}" data-say="${esc(cur.guest_en)}" aria-label="Nghe khách nói">${IC.spk}</button>
+          <div class="sp-stage">
+            <div class="sp-ctx">${esc(cur.situation)}</div>
+
+            <div class="sp-turn">
+              <img class="sp-ava" src="${esc(avas.G)}" alt="">
+              <div class="sp-bubble">
+                <div class="sp-bhead">
+                  <span class="sp-who">Khách nói</span>
+                  <button class="ak-spk ${playingUrl === cur.guest_audio ? "is-playing" : ""}" data-play="${esc(cur.guest_audio)}" data-say="${esc(cur.guest_en)}" aria-label="Nghe khách nói">${IC.spk}</button>
+                </div>
+                <div class="sp-quote ${S.speakHideGuest ? "is-blur" : ""}">${esc(cur.guest_en)}</div>
+                ${S.speakHideGuest ? "" : `<div class="sp-vi">${esc(cur.guest_vi)}</div>`}
               </div>
-              <div class="sp-quote ${S.speakHideGuest ? "is-blur" : ""}">${esc(cur.guest_en)}</div>
-              ${S.speakHideGuest ? "" : `<div class="ak-lit-vi">${esc(cur.guest_vi)}</div>`}
             </div>
 
-            ${isSelf && S.speakRevealed ? `
-              <div class="sp-compare">
-                <div class="sp-box is-no">
-                  <span class="sp-lbl">Đừng nói</span>
-                  <div style="font-weight:600;font-size:14px">${esc(cur.avoid_en)}</div>
-                  <div class="ak-lit-vi">${esc(cur.avoid_why)}</div>
-                </div>
-                <div class="sp-box is-ok">
-                  <div style="display:flex;align-items:center;justify-content:space-between">
-                    <span class="sp-lbl">Câu chuẩn lễ tân</span>
-                    <button class="ak-spk ${playingUrl === cur.model_audio ? "is-playing" : ""}" data-play="${esc(cur.model_audio)}" data-say="${esc(cur.model_en)}" aria-label="Nghe câu chuẩn">${IC.spk}</button>
+            ${isSelf ? `
+              <div class="sp-turn">
+                <img class="sp-ava" src="${esc(avas.R)}" alt="">
+                ${S.speakRevealed ? `
+                  <div class="sp-bubble sp-reply-ok">
+                    <div class="sp-bhead">
+                      <span class="sp-who is-ok">Câu chuẩn lễ tân</span>
+                      <button class="ak-spk ${playingUrl === cur.model_audio ? "is-playing" : ""}" data-play="${esc(cur.model_audio)}" data-say="${esc(cur.model_en)}" aria-label="Nghe câu chuẩn">${IC.spk}</button>
+                    </div>
+                    <div class="sp-quote">${esc(cur.model_en)}</div>
+                    <div class="sp-vi">${esc(cur.model_vi)}</div>
                   </div>
-                  <div style="font-weight:600;font-size:14px">${esc(cur.model_en)}</div>
-                  <div class="ak-lit-vi">${esc(cur.model_vi)}</div>
-                </div>
+                ` : `
+                  <div class="sp-bubble sp-prompt">
+                    <div class="sp-prompt-t">Tới lượt bạn đáp lại khách</div>
+                    <div class="sp-prompt-s">Thử nói thành tiếng câu trả lời của bạn trước khi mở đáp án.</div>
+                    ${S.speakHint && hints.length ? `
+                      <div class="sp-hints">
+                        ${hints.map((h) => `<span class="sp-hchip">${esc(h)}</span>`).join("")}
+                      </div>
+                    ` : (hints.length ? `<button class="sp-hint-btn" data-sp-hint="1">Gợi ý từ khóa</button>` : "")}
+                  </div>
+                `}
               </div>
-            ` : ""}
 
-            ${!isSelf ? `
+              ${S.speakRevealed ? `
+                <div class="sp-avoid">
+                  <b>Tránh nói:</b> "${esc(cur.avoid_en)}" (${esc(cur.avoid_why)})
+                </div>
+              ` : ""}
+            ` : `
               <div class="sp-choices">
                 ${choices.map((ch, ci) => {
                   const cls = S.speakPicked !== null ? (ch.ok ? "is-ok" : ci === S.speakPicked ? "is-no" : "") : "";
@@ -1087,7 +1125,7 @@
                   `;
                 }).join("")}
               </div>
-            ` : ""}
+            `}
           </div>
 
           <div class="ak-foot">
@@ -1110,17 +1148,20 @@
             </div>
             ${ringHtml(unitDone, `data-sp-unit-done="${esc(u.id)}"`, true)}
           </div>
-          <div class="rt-words">
+          <div class="rt-words sp-list">
             ${items.map((r, ri) => {
               const rDone = !!st.roleDone[r.id];
               return `
-                <div class="rt-w ${ri === idx ? "is-active" : ""}" data-sp-idx="${ri}">
-                  <div class="rt-wt">
-                    ${ringHtml(rDone, `data-sp-row-done="${esc(r.id)}"`)}
-                    <div class="rt-vi" style="font-weight:${ri === idx ? "700" : "500"}">${esc(r.situation)}</div>
-                    <button class="rt-spk" data-play="${esc(r.model_audio)}" data-say="${esc(r.model_en)}" aria-label="Nghe câu chuẩn">${IC.spk}</button>
+                <div class="sp-item ${ri === idx ? "is-active" : ""}" data-sp-idx="${ri}">
+                  ${ringHtml(rDone, `data-sp-row-done="${esc(r.id)}"`)}
+                  <div class="sp-item-body">
+                    <div class="sp-item-meta">
+                      <span>Tình huống ${ri + 1}</span>
+                      ${rDone ? `<span class="sp-done-tag">Đã luyện</span>` : ""}
+                    </div>
+                    <div class="sp-item-sit">${esc(r.situation)}</div>
                   </div>
-                  <div class="rt-f">${esc(r.model_en)}</div>
+                  ${rDone ? `<button class="rt-spk" data-play="${esc(r.model_audio)}" data-say="${esc(r.model_en)}" aria-label="Nghe câu chuẩn">${IC.spk}</button>` : ""}
                 </div>
               `;
             }).join("")}
@@ -1656,13 +1697,14 @@
     const spUnit = e.target.closest("[data-sp-unit]");
     if (spUnit) {
       S.speakUnit = spUnit.dataset.spUnit;
-      S.speakIdx = 0; S.speakRevealed = false; S.speakPicked = null;
+      S.speakIdx = 0; S.speakRevealed = false; S.speakPicked = null; S.speakHint = false;
       render();
       return;
     }
     const spMode = e.target.closest("[data-sp-mode]");
-    if (spMode) { S.speakMode = spMode.dataset.spMode; S.speakRevealed = false; S.speakPicked = null; render(); return; }
+    if (spMode) { S.speakMode = spMode.dataset.spMode; S.speakRevealed = false; S.speakPicked = null; S.speakHint = false; render(); return; }
     if (e.target.closest("[data-sp-hide]")) { S.speakHideGuest = !S.speakHideGuest; render(); return; }
+    if (e.target.closest("[data-sp-hint]")) { S.speakHint = true; render(); return; }
     if (e.target.closest("[data-sp-reveal]")) {
       S.speakRevealed = true;
       const cur = getUnit(S.speakUnit).roleplays[S.speakIdx];
@@ -1677,6 +1719,7 @@
       if (spGrade.dataset.spGrade === "1" && cur) Store.markRoleplay(cur.id, u.id, u.roleplays);
       S.speakIdx = (S.speakIdx + 1) % u.roleplays.length;
       S.speakRevealed = false;
+      S.speakHint = false;
       render();
       return;
     }
@@ -1694,6 +1737,7 @@
       const u = getUnit(S.speakUnit);
       S.speakIdx = (S.speakIdx + 1) % u.roleplays.length;
       S.speakPicked = null;
+      S.speakHint = false;
       render();
       return;
     }
@@ -1708,7 +1752,7 @@
     const spIdxEl = e.target.closest("[data-sp-idx]");
     if (spIdxEl) {
       S.speakIdx = Number(spIdxEl.dataset.spIdx);
-      S.speakRevealed = false; S.speakPicked = null;
+      S.speakRevealed = false; S.speakPicked = null; S.speakHint = false;
       render();
       return;
     }
