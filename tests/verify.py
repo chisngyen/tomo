@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end verification, icon generation, and desktop/mobile screenshots."""
+"""End-to-end verification and desktop/mobile screenshots for 4-tab Front Desk English."""
 
 from __future__ import annotations
 
@@ -32,18 +32,6 @@ def start_server() -> tuple[socketserver.TCPServer, int]:
     return httpd, port
 
 
-def generate_png_icons(browser) -> None:
-    svg_text = (DOCS / "icon.svg").read_text(encoding="utf-8")
-    for size in (192, 512):
-        page = browser.new_page(viewport={"width": size, "height": size}, device_scale_factor=1)
-        page.set_content(
-            f"<html><body style='margin:0;padding:0;background:transparent;overflow:hidden'>"
-            f"<div style='width:{size}px;height:{size}px'>{svg_text}</div></body></html>"
-        )
-        page.screenshot(path=str(DOCS / f"icon-{size}.png"), omit_background=True)
-        page.close()
-
-
 def assert_no_overflow(page, label: str) -> None:
     info = page.evaluate(
         "() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})"
@@ -53,7 +41,6 @@ def assert_no_overflow(page, label: str) -> None:
 
 
 def main() -> int:
-    # 1. Build & validate content.json
     res = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_site.py")], check=False)
     if res.returncode != 0:
         return res.returncode
@@ -67,7 +54,6 @@ def main() -> int:
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
-            generate_png_icons(browser)
 
             # ===== DESKTOP 1280x800 =====
             d_ctx = browser.new_context(viewport={"width": 1280, "height": 800})
@@ -81,87 +67,62 @@ def main() -> int:
                 else None,
             )
 
+            # Landing directly on Từ vựng!
             page.goto(base_url, wait_until="networkidle")
-            page.wait_for_selector(".hero-shift")
-            assert_no_overflow(page, "desktop-today")
-            page.screenshot(path=str(SHOTS / "desktop-01-today.png"))
+            page.wait_for_selector(".card-stage")
+            assert_no_overflow(page, "desktop-vocab-front")
+            page.click("[data-v-flip]")
+            page.wait_for_selector(".card-back")
+            assert_no_overflow(page, "desktop-vocab-back")
+            page.screenshot(path=str(SHOTS / "desktop-01-vocab.png"))
+            page.click('[data-v-grade="1"]')
 
-            # Shifts roadmap
-            page.locator('.sidebar [data-nav="shifts"]').click()
-            page.wait_for_selector(".shift-grid")
-            assert_no_overflow(page, "desktop-shifts")
-            page.screenshot(path=str(SHOTS / "desktop-02-shifts.png"))
-
-            # Unit 01 - Step 1 Vocab (flip + grade + type mode)
-            page.locator('.main [data-open-unit="u01"][data-open-step="vocab"]').first.click()
-            page.wait_for_selector(".flashcard-stage")
-            page.click("[data-vocab-flip]")
-            page.wait_for_selector(".fc-answer")
-            assert_no_overflow(page, "desktop-vocab")
-            page.screenshot(path=str(SHOTS / "desktop-03-vocab.png"))
-            page.click('[data-vocab-grade="1"]')
-
-            # Verify type mode
-            page.click('[data-vocab-mode="type"]')
-            page.wait_for_selector("#vocab-type-input")
-            page.fill("#vocab-type-input", "availability")
-            page.click('#vocab-type-form button[type="submit"]')
-            page.wait_for_selector(".pill-ok")
-
-            # Step 2 Collocation (cloze quiz)
-            page.click('[data-unit-step="colloc"]')
-            page.click('[data-colloc-mode="quiz"]')
+            # Collocation fill mode inside Từ vựng
+            page.click('[data-vocab-mode="colloc"]')
             page.wait_for_selector(".cloze-sentence")
             page.click('[data-colloc-pick="make"]')
-            page.wait_for_selector(".fc-trap")
-            assert_no_overflow(page, "desktop-colloc-quiz")
-            page.screenshot(path=str(SHOTS / "desktop-04-colloc.png"))
+            page.wait_for_selector(".card-trap")
+            assert_no_overflow(page, "desktop-colloc")
+            page.screenshot(path=str(SHOTS / "desktop-02-colloc.png"))
 
-            # Step 3 Listening (synced transcript + quiz)
-            page.click('[data-unit-step="listen"]')
+            # Tab 2: Luyện nghe
+            page.locator('.top-nav [data-tab="listen"]').click()
             page.wait_for_selector("#d-transcript")
+            assert_no_overflow(page, "desktop-listen")
+            page.screenshot(path=str(SHOTS / "desktop-03-listen.png"))
             page.click('[data-d-quiz="0"][data-d-opt="1"]')
             page.wait_for_selector(".quiz-explain")
-            assert_no_overflow(page, "desktop-listen")
-            page.screenshot(path=str(SHOTS / "desktop-05-listen.png"))
 
-            # Step 4 Roleplay
-            page.click('[data-unit-step="roleplay"]')
-            page.wait_for_selector(".guest-box")
-            page.click('[data-role-pick="0"]')
+            # Tab 3: Luyện nói
+            page.locator('.top-nav [data-tab="speak"]').click()
+            page.wait_for_selector(".guest-card")
+            page.click("[data-s-reveal]")
             page.wait_for_selector(".compare-grid")
-            assert_no_overflow(page, "desktop-roleplay")
-            page.screenshot(path=str(SHOTS / "desktop-06-roleplay.png"))
+            assert_no_overflow(page, "desktop-speak")
+            page.screenshot(path=str(SHOTS / "desktop-04-speak.png"))
 
-            # Review: add custom word + check backup export/import
-            page.locator('.sidebar [data-nav="review"]').click()
-            page.click('[data-review-sub="custom"]')
-            page.fill('#custom-word-form input[name="w"]', "bell desk")
-            page.fill('#custom-word-form input[name="vi"]', "quầy hành lý")
-            page.click('#custom-word-form button[type="submit"]')
-            page.wait_for_selector("text=bell desk")
-
-            # Backup code round-trip
-            page.locator(".sidebar [data-open-settings]").click()
-            code = page.input_value("#backup-code-box")
-            assert code.startswith("FD1:"), f"Invalid backup code: {code[:20]}"
-            page.locator(".modal-sheet [data-close-modal]").click()
-
-            # Lookup + NATO
-            page.locator('.sidebar [data-nav="lookup"]').click()
+            # Tab 4: Tra nhanh + NATO
+            page.locator('.top-nav [data-tab="lookup"]').click()
             page.fill("#lookup-search", "cọc")
-            page.wait_for_selector(".ref-row")
-            page.click('[data-lookup-sub="nato"]')
+            page.wait_for_selector(".item-row")
+            assert_no_overflow(page, "desktop-lookup")
+            page.screenshot(path=str(SHOTS / "desktop-05-lookup.png"))
+
+            page.click('[data-l-mode="nato"]')
             page.fill("#speller-input", "SCHMIDT")
             page.wait_for_selector(".speller-chip")
             assert_no_overflow(page, "desktop-nato")
-            page.screenshot(path=str(SHOTS / "desktop-07-nato.png"))
+            page.screenshot(path=str(SHOTS / "desktop-06-nato.png"))
 
-            # Dark mode screenshot on Today
-            page.locator('.sidebar [data-nav="today"]').click()
-            page.locator(".sidebar [data-toggle-theme]").click()
+            # Settings modal & dark mode check
+            page.click("[data-open-settings]")
+            code = page.input_value("#backup-code-box")
+            assert code.startswith("FD1:")
+            page.click("[data-close-modal]")
+            page.locator('.top-nav [data-tab="vocab"]').click()
+            page.click("[data-toggle-theme]")
             page.wait_for_selector('html[data-theme="dark"]')
-            page.screenshot(path=str(SHOTS / "desktop-08-dark.png"))
+            page.screenshot(path=str(SHOTS / "desktop-07-dark.png"))
             d_ctx.close()
 
             # ===== MOBILE 390x844 =====
@@ -183,38 +144,28 @@ def main() -> int:
 
             mpage.goto(base_url, wait_until="networkidle")
             mpage.wait_for_selector(".bottom-nav")
-            assert_no_overflow(mpage, "mobile-today")
-            mpage.screenshot(path=str(SHOTS / "mobile-01-today.png"))
-
-            mpage.locator('.main [data-open-unit="u01"][data-open-step="vocab"]').first.click()
-            mpage.click("[data-vocab-flip]")
-            mpage.wait_for_selector(".fc-answer")
+            mpage.click("[data-v-flip]")
+            mpage.wait_for_selector(".card-back")
             assert_no_overflow(mpage, "mobile-vocab")
-            mpage.screenshot(path=str(SHOTS / "mobile-02-vocab.png"))
+            mpage.screenshot(path=str(SHOTS / "mobile-01-vocab.png"))
 
-            mpage.click('[data-unit-step="colloc"]')
-            mpage.click('[data-colloc-mode="quiz"]')
-            mpage.wait_for_selector(".cloze-sentence")
-            assert_no_overflow(mpage, "mobile-colloc")
-            mpage.screenshot(path=str(SHOTS / "mobile-03-colloc.png"))
-
-            mpage.click('[data-unit-step="listen"]')
+            mpage.locator('.bottom-nav [data-tab="listen"]').click()
             mpage.wait_for_selector("#d-transcript")
             assert_no_overflow(mpage, "mobile-listen")
-            mpage.screenshot(path=str(SHOTS / "mobile-04-listen.png"))
+            mpage.screenshot(path=str(SHOTS / "mobile-02-listen.png"))
 
-            mpage.click('[data-unit-step="roleplay"]')
-            mpage.wait_for_selector(".guest-box")
-            mpage.click('[data-role-pick="0"]')
+            mpage.locator('.bottom-nav [data-tab="speak"]').click()
+            mpage.wait_for_selector(".guest-card")
+            mpage.click("[data-s-reveal]")
             mpage.wait_for_selector(".compare-grid")
-            assert_no_overflow(mpage, "mobile-roleplay")
-            mpage.screenshot(path=str(SHOTS / "mobile-05-roleplay.png"))
+            assert_no_overflow(mpage, "mobile-speak")
+            mpage.screenshot(path=str(SHOTS / "mobile-03-speak.png"))
 
-            mpage.click('.bottom-nav [data-nav="lookup"]')
-            mpage.click('[data-lookup-sub="nato"]')
-            mpage.fill("#speller-input", "HT4918")
-            assert_no_overflow(mpage, "mobile-nato")
-            mpage.screenshot(path=str(SHOTS / "mobile-06-nato.png"))
+            mpage.locator('.bottom-nav [data-tab="lookup"]').click()
+            mpage.fill("#lookup-search", "hóa đơn")
+            mpage.wait_for_selector(".item-row")
+            assert_no_overflow(mpage, "mobile-lookup")
+            mpage.screenshot(path=str(SHOTS / "mobile-04-lookup.png"))
 
             m_ctx.close()
             browser.close()
