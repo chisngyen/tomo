@@ -1,0 +1,356 @@
+{
+  "id": "t01",
+  "number": 1,
+  "code": "Unit 01",
+  "title": "Small Talk & Greeting",
+  "subtitle": "Chào hỏi, làm quen và bắt chuyện",
+  "level": "A2",
+  "estimated_min": 15,
+  "goal": "Bắt chuyện tự nhiên khi mới gặp, hỏi thăm nhau hằng ngày, chia sẻ công việc, sở thích và cuối tuần.",
+  "tip": "Đừng chỉ trả lời 'I'm fine, thank you, and you?'. Thử đáp ngắn tự nhiên như 'Pretty good, thanks! How about you?' rồi hỏi thêm một câu nhỏ.",
+  "vocab": [
+    {
+      "id": "t01-v01",
+      "w": "catch up",
+      "pos": "v",
+      "ipa": "/kætʃ ʌp/",
+      "vi": "trò chuyện cập nhật tình hình",
+      "note": "Rất hay dùng khi hẹn gặp lại bạn bè lâu ngày không nói chuyện.",
+      "ex": "It's so nice to catch up with you today!",
+      "ex_vi": "Hôm nay gặp nhau trò chuyện lại vui quá!"
+    },
+    {
+      "id": "t01-v02",
+      "w": "weekend",
+      "pos": "n",
+      "ipa": "/ˈwiːk.end/",
+      "vi": "cuối tuần",
+      "note": "Chủ đề mở đầu dễ nói nhất với bất kỳ ai ('How was your weekend?').",
+      "ex": "Do you have any fun plans for the weekend?",
+      "ex_vi": "Cuối tuần này bạn có dự định gì vui không?"
+    },
+    {
+      "id": "t01-v03",
+      "w": "hobby",
+      "pos": "n",
+      "ipa": "/ˈhɑː.bi/",
+      "vi": "sở thích cá nhân",
+      "note": "Số nhiều đổi 'y' thành 'ies' ('hobbies').",
+      "ex": "Cooking and taking photos are my favorite hobbies.",
+      "ex_vi": "Nấu ăn và chụp ảnh là hai sở thích tôi thích nhất."
+    },
+    {
+      "id": "t01-v04",
+      "w": "neighborhood",
+      "pos": "n",
+      "ipa": "/ˈneɪ.bər.hʊd/",
+      "vi": "khu phố / khu vực đang sống",
+      "note": "Từ rất tự nhiên để hỏi ai đó đang sống ở khu nào và quanh đó có gì hay.",
+      "ex": "I really love this neighborhood because it's quiet and green.",
+      "ex_vi": "Tôi rất thích khu phố này vì yên tĩnh và nhiều cây xanh."
+    },
+    {
+      "id": "t01-v05",
+      "w": "commute",
+      "pos": "n/v",
+      "ipa": "/kəˈmjuːt/",
+      "vi": "quãng đường đi làm hằng ngày",
+      "note": "Rất hay xuất hiện khi nói chuyện về công việc và giao thông.",
+      "ex": "My morning commute only takes about twenty minutes.",
+      "ex_vi": "Đường đi làm buổi sáng của tôi chỉ mất tầm 20 phút."
+    },
+    {
+      "id": "t01-v06",
+      "w": "relax",
+      "pos": "v",
+      "ipa": "/rɪˈlæks/",
+      "vi": "thư giãn / nghỉ ngơi",
+      "note": "Dùng kèm 'at home', 'with music', 'after work'.",
+      "ex": "On Sundays I just like to stay home and relax.",
+      "ex_vi": "Chủ Nhật tôi chỉ thích ở nhà nghỉ ngơi thư giãn thôi."
+    },
+    {
+      "id": "t01-v07",
+      "w": "weather",
+      "pos": "n",
+      "ipa": "/ˈweð.ər/",
+      "vi": "thời tiết",
+      "note": "Chủ đề bắt chuyện an toàn nhất khi mới gặp người lạ.",
+      "ex": "The weather is so nice and sunny today, isn't it?",
+      "ex_vi": "Hôm nay trời nắng đẹp quá, bạn thấy vậy không?"
+    },
+    {
+      "id": "t01-v08",
+      "w": "hang out",
+      "pos": "v",
+      "ipa": "/hæŋ aʊt/",
+      "vi": "đi chơi / tụ tập nhẹ nhàng",
+      "note": "Tự nhiên hơn hẳn 'go out to play' (người bản xứ chỉ dùng 'play' cho trẻ con hoặc thể thao).",
+      "ex": "I usually hang out with my friends on Saturday nights.",
+      "ex_vi": "Tôi thường đi chơi tụ tập với bạn bè vào tối thứ Bảy."
+    },
+    {
+      "id": "t01-v09",
+      "w": "friendly",
+      "pos": "adj",
+      "ipa": "/ˈfrend.li/",
+      "vi": "thân thiện",
+      "note": "Dù có đuôi '-ly' nhưng đây là tính từ, không phải trạng từ.",
+      "ex": "Everyone I've met in Saigon is super friendly.",
+      "ex_vi": "Mọi người tôi gặp ở Sài Gòn ai cũng siêu thân thiện."
+    },
+    {
+      "id": "t01-v10",
+      "w": "local",
+      "pos": "adj/n",
+      "ipa": "/ˈloʊ.kəl/",
+      "vi": "địa phương / bản xứ",
+      "note": "Rất hay đi với 'local food', 'local café', 'local market'.",
+      "ex": "I love trying local food whenever I visit a new city.",
+      "ex_vi": "Tôi thích thử đồ ăn địa phương mỗi khi đến một thành phố mới."
+    },
+    {
+      "id": "t01-v11",
+      "w": "enjoy",
+      "pos": "v",
+      "ipa": "/ɪnˈdʒɔɪ/",
+      "vi": "thích thú / tận hưởng",
+      "note": "Sau 'enjoy' động từ luôn thêm '-ing' ('enjoy cooking', không dùng 'enjoy to cook').",
+      "ex": "I really enjoy listening to podcasts in the evening.",
+      "ex_vi": "Tôi rất thích nghe podcast vào buổi tối."
+    },
+    {
+      "id": "t01-v12",
+      "w": "busy",
+      "pos": "adj",
+      "ipa": "/ˈbɪz.i/",
+      "vi": "bận rộn",
+      "note": "Đi kèm 'a busy week', 'busy with work'.",
+      "ex": "It's been a busy week, so I'm glad it's Friday!",
+      "ex_vi": "Tuần này bận quá nên mừng vì tới thứ Sáu rồi!"
+    }
+  ],
+  "collocations": [
+    {
+      "id": "t01-c01",
+      "phrase": "how's it going",
+      "gap_sentence": "Hey Alex! ___ it going today?",
+      "answer": "How's",
+      "options": ["How's", "What's", "Where's", "Who's"],
+      "pattern": "câu chào hỏi thăm tự nhiên",
+      "vi": "dạo này sao rồi / bạn ổn chứ",
+      "avoid": "Đáp nhanh bằng 'Pretty good, thanks! You?' thay vì câu cứng sách vở.",
+      "ex": "Hi Linh, how's it going? Good to see you!",
+      "ex_vi": "Chào Linh, dạo này sao rồi? Gặp lại bạn vui quá!"
+    },
+    {
+      "id": "t01-c02",
+      "phrase": "nice to meet you",
+      "gap_sentence": "I'm Linh. It's really ___ to meet you!",
+      "answer": "nice",
+      "options": ["nice", "well", "fun", "fine"],
+      "pattern": "câu chào lần đầu gặp",
+      "vi": "rất vui được gặp bạn",
+      "avoid": "Chỉ dùng lần đầu gặp; lần sau gặp lại thì nói 'Nice to see you again!'.",
+      "ex": "Nice to meet you, Sam! Are you new around here?",
+      "ex_vi": "Rất vui được gặp Sam! Bạn mới chuyển tới gần đây à?"
+    },
+    {
+      "id": "t01-c03",
+      "phrase": "what do you do",
+      "gap_sentence": "So, what do you ___ for a living?",
+      "answer": "do",
+      "options": ["do", "make", "work", "job"],
+      "pattern": "câu hỏi nghề nghiệp tự nhiên",
+      "vi": "bạn làm nghề gì",
+      "avoid": "Tự nhiên hơn hẳn câu dịch từ tiếng Việt 'What is your job?'.",
+      "ex": "What do you do? Do you work near here?",
+      "ex_vi": "Bạn làm công việc gì thế? Có làm gần đây không?"
+    },
+    {
+      "id": "t01-c04",
+      "phrase": "in my free time",
+      "gap_sentence": "In my ___ time, I like baking and watching movies.",
+      "answer": "free",
+      "options": ["free", "empty", "open", "rest"],
+      "pattern": "cụm nói về sở thích",
+      "vi": "vào thời gian rảnh",
+      "avoid": "Không dùng 'in my empty time'.",
+      "ex": "I love going for a jog in my free time.",
+      "ex_vi": "Lúc rảnh tôi thích đi chạy bộ."
+    },
+    {
+      "id": "t01-c05",
+      "phrase": "hang out with friends",
+      "gap_sentence": "On weekends I usually ___ out with friends at a café.",
+      "answer": "hang",
+      "options": ["hang", "play", "stay", "walk"],
+      "pattern": "cụm động từ đời thường",
+      "vi": "đi chơi tụ tập với bạn bè",
+      "avoid": "Tránh dịch sát 'play with friends' khi nói về người lớn đi chơi.",
+      "ex": "Do you like to hang out with friends or chill at home?",
+      "ex_vi": "Bạn thích đi tụ tập với bạn bè hay thư giãn ở nhà?"
+    },
+    {
+      "id": "t01-c06",
+      "phrase": "spend time",
+      "gap_sentence": "I try to ___ time with my family every Sunday.",
+      "answer": "spend",
+      "options": ["spend", "use", "pay", "take"],
+      "pattern": "động từ + danh từ",
+      "vi": "dành thời gian",
+      "avoid": "Không dùng 'use time with my family'.",
+      "ex": "We spent a lot of time talking about travel.",
+      "ex_vi": "Tụi mình đã dành cả buổi nói chuyện về du lịch."
+    },
+    {
+      "id": "t01-c07",
+      "phrase": "grab a coffee",
+      "gap_sentence": "We should ___ a coffee together sometime next week!",
+      "answer": "grab",
+      "options": ["grab", "catch", "hold", "pick"],
+      "pattern": "cụm rủ đi uống nước",
+      "vi": "đi làm một ly cà phê",
+      "avoid": "Rất thoải mái và bản xứ hơn 'drink a cup of coffee together'.",
+      "ex": "Hey, do you want to grab a coffee after work?",
+      "ex_vi": "Này, tan làm đi làm ly cà phê không?"
+    },
+    {
+      "id": "t01-c08",
+      "phrase": "stay in touch",
+      "gap_sentence": "Let's swap Instagram so we can ___ in touch!",
+      "answer": "stay",
+      "options": ["stay", "live", "hold", "put"],
+      "pattern": "cụm kết buổi làm quen",
+      "vi": "giữ liên lạc nhé",
+      "avoid": "Cũng có thể dùng 'keep in touch'.",
+      "ex": "It was great chatting with you. Let's stay in touch!",
+      "ex_vi": "Nói chuyện với bạn vui lắm. Giữ liên lạc nhé!"
+    },
+    {
+      "id": "t01-c09",
+      "phrase": "by the way",
+      "gap_sentence": "Oh, ___ the way, I really like your jacket!",
+      "answer": "by",
+      "options": ["by", "on", "in", "at"],
+      "pattern": "cụm chuyển ý tự nhiên",
+      "vi": "à nhân tiện / tiện thể",
+      "avoid": "Cực hữu dụng khi muốn đổi sang chủ đề mới một cách mượt mà.",
+      "ex": "By the way, how long have you lived in this city?",
+      "ex_vi": "À nhân tiện, bạn sống ở thành phố này bao lâu rồi?"
+    },
+    {
+      "id": "t01-c10",
+      "phrase": "sounds great",
+      "gap_sentence": "Iced coffee at the park? That ___ great!",
+      "answer": "sounds",
+      "options": ["sounds", "hears", "listens", "talks"],
+      "pattern": "cụm hưởng ứng lời rủ",
+      "vi": "nghe tuyệt đấy / hay quá",
+      "avoid": "Dùng 'sounds' (nghe có vẻ), tránh nói 'hears great'.",
+      "ex": "Saturday afternoon sounds great to me!",
+      "ex_vi": "Chiều thứ Bảy nghe hợp lý quá luôn!"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "t01-d1",
+      "img": "t01-d1.webp",
+      "tag": "Everyday · A2",
+      "title": "Meeting a new friend over iced coffee",
+      "context": "Hai bạn trẻ mới quen ngồi uống cà phê ngoài trời, hỏi thăm nhau, nói về khu phố đang sống, sở thích rảnh rỗi và hẹn giữ liên lạc.",
+      "accent_note": "Giọng Mỹ · Giọng Anh",
+      "voices": {
+        "R": "en-US-JennyNeural",
+        "G": "en-GB-RyanNeural"
+      },
+      "rate": "-8%",
+      "focus_terms": ["how's it going", "neighborhood", "in my free time", "hang out", "grab a coffee", "stay in touch"],
+      "lines": [
+        {"sp": "G", "en": "Hey Linh! How's it going? Thanks for coming to grab a coffee today.", "vi": "Chào Linh! Dạo này sao rồi? Cảm ơn bạn hôm nay ra uống cà phê nhé."},
+        {"sp": "R", "en": "Pretty good, thanks! How's it going with you? How was your week?", "vi": "Khá ổn, cảm ơn bạn! Bạn thì sao? Tuần vừa rồi của bạn thế nào?"},
+        {"sp": "G", "en": "A little busy, honestly, so it's nice to sit outside and relax. I really like this neighborhood.", "vi": "Thật ra hơi bận chút, nên được ngồi ngoài trời thư giãn thích quá. Tôi thích khu phố này ghê."},
+        {"sp": "R", "en": "Right? This neighborhood is super chill, and there are so many nice cafés to grab a coffee.", "vi": "Đúng không? Khu phố này siêu yên bình, lại có quá trời quán đẹp để ngồi cà phê."},
+        {"sp": "G", "en": "Totally! By the way, what do you usually do in your free time on weekends?", "vi": "Chuẩn luôn! À nhân tiện, cuối tuần rảnh bạn thường thích làm gì?"},
+        {"sp": "R", "en": "In my free time, I love cooking new recipes and watching shows. Sometimes I hang out with friends at night.", "vi": "Lúc rảnh tôi thích nấu mấy món mới với xem phim. Thỉnh thoảng tối tôi đi tụ tập với bạn bè."},
+        {"sp": "G", "en": "That sounds fun! I also like to hang out at local markets and take photos in my free time.", "vi": "Nghe vui đấy! Lúc rảnh tôi cũng thích lượn chợ địa phương và chụp ảnh."},
+        {"sp": "R", "en": "Oh cool, you're into photography? Have you taken many photos around here yet?", "vi": "Ồ hay thế, bạn mê chụp ảnh à? Bạn chụp được nhiều ảnh quanh đây chưa?"},
+        {"sp": "G", "en": "Just a few so far. Everyone here is so friendly that it's easy to chat and snap street photos.", "vi": "Mới được vài tấm thôi. Mọi người ở đây thân thiện lắm nên dễ bắt chuyện và chụp ảnh đường phố."},
+        {"sp": "R", "en": "You should check out the riverside park at sunset. The light there is amazing!", "vi": "Bạn nên ghé công viên ven sông lúc hoàng hôn ấy. Ánh sáng ở đó đẹp lắm luôn!"},
+        {"sp": "G", "en": "Sounds great! Let's stay in touch so I can show you the photos next time.", "vi": "Nghe tuyệt đấy! Giữ liên lạc nhé để lần sau tôi cho bạn xem ảnh."},
+        {"sp": "R", "en": "Definitely! Let's stay in touch and grab a coffee again soon.", "vi": "Chắc chắn rồi! Giữ liên lạc và sớm đi cà phê tiếp nhé."}
+      ],
+      "quiz": []
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "t01-r1",
+      "situation": "Bạn gặp một người bạn nước ngoài mới quen ở quán cà phê, họ mỉm cười chào bạn trước.",
+      "guest_voice": "en-GB-RyanNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "Hey there! I'm Sam. Nice to meet you! How's it going?",
+      "guest_vi": "Chào bạn! Tôi là Sam. Rất vui được gặp bạn! Dạo này sao rồi?",
+      "avoid_en": "I'm fine, thank you, and you?",
+      "avoid_why": "Câu sách giáo khoa nghe hơi cứng trong cuộc trò chuyện đời thường.",
+      "model_en": "Hi Sam, nice to meet you! I'm doing pretty good, thanks. How about you?",
+      "model_vi": "Chào Sam, rất vui được gặp bạn! Tôi khá ổn, cảm ơn nhé. Bạn thì sao?",
+      "choices": [
+        {"en": "Hello. I am fine, thank you, and you?", "ok": false, "why": "Nghe như đọc bài học thuộc, thiếu tự nhiên."},
+        {"en": "Hi Sam, nice to meet you! I'm doing pretty good, thanks. How about you?", "ok": true, "why": "Thân thiện, ngắn gọn và mở lại câu hỏi mượt mà."},
+        {"en": "Yes, good. What is your name again?", "ok": false, "why": "Vừa nghe tên xong hỏi lại liền dễ gây hụt hẫng."}
+      ]
+    },
+    {
+      "id": "t01-r2",
+      "situation": "Người bạn mới hỏi bạn thường thích làm gì vào cuối tuần hoặc lúc rảnh.",
+      "guest_voice": "en-AU-NatashaNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "So, what do you usually like to do in your free time?",
+      "guest_vi": "Thế lúc rảnh bạn thường thích làm gì?",
+      "avoid_en": "I play with my friends and sleep.",
+      "avoid_why": "Người lớn đi chơi dùng 'hang out with friends', không dùng 'play with friends'.",
+      "model_en": "In my free time, I like to hang out with friends or just relax at home.",
+      "model_vi": "Lúc rảnh tôi thích đi chơi với bạn bè hoặc ở nhà nghỉ ngơi thư giãn thôi.",
+      "choices": [
+        {"en": "I play with friends in my empty time.", "ok": false, "why": "Sai cả hai cụm 'play with friends' và 'empty time'."},
+        {"en": "In my free time, I like to hang out with friends or just relax at home.", "ok": true, "why": "Dùng chuẩn 'in my free time', 'hang out' và 'relax', rất dễ nói."},
+        {"en": "Nothing, I do nothing all day.", "ok": false, "why": "Trả lời quá cụt làm câu chuyện bị chững lại."}
+      ]
+    },
+    {
+      "id": "t01-r3",
+      "situation": "Bạn muốn hỏi khéo xem người bạn mới sống ở khu nào và có thích khu đó không.",
+      "guest_voice": "en-US-BrianNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "I moved here about six months ago, and I'm still exploring the city.",
+      "guest_vi": "Tôi mới chuyển tới đây khoảng sáu tháng và vẫn đang khám phá thành phố.",
+      "avoid_en": "Where is your house? Is it good?",
+      "avoid_why": "Hỏi thẳng 'Where is your house?' nghe hơi riêng tư; hỏi 'Which neighborhood' tự nhiên hơn.",
+      "model_en": "Oh nice! Which neighborhood do you live in? Do you like it around there?",
+      "model_vi": "Ồ hay quá! Bạn đang sống ở khu nào thế? Quanh đó ở có thích không?",
+      "choices": [
+        {"en": "Tell me your exact home address.", "ok": false, "why": "Hỏi địa chỉ cụ thể quá riêng tư với người mới quen."},
+        {"en": "Oh nice! Which neighborhood do you live in? Do you like it around there?", "ok": true, "why": "Tự nhiên, lịch sự và dễ gợi mở câu chuyện tiếp."},
+        {"en": "Six months is short, okay.", "ok": false, "why": "Không hỏi tiếp làm cuộc trò chuyện đi vào ngõ cụt."}
+      ]
+    },
+    {
+      "id": "t01-r4",
+      "situation": "Nói chuyện rất vui và đã đến lúc chia tay, bạn muốn hẹn hôm nào đi cà phê nữa.",
+      "guest_voice": "en-GB-SoniaNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "I had such a great time chatting with you today! I should head home now.",
+      "guest_vi": "Hôm nay nói chuyện với bạn vui thật sự! Chắc tôi phải về bây giờ rồi.",
+      "avoid_en": "Okay, bye. Remember to message me.",
+      "avoid_why": "'Remember to message me' nghe hơi giống ra lệnh.",
+      "model_en": "Me too! Let's stay in touch and grab a coffee again sometime soon.",
+      "model_vi": "Tôi cũng vậy! Giữ liên lạc nhé, hôm nào rảnh mình lại đi cà phê tiếp.",
+      "choices": [
+        {"en": "Okay bye, don't forget me.", "ok": false, "why": "Nghe hơi kịch và không tự nhiên trong tiếng Anh đời thường."},
+        {"en": "Me too! Let's stay in touch and grab a coffee again sometime soon.", "ok": true, "why": "Gọn, ấm áp và dùng đúng 2 cụm vàng 'stay in touch' và 'grab a coffee'."},
+        {"en": "Go home safely, goodbye forever.", "ok": false, "why": "'Goodbye forever' nghĩa là vĩnh biệt!"}
+      ]
+    }
+  ]
+}

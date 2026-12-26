@@ -15,13 +15,12 @@ AUDIO_DIR = ROOT / "docs" / "audio"
 IMG_DIR = ROOT / "docs" / "img"
 OUT_PATH = ROOT / "docs" / "data" / "content.json"
 
-# Gói mở đầu: 4 chủ đề giao tiếp cơ bản hằng ngày gắn với quầy lễ tân Bcons (không thuần khách sạn).
-# Kho 8 ca khách sạn (u01..u08) và bài B1 (-d2) vẫn lưu nguyên trong data/units/, thêm vào đây khi cần mở rộng.
-ACTIVE_UNITS = ["b01", "b02", "b03", "b04"]
-ACTIVE_DIALOGUES = {"b01-d1", "b02-d1", "b03-d1", "b04-d1"}
+# Tomo - Everyday English (A2-B1)
+ACTIVE_UNITS = ["t01", "t02", "t03", "t04"]
+ACTIVE_DIALOGUES = {"t01-d1", "t02-d1", "t03-d1", "t04-d1"}
 
 ROUNDS = [
-    {"id": 1, "name": "Đợt 1", "title": "Giao tiếp cơ bản ở Bcons", "level": "A2", "ids": ["b01-d1", "b02-d1", "b03-d1", "b04-d1"]},
+    {"id": 1, "name": "Đợt 1", "title": "Giao tiếp tiếng Anh hằng ngày", "level": "A2", "ids": ["t01-d1", "t02-d1", "t03-d1", "t04-d1"]},
 ]
 ROUND_BY_ID = {did: r["id"] for r in ROUNDS for did in r["ids"]}
 
@@ -55,7 +54,7 @@ def check_audio(rel: str, errors: list[str]) -> str:
 def main() -> int:
     errors: list[str] = []
     timings = json.loads(TIMINGS_PATH.read_text(encoding="utf-8")) if TIMINGS_PATH.exists() else {}
-    nato = json.loads(NATO_PATH.read_text(encoding="utf-8"))
+    nato = json.loads(NATO_PATH.read_text(encoding="utf-8")) if NATO_PATH.exists() else {"title": "", "tip": "", "items": []}
     scan_forbidden_chars(nato, "nato", errors)
 
     for item in nato["items"]:
@@ -144,8 +143,8 @@ def main() -> int:
         units.append(u)
 
     avatars = {
-        "R": check_img("ava-receptionist.webp", errors),
-        "G": check_img("ava-guest.webp", errors),
+        "R": check_img("ava-me.webp", errors),
+        "G": check_img("ava-friend.webp", errors),
     }
 
     if errors:
@@ -157,8 +156,8 @@ def main() -> int:
     payload = {
         "version": 2,
         "meta": {
-            "app_name": "Lobi",
-            "tagline": "Giao tiếp tiếng Anh Bcons",
+            "app_name": "Tomo",
+            "tagline": "Everyday English",
             "units_count": len(units),
             **totals,
         },

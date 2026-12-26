@@ -1,21 +1,13 @@
-/* Front Desk English v4 - 3-Tab Obsidian UI with smooth sliding tabs, illustrated 4-episode rounds & vocab-woven listening */
+/* Tomo - Everyday English (3-Tab Obsidian UI with smooth sliding tabs, illustrated listening & everyday speaking) */
 (() => {
   const Store = window.FDStore;
   const AudioCtl = window.FDAudio;
 
   const TAB_NAME = {
-    b01: "Chào hỏi",
-    b02: "Điện thoại",
-    b03: "Chỉ đường",
-    b04: "Hỗ trợ",
-    u01: "Đặt phòng",
-    u02: "Nhận phòng",
-    u03: "Đánh vần",
-    u04: "Chỉ đường",
-    u05: "Yêu cầu phòng",
-    u06: "Phàn nàn",
-    u07: "Khẩn cấp",
-    u08: "Trả phòng"
+    t01: "Small Talk",
+    t02: "Food & Cafe",
+    t03: "Getting Around",
+    t04: "Plans & Help"
   };
 
   let DATA = null;
@@ -25,7 +17,7 @@
   const S = {
     // Từ vựng (giống roots.js + anki.js)
     vocKind: "word",      // mix | word | colloc | custom
-    vocSel: "b01",        // b01..b04 (hoặc u01..u08)
+    vocSel: "t01",        // t01..t04
     vocWay: "flip",       // flip | type
     vocAllMode: false,
     vocPane: "list",      // list | quiz | nato
@@ -41,8 +33,8 @@
     speller: "",
 
     // Luyện nghe (giống nghe.js: 4 bài / đợt, mặc định ẩn dịch cho thoáng)
-    listenRound: 1,       // 1..4
-    listenId: "b01-d1",
+    listenRound: 1,
+    listenId: "t01-d1",
     listenPane: "lines",  // lines | quiz
     listenHide: false,
     listenVi: false,
@@ -52,7 +44,7 @@
     dState: { time: 0, duration: 0, paused: true, index: -1, loopIndex: -1 },
 
     // Luyện nói (phản xạ giao tiếp)
-    speakUnit: "b01",
+    speakUnit: "t01",
     speakIdx: 0,
     speakMode: "self",    // self | choice
     speakHideGuest: false,
@@ -66,7 +58,7 @@
   let toastTimer = 0;
 
   const IC = {
-    brand: '<svg width="32" height="32" viewBox="0 0 512 512" aria-hidden="true"><defs><radialGradient id="lb-bg" cx="30%" cy="22%" r="85%"><stop offset="0%" stop-color="#27272a"/><stop offset="100%" stop-color="#141416"/></radialGradient><linearGradient id="lb-br" x1="20%" y1="15%" x2="85%" y2="88%"><stop offset="0%" stop-color="#fde68a"/><stop offset="52%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#lb-bg)"/><path d="M152 374V224a104 104 0 0 1 208 0v150" fill="none" stroke="#fafaf9" stroke-width="36" stroke-linecap="butt"/><path d="M116 374h280" fill="none" stroke="#fafaf9" stroke-width="30" stroke-linecap="round"/><circle cx="256" cy="248" r="40" fill="url(#lb-br)"/></svg>',
+    brand: '<svg width="32" height="32" viewBox="0 0 512 512" aria-hidden="true"><defs><radialGradient id="tm-bg" cx="30%" cy="22%" r="85%"><stop offset="0%" stop-color="#27272a"/><stop offset="100%" stop-color="#141416"/></radialGradient><linearGradient id="tm-ac" x1="20%" y1="15%" x2="85%" y2="88%"><stop offset="0%" stop-color="#fde68a"/><stop offset="52%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><rect width="512" height="512" rx="116" fill="url(#tm-bg)"/><path d="M156 146h200a58 58 0 0 1 58 58v82a58 58 0 0 1-58 58H246l-54 44a10 10 0 0 1-16-8v-36h-20a58 58 0 0 1-58-58v-82a58 58 0 0 1 58-58z" fill="none" stroke="#fafaf9" stroke-width="32" stroke-linejoin="round"/><circle cx="204" cy="245" r="24" fill="url(#tm-ac)"/><rect x="248" y="227" width="106" height="36" rx="18" fill="#fafaf9"/></svg>',
     book: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
     ear: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>',
     mic: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
@@ -103,7 +95,7 @@
     if (t === "someone") return "(?:you|me|him|her|them|us|someone|a\\s+guest)";
     if (t === "something") return "(?:[\\w']+(?:\\s+[\\w']+){0,2})";
     if (!isFirst && t === "a") return "(?:a|an|my|your|the|his|her)";
-    if (!isFirst && t === "your") return "(?:your|my|our|their|his|her)";
+    if (!isFirst && (t === "your" || t === "my")) return "(?:your|my|our|their|his|her)";
     if (IRR[t]) return `(?:${IRR[t]})`;
     const safe = escRe(t);
     if (t.length >= 4 && /^[a-z-]+$/.test(t)) {
@@ -742,7 +734,7 @@
     const isDone = !!Store.getUnitSteps(u.id)[stepKey];
     const cards = cardsForSet(S.vocKind, u.id);
     const hasQuiz = S.vocKind === "colloc";
-    const hasNato = S.vocKind === "word" && (u.id === "b02" || u.id === "u03");
+    const hasNato = false;
     const hasBar = hasQuiz || hasNato;
     const activePane = hasQuiz ? (S.vocPane === "quiz" ? "quiz" : "list")
       : hasNato ? (S.vocPane === "nato" ? "nato" : "list")
@@ -844,7 +836,7 @@
     const roundItems = curRound
       ? curRound.ids.map((id) => list.find((d) => d.id === id)).filter(Boolean)
       : list.slice(0, 4);
-    const avas = DATA.avatars || { R: "img/ava-receptionist.webp", G: "img/ava-guest.webp" };
+    const avas = DATA.avatars || { R: "img/ava-me.webp", G: "img/ava-friend.webp" };
 
     return `
       <div class="ng-play">
@@ -952,7 +944,7 @@
           </div>
           ${curRound ? `<div class="ld-round-note">${esc(curRound.title)} (${esc(curRound.level)}) - Nghe lặp kỹ 4 bài này rồi mới sang đợt sau</div>` : ""}
         ` : `
-          <div style="font-size:14.5px;font-weight:700;color:var(--text)">${roundItems.length} bài nghe cơ bản (${roundItems.filter((d) => !!st.dialogDone[d.id]).length}/${roundItems.length})</div>
+          <div style="font-size:14.5px;font-weight:700;color:var(--text)">${roundItems.length} bài nghe giao tiếp (${roundItems.filter((d) => !!st.dialogDone[d.id]).length}/${roundItems.length})</div>
           <div class="ld-round-note">Nghe đi nghe lại 4 bài này cho quen tai và thuộc cách dùng câu</div>
         `}
       </div>
@@ -1017,7 +1009,7 @@
     const choices = shuffle(cur.choices, cur.id);
     const st = Store.get();
     const unitDone = !!Store.getUnitSteps(u.id).roleplay;
-    const avas = DATA.avatars || { R: "img/ava-receptionist.webp", G: "img/ava-guest.webp" };
+    const avas = DATA.avatars || { R: "img/ava-me.webp", G: "img/ava-friend.webp" };
     const hints = speakKeywords(u, cur.model_en);
 
     return `
@@ -1043,7 +1035,7 @@
                 <button class="${!isSelf ? "is-on" : ""}" data-sp-mode="choice">Chọn câu</button>
               </div>
             </div>
-            <button class="ak-all ${S.speakHideGuest ? "is-on" : ""}" data-sp-hide="1">${S.speakHideGuest ? "Hiện lời khách" : "Ẩn lời khách"}</button>
+            <button class="ak-all ${S.speakHideGuest ? "is-on" : ""}" data-sp-hide="1">${S.speakHideGuest ? "Hiện câu mở" : "Ẩn câu mở"}</button>
             <div class="ak-cnt">${idx + 1}/${items.length}</div>
           </div>
 
@@ -1054,8 +1046,8 @@
               <img class="sp-ava" src="${esc(avas.G)}" alt="">
               <div class="sp-bubble">
                 <div class="sp-bhead">
-                  <span class="sp-who">Khách nói</span>
-                  <button class="ak-spk ${playingUrl === cur.guest_audio ? "is-playing" : ""}" data-play="${esc(cur.guest_audio)}" data-say="${esc(cur.guest_en)}" aria-label="Nghe khách nói">${IC.spk}</button>
+                  <span class="sp-who">Người đối diện</span>
+                  <button class="ak-spk ${playingUrl === cur.guest_audio ? "is-playing" : ""}" data-play="${esc(cur.guest_audio)}" data-say="${esc(cur.guest_en)}" aria-label="Nghe câu đối diện">${IC.spk}</button>
                 </div>
                 <div class="sp-quote ${S.speakHideGuest ? "is-blur" : ""}">${esc(cur.guest_en)}</div>
                 ${S.speakHideGuest ? "" : `<div class="sp-vi">${esc(cur.guest_vi)}</div>`}
@@ -1068,7 +1060,7 @@
                 ${S.speakRevealed ? `
                   <div class="sp-bubble sp-reply-ok">
                     <div class="sp-bhead">
-                      <span class="sp-who is-ok">Câu chuẩn lễ tân</span>
+                      <span class="sp-who is-ok">Câu đáp tự nhiên</span>
                       <button class="ak-spk ${playingUrl === cur.model_audio ? "is-playing" : ""}" data-play="${esc(cur.model_audio)}" data-say="${esc(cur.model_en)}" aria-label="Nghe câu chuẩn">${IC.spk}</button>
                     </div>
                     <div class="sp-quote">${esc(cur.model_en)}</div>
@@ -1076,7 +1068,7 @@
                   </div>
                 ` : `
                   <div class="sp-bubble sp-prompt">
-                    <div class="sp-prompt-t">Tới lượt bạn đáp lại khách</div>
+                    <div class="sp-prompt-t">Tới lượt bạn đáp lại</div>
                     <div class="sp-prompt-s">Thử nói thành tiếng câu trả lời của bạn trước khi mở đáp án.</div>
                     ${S.speakHint && hints.length ? `
                       <div class="sp-hints">
@@ -1165,7 +1157,7 @@
         <div class="topbar-inner">
           <div class="brand">
             <div class="brand-mark">${IC.brand}</div>
-            <div class="brand-title">Lobi</div>
+            <div class="brand-title">Tomo</div>
           </div>
 
           <nav class="ng-nav" id="desk-nav" aria-label="Mục chính">
@@ -1394,7 +1386,7 @@
     if (selEl) {
       S.vocSel = selEl.dataset.vocSel;
       S.vocAllMode = false;
-      if (S.vocPane === "nato" && S.vocSel !== "b02" && S.vocSel !== "u03") S.vocPane = "list";
+      if (S.vocPane === "nato") S.vocPane = "list";
       Store.setActiveUnit(S.vocSel);
       buildVocabQueue();
       if (S.vocKind === "colloc" && S.vocPane === "quiz") buildQuizQueue();
@@ -1836,7 +1828,7 @@
       return;
     }
 
-    const saved = Store.get().activeUnit || "b01";
+    const saved = Store.get().activeUnit || "t01";
     S.vocSel = getUnit(saved).id;
     S.speakUnit = S.vocSel;
     S.vocKind = learnedMixSets().length ? "mix" : "word";

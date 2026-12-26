@@ -1,0 +1,356 @@
+{
+  "id": "t03",
+  "number": 3,
+  "code": "Unit 03",
+  "title": "Getting Around & Shopping",
+  "subtitle": "Hỏi đường, đi lại và mua sắm",
+  "level": "A2",
+  "estimated_min": 15,
+  "goal": "Hỏi và chỉ đường ngắn gọn ngoài phố, hỏi khoảng cách đi bộ hay bắt xe, hỏi giá và mặc thử đồ khi đi mua sắm.",
+  "tip": "Mở lời hỏi người lạ ngoài đường luôn bắt đầu bằng 'Excuse me...' để nghe lịch sự, rồi dùng 3 bước ngắn: 'Go straight -> turn left -> across the street'.",
+  "vocab": [
+    {
+      "id": "t03-v01",
+      "w": "directions",
+      "pos": "n",
+      "ipa": "/dəˈrek.ʃənz/",
+      "vi": "hướng dẫn đường đi",
+      "note": "Thường dùng số nhiều 'ask for directions' (hỏi đường).",
+      "ex": "Excuse me, could I ask for quick directions to the park?",
+      "ex_vi": "Xin lỗi, cho tôi hỏi nhanh đường đi ra công viên với?"
+    },
+    {
+      "id": "t03-v02",
+      "w": "corner",
+      "pos": "n",
+      "ipa": "/ˈkɔːr.nər/",
+      "vi": "góc đường / góc phố",
+      "note": "Rất hay đi với 'on the corner' hoặc 'around the corner'.",
+      "ex": "Turn right at the corner and you'll see the bookstore.",
+      "ex_vi": "Rẽ phải ở góc đường là bạn thấy hiệu sách ngay."
+    },
+    {
+      "id": "t03-v03",
+      "w": "block",
+      "pos": "n",
+      "ipa": "/blɑːk/",
+      "vi": "đoạn phố (giữa hai ngã tư)",
+      "note": "Cách đo khoảng cách cực phổ biến khi chỉ đường đi bộ.",
+      "ex": "Just walk straight for two blocks.",
+      "ex_vi": "Cứ đi thẳng qua hai đoạn phố là tới."
+    },
+    {
+      "id": "t03-v04",
+      "w": "traffic",
+      "pos": "n",
+      "ipa": "/ˈtræf.ɪk/",
+      "vi": "giao thông / tình trạng kẹt xe",
+      "note": "Danh từ không đếm được: 'heavy traffic' (đông xe / kẹt xe).",
+      "ex": "Traffic gets pretty heavy around 5 PM.",
+      "ex_vi": "Tầm 5 giờ chiều đường hay kẹt xe lắm."
+    },
+    {
+      "id": "t03-v05",
+      "w": "nearby",
+      "pos": "adv/adj",
+      "ipa": "/ˌnɪrˈbaɪ/",
+      "vi": "ở gần đây",
+      "note": "Đứng cuối câu hỏi rất gọn: 'Is there an ATM nearby?'.",
+      "ex": "Is there a good noodle shop nearby?",
+      "ex_vi": "Quanh đây có quán phở hay bún nào ngon không?"
+    },
+    {
+      "id": "t03-v06",
+      "w": "pharmacy",
+      "pos": "n",
+      "ipa": "/ˈfɑːr.mə.si/",
+      "vi": "hiệu thuốc",
+      "note": "Anh-Mỹ gọi 'pharmacy / drugstore', Anh-Anh hay gọi 'chemist'.",
+      "ex": "There is a pharmacy right across the street.",
+      "ex_vi": "Có một hiệu thuốc ngay bên kia đường."
+    },
+    {
+      "id": "t03-v07",
+      "w": "price",
+      "pos": "n",
+      "ipa": "/praɪs/",
+      "vi": "giá cả",
+      "note": "Khi mua đồ dùng 'price'; hỏi nhanh: 'How much is this?'.",
+      "ex": "The price is really fair for the quality.",
+      "ex_vi": "Mức giá này khá hợp lý so với chất lượng."
+    },
+    {
+      "id": "t03-v08",
+      "w": "size",
+      "pos": "n",
+      "ipa": "/saɪz/",
+      "vi": "kích cỡ (quần áo, giày)",
+      "note": "Câu hỏi mua sắm cực hay dùng: 'Do you have this in medium?'.",
+      "ex": "Do you have this shirt in a smaller size?",
+      "ex_vi": "Áo này bên bạn có cỡ nhỏ hơn không?"
+    },
+    {
+      "id": "t03-v09",
+      "w": "try on",
+      "pos": "v",
+      "ipa": "/traɪ ɑːn/",
+      "vi": "mặc thử / đi thử",
+      "note": "Cụm động từ: 'try it on' (đại từ 'it' đứng ở giữa).",
+      "ex": "Excuse me, where can I try on these shoes?",
+      "ex_vi": "Xin lỗi, tôi có thể đi thử đôi giày này ở đâu nhỉ?"
+    },
+    {
+      "id": "t03-v10",
+      "w": "discount",
+      "pos": "n",
+      "ipa": "/ˈdɪs.kaʊnt/",
+      "vi": "giảm giá / ưu đãi",
+      "note": "Hay đi với 'on sale' (đang giảm giá) hoặc 'student discount'.",
+      "ex": "Everything on this rack has a 20 percent discount today.",
+      "ex_vi": "Đồ trên giá này hôm nay đều được giảm giá 20%."
+    },
+    {
+      "id": "t03-v11",
+      "w": "open",
+      "pos": "adj/v",
+      "ipa": "/ˈoʊ.pən/",
+      "vi": "mở cửa",
+      "note": "Dùng như tính từ: 'Is the bookstore still open?'.",
+      "ex": "That convenience store is open 24 hours.",
+      "ex_vi": "Cửa hàng tiện lợi kia mở cửa suốt 24 giờ."
+    },
+    {
+      "id": "t03-v12",
+      "w": "close",
+      "pos": "v",
+      "ipa": "/kloʊz/",
+      "vi": "đóng cửa",
+      "note": "Động từ đọc /kloʊz/; tính từ 'gần' đọc /kloʊs/ ('pretty close').",
+      "ex": "What time does the shopping mall close tonight?",
+      "ex_vi": "Tối nay trung tâm thương mại mấy giờ đóng cửa?"
+    }
+  ],
+  "collocations": [
+    {
+      "id": "t03-c01",
+      "phrase": "excuse me",
+      "gap_sentence": "___ me, do you know where the nearest bus stop is?",
+      "answer": "Excuse",
+      "options": ["Excuse", "Sorry", "Pardon", "Hello"],
+      "pattern": "câu mở lời hỏi người lạ",
+      "vi": "xin lỗi cho tôi hỏi chút",
+      "avoid": "Dùng 'Excuse me' để thu hút sự chú ý; dùng 'Sorry' khi mình lỡ làm sai.",
+      "ex": "Excuse me, is this the right way to the book street?",
+      "ex_vi": "Xin lỗi, đi đường này ra phố sách có đúng không bạn?"
+    },
+    {
+      "id": "t03-c02",
+      "phrase": "go straight",
+      "gap_sentence": "Just ___ straight for about five minutes.",
+      "answer": "go",
+      "options": ["go", "move", "run", "look"],
+      "pattern": "cụm chỉ đường",
+      "vi": "đi thẳng",
+      "avoid": "Có thể nói 'go straight' hoặc 'walk straight ahead'.",
+      "ex": "Go straight past the traffic light, then look to your left.",
+      "ex_vi": "Bạn đi thẳng qua đèn giao thông rồi nhìn bên tay trái nhé."
+    },
+    {
+      "id": "t03-c03",
+      "phrase": "turn left",
+      "gap_sentence": "When you reach the park, ___ left.",
+      "answer": "turn",
+      "options": ["turn", "bend", "move", "change"],
+      "pattern": "cụm chỉ hướng",
+      "vi": "rẽ trái",
+      "avoid": "Ngắn gọn, dễ hiểu với mọi người đi đường.",
+      "ex": "Turn left at the second corner and you can't miss it.",
+      "ex_vi": "Rẽ trái ở góc đường thứ hai là thấy ngay, không lạc được đâu."
+    },
+    {
+      "id": "t03-c04",
+      "phrase": "turn right",
+      "gap_sentence": "Go past the bakery and ___ right.",
+      "answer": "turn",
+      "options": ["turn", "twist", "switch", "walk"],
+      "pattern": "cụm chỉ hướng",
+      "vi": "rẽ phải",
+      "avoid": "Nhớ nói thêm điểm mốc ('past the bakery', 'at the corner') cho dễ hình dung.",
+      "ex": "Turn right after the bridge, and the market is right there.",
+      "ex_vi": "Qua cầu rồi rẽ phải là tới chợ ngay."
+    },
+    {
+      "id": "t03-c05",
+      "phrase": "around the corner",
+      "gap_sentence": "There's a nice bakery just ___ the corner.",
+      "answer": "around",
+      "options": ["around", "behind", "next", "under"],
+      "pattern": "cụm chỉ chỗ rất gần",
+      "vi": "ngay góc rẽ bên cạnh",
+      "avoid": "Cực tự nhiên khi chỗ cần tìm chỉ cách 1-2 phút đi bộ.",
+      "ex": "Don't worry, the pharmacy is right around the corner.",
+      "ex_vi": "Yên tâm, hiệu thuốc ở ngay góc rẽ kế bên thôi."
+    },
+    {
+      "id": "t03-c06",
+      "phrase": "across the street",
+      "gap_sentence": "The coffee shop is right ___ the street from the cinema.",
+      "answer": "across",
+      "options": ["across", "over", "front", "through"],
+      "pattern": "cụm chỉ vị trí đối diện",
+      "vi": "ngay bên kia đường",
+      "avoid": "Nhớ giữ chữ 'the' ('across the street', không bỏ 'the').",
+      "ex": "Look across the street, you can see the green sign from here.",
+      "ex_vi": "Nhìn sang bên kia đường kìa, từ đây thấy luôn bảng hiệu màu xanh."
+    },
+    {
+      "id": "t03-c07",
+      "phrase": "how far is it",
+      "gap_sentence": "How ___ is it from here? Can I walk there?",
+      "answer": "far",
+      "options": ["far", "long", "near", "much"],
+      "pattern": "câu hỏi khoảng cách",
+      "vi": "đi tới đó bao xa",
+      "avoid": "Hỏi khoảng cách dùng 'How far is it?', hỏi thời gian đi dùng 'How long does it take?'.",
+      "ex": "How far is it to the night market on foot?",
+      "ex_vi": "Đi bộ ra chợ đêm cách đây bao xa nhỉ?"
+    },
+    {
+      "id": "t03-c08",
+      "phrase": "how much is this",
+      "gap_sentence": "Excuse me, how ___ is this tote bag?",
+      "answer": "much",
+      "options": ["much", "many", "price", "cost"],
+      "pattern": "câu hỏi giá cơ bản",
+      "vi": "cái này bao nhiêu tiền",
+      "avoid": "Số nhiều đổi thành 'How much are these?'.",
+      "ex": "How much is this sweater? Is it on sale?",
+      "ex_vi": "Cái áo len này bao nhiêu tiền vậy? Có đang giảm giá không?"
+    },
+    {
+      "id": "t03-c09",
+      "phrase": "try it on",
+      "gap_sentence": "I love this jacket! Can I ___ it on?",
+      "answer": "try",
+      "options": ["try", "wear", "put", "test"],
+      "pattern": "cụm mua sắm",
+      "vi": "mặc thử xem vừa không",
+      "avoid": "Đặt 'it' ở giữa: 'try it on', không nói 'try on it'.",
+      "ex": "Where are the fitting rooms? I'd like to try it on.",
+      "ex_vi": "Phòng thử đồ ở đâu nhỉ? Tôi muốn mặc thử cái này."
+    },
+    {
+      "id": "t03-c10",
+      "phrase": "just looking",
+      "gap_sentence": "Thanks, I'm ___ looking right now!",
+      "answer": "just",
+      "options": ["just", "only", "still", "yet"],
+      "pattern": "câu từ chối khéo khi vào shop",
+      "vi": "tôi chỉ đang xem qua thôi",
+      "avoid": "Cực kỳ lịch sự và tự nhiên mỗi khi nhân viên shop ra hỏi thăm.",
+      "ex": "I'm just looking, thanks! I'll let you know if I need help.",
+      "ex_vi": "Mình chỉ xem qua thôi, cảm ơn nhé! Cần gì mình gọi sau."
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "t03-d1",
+      "img": "t03-d1.webp",
+      "tag": "Everyday · A2",
+      "title": "Asking for directions and tips on the street",
+      "context": "Một bạn khách du lịch dừng hỏi đường ra phố sách và tìm quán ăn ngon gần đó; luyện nghe và chỉ đường ngắn gọn, thân thiện.",
+      "accent_note": "Giọng Mỹ · Giọng Úc",
+      "voices": {
+        "R": "en-US-AndrewNeural",
+        "G": "en-AU-NatashaNeural"
+      },
+      "rate": "-8%",
+      "focus_terms": ["excuse me", "go straight", "turn left", "around the corner", "across the street", "how far is it"],
+      "lines": [
+        {"sp": "G", "en": "Excuse me! Sorry to bother you, could you help me find the book street?", "vi": "Xin lỗi! Ngại quá phiền bạn chút, bạn chỉ giúp mình đường ra phố sách được không?"},
+        {"sp": "R", "en": "Of course, no problem! You're actually pretty close already.", "vi": "Được chứ, không sao đâu! Thật ra bạn đang ở khá gần rồi đó."},
+        {"sp": "G", "en": "Oh awesome! How far is it from here?", "vi": "Ồ tuyệt quá! Từ đây ra đó khoảng bao xa nhỉ?"},
+        {"sp": "R", "en": "Just about five minutes on foot. Go straight down this street for two blocks, then turn left at the coffee shop.", "vi": "Đi bộ tầm 5 phút thôi. Bạn cứ đi thẳng đường này hai đoạn phố, rồi rẽ trái chỗ quán cà phê."},
+        {"sp": "G", "en": "Got it, go straight for two blocks and turn left at the coffee shop. Will I see it right away?", "vi": "Mình nhớ rồi, đi thẳng hai đoạn phố rồi rẽ trái ở quán cà phê. Tới đó là thấy ngay đúng không?"},
+        {"sp": "R", "en": "Yes! Once you turn left, the book street is right around the corner, directly across the street from the big church.", "vi": "Đúng rồi! Rẽ trái xong là phố sách ở ngay góc rẽ kế bên, đối diện bên kia đường nhà thờ lớn luôn."},
+        {"sp": "G", "en": "Super clear! Excuse me, one more quick question: is there a good place to eat nearby?", "vi": "Rõ quá! Xin lỗi cho mình hỏi thêm một câu nhanh: gần đó có chỗ nào ăn ngon không?"},
+        {"sp": "R", "en": "Totally! There's a popular banh mi shop right across the street from the book street entrance.", "vi": "Có chứ! Ngay bên kia đường đối diện cổng phố sách có tiệm bánh mì nổi tiếng lắm."},
+        {"sp": "G", "en": "Nice, I love banh mi! And how far is it to the nearest pharmacy? I need sunscreen.", "vi": "Hay quá, mình mê bánh mì! Thế hiệu thuốc gần nhất cách đây bao xa nhỉ? Mình cần mua kem chống nắng."},
+        {"sp": "R", "en": "There's actually a pharmacy just around the corner behind us on your right. It's open until 10 PM.", "vi": "Thật ra có ngay một hiệu thuốc ở góc rẽ ngay sau lưng tụi mình bên tay phải đó. Mở cửa tới tận 10 giờ tối."},
+        {"sp": "G", "en": "You know this area so well! Thanks a ton for your help!", "vi": "Bạn rành khu này ghê! Cảm ơn bạn cực kỳ nhiều luôn!"},
+        {"sp": "R", "en": "You're welcome! Enjoy the book street and have fun exploring!", "vi": "Không có gì đâu! Chúc bạn đi chơi phố sách vui vẻ nhé!"}
+      ],
+      "quiz": []
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "t03-r1",
+      "situation": "Một du khách dừng lại ngoài phố hỏi bạn đường đi bộ tới công viên gần nhất.",
+      "guest_voice": "en-AU-NatashaNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "Excuse me, could you tell me how to get to the park from here?",
+      "guest_vi": "Xin lỗi, bạn chỉ giúp mình đường ra công viên từ đây được không?",
+      "avoid_en": "Go up, left, near here.",
+      "avoid_why": "Quá cụt và thiếu mốc cụ thể khiến người nghe không rõ đi bao xa.",
+      "model_en": "Sure! Go straight for two blocks, then turn left. It's right across the street.",
+      "model_vi": "Được chứ! Đi thẳng hai đoạn phố rồi rẽ trái. Công viên nằm ngay bên kia đường đó.",
+      "choices": [
+        {"en": "Straight, left, you see.", "ok": false, "why": "Câu chắp vá, người hỏi dễ bị lúng túng."},
+        {"en": "Sure! Go straight for two blocks, then turn left. It's right across the street.", "ok": true, "why": "Ngắn gọn, đúng 3 mốc rõ ràng và cực dễ nói."},
+        {"en": "Just use Google Maps yourself.", "ok": false, "why": "Trả lời lạnh lùng khi chỉ cần 5 giây là chỉ được."}
+      ]
+    },
+    {
+      "id": "t03-r2",
+      "situation": "Bạn bước vào một shop quần áo, nhân viên bước tới hỏi cần giúp gì nhưng bạn chỉ muốn tự xem qua trước.",
+      "guest_voice": "en-GB-SoniaNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "Hi, welcome in! Are you looking for anything special today?",
+      "guest_vi": "Chào bạn! Hôm nay bạn đang tìm món đồ nào đặc biệt không?",
+      "avoid_en": "No, go away, I look myself.",
+      "avoid_why": "Nghe rất thô lỗ; chỉ cần nói câu quen thuộc 'I'm just looking, thanks!'.",
+      "model_en": "I'm just looking right now, thanks! I'll let you know if I need a size.",
+      "model_vi": "Mình chỉ xem qua thôi, cảm ơn nhé! Cần cỡ nào mình sẽ gọi bạn sau.",
+      "choices": [
+        {"en": "No help, I only see.", "ok": false, "why": "Sai cách nói tự nhiên và nghe hơi cộc."},
+        {"en": "I'm just looking right now, thanks! I'll let you know if I need a size.", "ok": true, "why": "Lịch sự, tự nhiên đúng kiểu người bản xứ hay nói khi đi shop."},
+        {"en": "Don't follow me please.", "ok": false, "why": "Quá thẳng và gây ngại cho nhân viên bán hàng."}
+      ]
+    },
+    {
+      "id": "t03-r3",
+      "situation": "Bạn ưng một chiếc áo khoác trong shop, muốn hỏi giá và hỏi có cỡ M để mặc thử không.",
+      "guest_voice": "en-US-BrianNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "That denim jacket looks great! Would you like to check another size?",
+      "guest_vi": "Chiếc áo khoác jean đó đẹp lắm! Bạn có muốn xem cỡ khác không?",
+      "avoid_en": "How much money? Can I wear M?",
+      "avoid_why": "Hỏi giá dùng 'How much is this?', mặc thử dùng 'try it on' (không dùng 'wear').",
+      "model_en": "How much is this jacket? Do you have it in medium so I can try it on?",
+      "model_vi": "Áo khoác này bao nhiêu tiền thế? Có cỡ M cho mình mặc thử không?",
+      "choices": [
+        {"en": "What price? Give me M to wear.", "ok": false, "why": "Nghe cụt và sai động từ thử đồ ('try on' thay vì 'wear')."},
+        {"en": "How much is this jacket? Do you have it in medium so I can try it on?", "ok": true, "why": "Gộp gọn hỏi giá, hỏi cỡ và xin mặc thử trong hai câu ngắn."},
+        {"en": "Too expensive, I don't want.", "ok": false, "why": "Chưa hỏi giá đã chê đắt!"}
+      ]
+    },
+    {
+      "id": "t03-r4",
+      "situation": "Bạn sắp đi gặp bạn ở Quận 1 và muốn hỏi khoảng cách đi bộ hay đi Grab thì hợp lý hơn.",
+      "guest_voice": "en-GB-RyanNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "Are you heading to District 1 next? That area is super lively.",
+      "guest_vi": "Lát bạn sang Quận 1 tiếp à? Khu đó sôi động lắm.",
+      "avoid_en": "How many kilometers? Walk or car?",
+      "avoid_why": "Hỏi bằng 'How far is it?' và 'How long does it take?' nghe mềm và tự nhiên hơn nhiều.",
+      "model_en": "Yeah! How far is it from here? Should I walk or take a Grab?",
+      "model_vi": "Ừ! Từ đây ra đó bao xa nhỉ? Mình nên đi bộ hay đặt Grab?",
+      "choices": [
+        {"en": "Far or near? Tell me minutes.", "ok": false, "why": "Câu rút gọn sai ngữ pháp."},
+        {"en": "Yeah! How far is it from here? Should I walk or take a Grab?", "ok": true, "why": "Đúng mẫu câu hỏi đường ngắn gọn, áp dụng ngay được ngoài đời."},
+        {"en": "Take me there now.", "ok": false, "why": "Tự dưng bắt người ta chở đi nghe bất lịch sự."}
+      ]
+    }
+  ]
+}

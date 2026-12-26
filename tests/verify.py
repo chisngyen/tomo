@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end verification and desktop/mobile screenshots for Front Desk English v4 (3 tabs, illustrations, 4-episode rounds)."""
+"""End-to-end verification and desktop/mobile screenshots for Tomo (Everyday English)."""
 
 from __future__ import annotations
 
@@ -101,7 +101,7 @@ def main() -> int:
             assert_images_loaded(page, "desktop-vocab")
             page.screenshot(path=str(SHOTS / "desktop-01-vocab.png"))
             page.click('[data-v-grade="1"]')
-            page.locator('.rt-head [data-toggle-set-done="b01"]').click()
+            page.locator('.rt-head [data-toggle-set-done="t01"]').click()
 
             # 2. Collocation + Điền từ
             page.click('[data-voc-kind="colloc"]')

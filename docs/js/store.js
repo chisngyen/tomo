@@ -1,6 +1,6 @@
 /* Local persistence, SM-2 spaced repetition, 14-day forecast, pie-clock stats, and per-word tick */
 window.FDStore = (() => {
-  const KEY = "fd_english_state_v1";
+  const KEY = "tomo_state_v1";
   const INTERVALS = [1, 3, 7, 14, 30, 60];
 
   function todayStr() {
@@ -34,7 +34,7 @@ window.FDStore = (() => {
       v: 1,
       theme: "light",
       speed: 1,
-      activeUnit: "b01",
+      activeUnit: "t01",
       srs: {},          // id -> { ivl, due, lapses, reps, seen }
       off: {},          // id -> true (unchecked / skipped from review, like bo_on in Obsidian)
       steps: {},        // unitId -> { vocab, colloc, listen, roleplay }

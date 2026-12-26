@@ -1,7 +1,7 @@
 {
-  "name": "Lobi - Giao Tiếp Bcons",
-  "short_name": "Lobi",
-  "description": "App luyện giao tiếp tiếng Anh cơ bản cho lễ tân Bcons: từ vựng, cụm câu, bài nghe và luyện nói.",
+  "name": "Tomo - Everyday English",
+  "short_name": "Tomo",
+  "description": "App luyện giao tiếp tiếng Anh hằng ngày (A2-B1): từ vựng, cụm câu, bài nghe và luyện nói.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

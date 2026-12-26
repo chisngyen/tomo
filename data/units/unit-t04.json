@@ -1,0 +1,356 @@
+{
+  "id": "t04",
+  "number": 4,
+  "code": "Unit 04",
+  "title": "Making Plans & Everyday Help",
+  "subtitle": "Rủ đi chơi, nhờ giúp và cảm ơn",
+  "level": "A2",
+  "estimated_min": 15,
+  "goal": "Rủ bạn đi chơi cuối tuần, báo trễ giờ nhẹ nhàng, nhờ nói chậm khi nghe chưa kịp, mượn đồ vặt và đáp lại lời cảm ơn thật tự nhiên.",
+  "tip": "Đừng ngại nói 'Sorry, I didn't catch that. Could you speak a bit slower?' khi nghe không kịp. Người nước ngoài luôn đánh giá cao sự thẳng thắn và lịch sự.",
+  "vocab": [
+    {
+      "id": "t04-v01",
+      "w": "free",
+      "pos": "adj",
+      "ipa": "/friː/",
+      "vi": "rảnh rỗi / miễn phí",
+      "note": "Trong hẹn gặp, 'Are you free tonight?' nghĩa là 'Tối nay bạn có rảnh không?'.",
+      "ex": "Are you free this Saturday evening?",
+      "ex_vi": "Tối thứ Bảy tuần này bạn có rảnh không?"
+    },
+    {
+      "id": "t04-v02",
+      "w": "plan",
+      "pos": "n/v",
+      "ipa": "/plæn/",
+      "vi": "kế hoạch / dự định",
+      "note": "Cụm hay dùng: 'make plans' (lên lịch hẹn), 'change of plans' (đổi kế hoạch).",
+      "ex": "That's a great plan! Let's do it.",
+      "ex_vi": "Kế hoạch hay đấy! Chốt vậy đi."
+    },
+    {
+      "id": "t04-v03",
+      "w": "cancel",
+      "pos": "v",
+      "ipa": "/ˈkæn.səl/",
+      "vi": "hủy hẹn / hủy lịch",
+      "note": "Khi bất đắc dĩ phải hủy, nhớ kèm lời hẹn bù để giữ thiện cảm.",
+      "ex": "So sorry, I have to cancel tonight because I'm not feeling well.",
+      "ex_vi": "Xin lỗi nhiều nhé, tối nay mình phải hủy hẹn vì thấy hơi mệt."
+    },
+    {
+      "id": "t04-v04",
+      "w": "reschedule",
+      "pos": "v",
+      "ipa": "/ˌriːˈskedʒ.uːl/",
+      "vi": "dời lịch sang hôm khác",
+      "note": "Từ siêu tiện khi bận đột xuất nhưng vẫn muốn gặp lại bạn.",
+      "ex": "Could we reschedule our dinner for Sunday instead?",
+      "ex_vi": "Tụi mình dời bữa tối sang Chủ Nhật được không?"
+    },
+    {
+      "id": "t04-v05",
+      "w": "late",
+      "pos": "adj/adv",
+      "ipa": "/leɪt/",
+      "vi": "trễ / muộn",
+      "note": "Đi cặp cực hay với 'running late' (đang trên đường nhưng bị trễ).",
+      "ex": "Sorry I'm running about ten minutes late!",
+      "ex_vi": "Xin lỗi nhé, mình đang bị trễ tầm 10 phút!"
+    },
+    {
+      "id": "t04-v06",
+      "w": "borrow",
+      "pos": "v",
+      "ipa": "/ˈbɑːr.oʊ/",
+      "vi": "mượn",
+      "note": "Mình mượn đồ người khác dùng 'borrow' ('Can I borrow your charger?').",
+      "ex": "Hey, could I borrow your phone charger for a few minutes?",
+      "ex_vi": "Này, cho mình mượn cục sạc điện thoại vài phút được không?"
+    },
+    {
+      "id": "t04-v07",
+      "w": "favor",
+      "pos": "n",
+      "ipa": "/ˈfeɪ.vər/",
+      "vi": "việc nhờ vả / sự giúp đỡ",
+      "note": "Mở lời nhờ vả cực mềm: 'Could you do me a quick favor?'.",
+      "ex": "Could you do me a quick favor and take a photo for us?",
+      "ex_vi": "Bạn giúp tụi mình một chút chụp giùm tấm ảnh được không?"
+    },
+    {
+      "id": "t04-v08",
+      "w": "repeat",
+      "pos": "v",
+      "ipa": "/rɪˈpiːt/",
+      "vi": "nhắc lại / lặp lại",
+      "note": "Dùng kèm 'Could you repeat that, please?' thay vì nói cụt 'Say again'.",
+      "ex": "Sorry, it's a bit noisy here. Could you repeat that?",
+      "ex_vi": "Xin lỗi, ở đây hơi ồn. Bạn nhắc lại giúp mình nhé?"
+    },
+    {
+      "id": "t04-v09",
+      "w": "slower",
+      "pos": "adv",
+      "ipa": "/ˈsloʊ.ər/",
+      "vi": "chậm hơn",
+      "note": "Nói 'a bit slower' (chậm lại một chút) nghe cực kỳ nhẹ nhàng.",
+      "ex": "Could you speak a bit slower? My English is still improving.",
+      "ex_vi": "Bạn nói chậm hơn một chút nhé? Tiếng Anh mình vẫn đang luyện thêm."
+    },
+    {
+      "id": "t04-v10",
+      "w": "sorry",
+      "pos": "adj",
+      "ipa": "/ˈsɑːr.i/",
+      "vi": "xin lỗi",
+      "note": "Cụm hay: 'Sorry about that' (xin lỗi về chuyện đó), 'Sorry to keep you waiting'.",
+      "ex": "Sorry to keep you waiting! Traffic was crazy.",
+      "ex_vi": "Xin lỗi để bạn phải đợi! Ngoài đường kẹt xe quá trời."
+    },
+    {
+      "id": "t04-v11",
+      "w": "appreciate",
+      "pos": "v",
+      "ipa": "/əˈpriː.ʃi.eɪt/",
+      "vi": "cảm kích / rất biết ơn",
+      "note": "Khi muốn cảm ơn chân thành hơn 'Thanks': 'I really appreciate it!'.",
+      "ex": "Thanks for helping me carry these bags. I really appreciate it!",
+      "ex_vi": "Cảm ơn bạn đã xách túi phụ mình nhé. Mình thật sự rất cảm kích!"
+    },
+    {
+      "id": "t04-v12",
+      "w": "care",
+      "pos": "n/v",
+      "ipa": "/ker/",
+      "vi": "chăm sóc / giữ gìn",
+      "note": "Cụm tạm biệt cực ấm áp: 'Take care!' (giữ gìn sức khỏe / đi cẩn thận nhé).",
+      "ex": "Take care on your way home, it looks like rain!",
+      "ex_vi": "Về nhà cẩn thận nhé, nhìn trời sắp mưa rồi đó!"
+    }
+  ],
+  "collocations": [
+    {
+      "id": "t04-c01",
+      "phrase": "are you free",
+      "gap_sentence": "Hey, ___ you free for dinner this Friday?",
+      "answer": "are",
+      "options": ["are", "do", "have", "can"],
+      "pattern": "câu mở lời rủ đi chơi",
+      "vi": "bạn có rảnh không",
+      "avoid": "'Free' là tính từ nên dùng 'Are you free?', không dùng 'Do you free?'.",
+      "ex": "Are you free on Saturday afternoon to see a movie?",
+      "ex_vi": "Chiều thứ Bảy bạn có rảnh đi xem phim không?"
+    },
+    {
+      "id": "t04-c02",
+      "phrase": "let's meet up",
+      "gap_sentence": "Let's ___ up around 7 PM near the cinema.",
+      "answer": "meet",
+      "options": ["meet", "see", "watch", "go"],
+      "pattern": "cụm chốt hẹn gặp",
+      "vi": "tụi mình hẹn gặp nhau đi",
+      "avoid": "'Meet up' tự nhiên và thân mật cho các buổi hẹn bạn bè.",
+      "ex": "Let's meet up at that new café we talked about!",
+      "ex_vi": "Tụi mình hẹn gặp ở quán cà phê mới hôm bữa kể đi!"
+    },
+    {
+      "id": "t04-c03",
+      "phrase": "running late",
+      "gap_sentence": "So sorry, I'm ___ about ten minutes late!",
+      "answer": "running",
+      "options": ["running", "going", "walking", "moving"],
+      "pattern": "cụm báo đang tới trễ",
+      "vi": "đang bị trễ giờ",
+      "avoid": "Rất bản xứ khi nhắn tin hoặc gọi báo mình đang trên đường tới trễ chút.",
+      "ex": "Heads up, I'm running late because of the rain.",
+      "ex_vi": "Báo trước chút, mình đang bị trễ vì trời mưa."
+    },
+    {
+      "id": "t04-c04",
+      "phrase": "didn't catch that",
+      "gap_sentence": "Sorry, I ___ catch that. Could you say it again?",
+      "answer": "didn't",
+      "options": ["didn't", "don't", "wasn't", "can't"],
+      "pattern": "cụm nhờ nhắc lại tự nhiên",
+      "vi": "chưa nghe kịp câu vừa rồi",
+      "avoid": "Nhẹ nhàng và tự nhiên hơn hẳn 'I don't understand!'.",
+      "ex": "Sorry, I didn't catch the name of the restaurant.",
+      "ex_vi": "Xin lỗi, mình chưa nghe kịp tên nhà hàng đó."
+    },
+    {
+      "id": "t04-c05",
+      "phrase": "speak a bit slower",
+      "gap_sentence": "Could you ___ a bit slower, please?",
+      "answer": "speak",
+      "options": ["speak", "say", "tell", "listen"],
+      "pattern": "cụm nhờ nói chậm lại",
+      "vi": "nói chậm lại một chút",
+      "avoid": "Tránh nói 'You speak too fast!' vì nghe như đang trách người đối diện.",
+      "ex": "Would you mind speaking a bit slower? That helps a lot.",
+      "ex_vi": "Bạn nói chậm lại chút được không? Vậy mình nghe dễ hơn nhiều."
+    },
+    {
+      "id": "t04-c06",
+      "phrase": "do me a favor",
+      "gap_sentence": "Hey, could you ___ me a quick favor?",
+      "answer": "do",
+      "options": ["do", "make", "give", "take"],
+      "pattern": "cụm mở lời nhờ giúp đỡ",
+      "vi": "giúp tôi một việc nhỏ nhé",
+      "avoid": "Luôn dùng 'DO a favor', không dùng 'make a favor'.",
+      "ex": "Could you do me a favor and watch my bag for a second?",
+      "ex_vi": "Bạn trông giùm túi mình một giây được không?"
+    },
+    {
+      "id": "t04-c07",
+      "phrase": "no problem",
+      "gap_sentence": "No ___ at all! Happy to help.",
+      "answer": "problem",
+      "options": ["problem", "matter", "sorry", "worry"],
+      "pattern": "cụm đáp lại lời cảm ơn",
+      "vi": "không có gì / chuyện nhỏ thôi",
+      "avoid": "Dùng được gần như mọi lúc thay cho cách dịch sai 'Nothing!'.",
+      "ex": "No problem! Take all the time you need.",
+      "ex_vi": "Không sao đâu! Bạn cứ thong thả nhé."
+    },
+    {
+      "id": "t04-c08",
+      "phrase": "sorry about that",
+      "gap_sentence": "Oh, ___ about that! I totally forgot.",
+      "answer": "sorry",
+      "options": ["sorry", "sad", "bad", "wrong"],
+      "pattern": "cụm xin lỗi nhẹ nhàng",
+      "vi": "xin lỗi về chuyện đó nhé",
+      "avoid": "Gần gũi, chân thành cho các sơ suất nhỏ hằng ngày.",
+      "ex": "Sorry about that, let me send you the location right now.",
+      "ex_vi": "Xin lỗi nhé, để mình gửi định vị cho bạn ngay đây."
+    },
+    {
+      "id": "t04-c09",
+      "phrase": "you're welcome",
+      "gap_sentence": "You're very ___! Anytime.",
+      "answer": "welcome",
+      "options": ["welcome", "good", "fine", "thanks"],
+      "pattern": "cụm đáp lời cảm ơn",
+      "vi": "không có gì đâu",
+      "avoid": "Tránh đáp 'Nothing!' khi ai đó cảm ơn mình.",
+      "ex": "You're welcome! Let me know if you need anything else.",
+      "ex_vi": "Không có gì đâu! Cần gì cứ nhắn mình nhé."
+    },
+    {
+      "id": "t04-c10",
+      "phrase": "take care",
+      "gap_sentence": "See you on Saturday! ___ care!",
+      "answer": "Take",
+      "options": ["Take", "Keep", "Be", "Have"],
+      "pattern": "lời tạm biệt thân thiện",
+      "vi": "giữ gìn sức khỏe / đi cẩn thận nhé",
+      "avoid": "Rất ấm áp khi chia tay bạn bè cuối buổi gặp.",
+      "ex": "Thanks for hanging out today. Take care!",
+      "ex_vi": "Cảm ơn hôm nay đi chơi cùng nhé. Về cẩn thận nha!"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "t04-d1",
+      "img": "t04-d1.webp",
+      "tag": "Everyday · A2",
+      "title": "Making weekend plans and asking a quick favor",
+      "context": "Hai người bạn rủ nhau đi xem phim và ăn tối thứ Bảy, nhờ nói chậm lại khi nghe tên quán, mượn sạc điện thoại và hẹn giờ gặp.",
+      "accent_note": "Giọng Mỹ · Giọng Anh",
+      "voices": {
+        "R": "en-US-JennyNeural",
+        "G": "en-GB-RyanNeural"
+      },
+      "rate": "-8%",
+      "focus_terms": ["are you free", "let's meet up", "speak a bit slower", "borrow", "no problem", "take care"],
+      "lines": [
+        {"sp": "G", "en": "Hey Linh! Are you free this Saturday evening? A bunch of us want to grab dinner and see a movie.", "vi": "Này Linh! Tối thứ Bảy tuần này bạn có rảnh không? Mấy đứa tụi mình định đi ăn tối rồi xem phim."},
+        {"sp": "R", "en": "Ooh, fun! Let me check. Yes, I think I'm free after 5 PM! Are you free for dinner around 6?", "vi": "Ồ vui đấy! Để mình xem nhé. Ừ, mình rảnh sau 5 giờ chiều đó! Tầm 6 giờ bạn rảnh đi ăn không?"},
+        {"sp": "G", "en": "Six o'clock works great! Let's meet up at that new Thai place near the cinema on Nguyen Hue.", "vi": "6 giờ hợp lý quá! Tụi mình hẹn gặp ở quán Thái mới gần rạp trên đường Nguyễn Huệ nhé."},
+        {"sp": "R", "en": "Wait, sorry, I didn't catch the restaurant name. Could you speak a bit slower?", "vi": "Khoan đã, xin lỗi mình chưa nghe kịp tên quán. Bạn nói chậm lại chút được không?"},
+        {"sp": "G", "en": "Oh, sure! Let me speak a bit slower. It's called Little Bangkok, right next to the cinema.", "vi": "Ồ được chứ! Để mình nói chậm lại chút. Quán tên là Little Bangkok, ngay cạnh rạp chiếu phim."},
+        {"sp": "R", "en": "Little Bangkok! Got it. Let's meet up right outside the door at 6 PM.", "vi": "Little Bangkok! Mình nhớ rồi. 6 giờ tụi mình hẹn gặp ngay trước cửa quán nhé."},
+        {"sp": "G", "en": "Sounds like a plan! Oh, could you do me a quick favor? My phone is dying. Can I borrow your charger?", "vi": "Chốt kèo luôn! À bạn giúp mình một chút được không? Điện thoại mình sắp hết pin rồi. Cho mình mượn cục sạc nhé?"},
+        {"sp": "R", "en": "No problem at all! Here you go, you can borrow it while we finish our drinks.", "vi": "Không có gì đâu! Đây nhé, bạn cứ mượn sạc trong lúc tụi mình uống nốt nước."},
+        {"sp": "G", "en": "Thanks so much, I really appreciate it! I'll text you the movie times once my phone turns back on.", "vi": "Cảm ơn nhiều nhé, quý hóa quá! Điện thoại lên nguồn mình nhắn giờ chiếu phim cho bạn ngay."},
+        {"sp": "R", "en": "No problem! And if I'm running late because of traffic, I'll message you right away.", "vi": "Chuyện nhỏ thôi! Với lại nếu đường kẹt xe mình tới trễ chút thì mình nhắn bạn liền nhé."},
+        {"sp": "G", "en": "Awesome. Looks like it's about to rain, so take care on your way home!", "vi": "Tuyệt vời. Trời nhìn sắp mưa rồi đó, về nhà cẩn thận nha!"},
+        {"sp": "R", "en": "You too, take care! See you on Saturday!", "vi": "Bạn cũng vậy nhé, đi cẩn thận! Hẹn thứ Bảy gặp lại!"}
+      ],
+      "quiz": []
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "t04-r1",
+      "situation": "Bạn muốn rủ người bạn nước ngoài cuối tuần này đi ăn tối hoặc xem phim cùng nhau.",
+      "guest_voice": "en-GB-RyanNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "I'm so glad this week is almost over! No big plans yet for the weekend.",
+      "guest_vi": "Mừng quá tuần này sắp hết rồi! Cuối tuần mình vẫn chưa có kế hoạch gì lớn cả.",
+      "avoid_en": "Do you free Saturday? Go eat with me.",
+      "avoid_why": "Sai cấu trúc 'Do you free' (đúng là 'Are you free') và câu rủ hơi cụt.",
+      "model_en": "Are you free this Saturday night? Let's meet up for dinner and a movie!",
+      "model_vi": "Tối thứ Bảy này bạn rảnh không? Tụi mình hẹn gặp đi ăn tối với xem phim đi!",
+      "choices": [
+        {"en": "Do you free Saturday? Come eat dinner.", "ok": false, "why": "Sai ngữ pháp 'Do you free' và nghe hơi gượng."},
+        {"en": "Are you free this Saturday night? Let's meet up for dinner and a movie!", "ok": true, "why": "Tự nhiên, hào hứng và dùng chuẩn 2 cụm 'Are you free' + 'Let's meet up'."},
+        {"en": "You must go to the cinema with me.", "ok": false, "why": "'You must' nghe như ép buộc thay vì rủ bạn bè."}
+      ]
+    },
+    {
+      "id": "t04-r2",
+      "situation": "Đường kẹt xe nên bạn sẽ tới chỗ hẹn trễ khoảng 15 phút, bạn gọi báo cho bạn mình biết.",
+      "guest_voice": "en-AU-NatashaNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "Hey! I just got to the café and grabbed us a table. Are you close?",
+      "guest_vi": "Này! Mình vừa tới quán và giữ bàn cho tụi mình rồi. Bạn gần tới chưa?",
+      "avoid_en": "I am late 15 minutes because traffic.",
+      "avoid_why": "Thiếu lời xin lỗi và sai cách dùng tự nhiên 'running late'.",
+      "model_en": "So sorry, I'm running about 15 minutes late because of traffic. Go ahead and order!",
+      "model_vi": "Xin lỗi nhiều nhé, mình đang bị trễ tầm 15 phút vì kẹt xe. Bạn cứ gọi đồ trước đi nha!",
+      "choices": [
+        {"en": "Wait for me 15 minutes, street full.", "ok": false, "why": "Thiếu lời xin lỗi và cụm 'street full' không tự nhiên."},
+        {"en": "So sorry, I'm running about 15 minutes late because of traffic. Go ahead and order!", "ok": true, "why": "Chân thành, dùng đúng 'running late' và bảo bạn gọi đồ trước rất tinh tế."},
+        {"en": "I don't know when I will arrive.", "ok": false, "why": "Nên ước lượng thời gian cụ thể để bạn mình đỡ sốt ruột."}
+      ]
+    },
+    {
+      "id": "t04-r3",
+      "situation": "Bạn nước ngoài nói hơi nhanh tên một địa điểm mới làm bạn chưa nghe rõ.",
+      "guest_voice": "en-US-BrianNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "Yeah, we should check out that live acoustic bar on Pasteur Street next Friday!",
+      "guest_vi": "Ừ, thứ Sáu tới tụi mình nên ghé quán nhạc acoustic sống trên đường Pasteur nhé!",
+      "avoid_en": "What?! You speak too fast! Say again!",
+      "avoid_why": "'What?' và 'You speak too fast' nghe cộc và hơi trách móc.",
+      "model_en": "Sorry, I didn't catch the place name. Could you speak a bit slower, please?",
+      "model_vi": "Xin lỗi, mình chưa nghe kịp tên chỗ đó. Bạn nói chậm lại chút được không?",
+      "choices": [
+        {"en": "What? Repeat fast!", "ok": false, "why": "Nghe gắt và thiếu lịch sự."},
+        {"en": "Sorry, I didn't catch the place name. Could you speak a bit slower, please?", "ok": true, "why": "Cực nhẹ nhàng, tự nhiên và dùng được trong mọi cuộc hội thoại."},
+        {"en": "Never mind, I pretend I heard.", "ok": false, "why": "Giả vờ nghe hiểu sẽ dễ hẹn nhầm chỗ."}
+      ]
+    },
+    {
+      "id": "t04-r4",
+      "situation": "Bạn vừa cho bạn mình mượn cục sạc và chỉ chỗ ăn ngon, họ cảm ơn bạn rất nhiệt tình.",
+      "guest_voice": "en-GB-SoniaNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "Thanks so much for lending me your charger! You really saved me today.",
+      "guest_vi": "Cảm ơn nhiều lắm vì đã cho mình mượn sạc nhé! Hôm nay bạn cứu mình một bàn thua trông thấy.",
+      "avoid_en": "Nothing! Bye.",
+      "avoid_why": "Đáp 'Nothing!' là dịch sát từ tiếng Việt, người bản xứ nghe sẽ thấy lạ.",
+      "model_en": "No problem at all! Anytime. Take care on your way home!",
+      "model_vi": "Không có gì đâu! Lúc nào cũng được mà. Về nhà cẩn thận nhé!",
+      "choices": [
+        {"en": "Nothing! Go home now.", "ok": false, "why": "Sai cách đáp lời cảm ơn và nghe hơi đuổi khách."},
+        {"en": "No problem at all! Anytime. Take care on your way home!", "ok": true, "why": "Tự nhiên, ấm áp và gọn gàng đúng chuẩn giao tiếp hằng ngày."},
+        {"en": "Yes, you owe me one coffee.", "ok": false, "why": "Nếu chưa quá thân, nói kiểu đòi nợ dễ gây ngại."}
+      ]
+    }
+  ]
+}

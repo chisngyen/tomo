@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate neural MP3 audio assets and exact dialogue timestamps for front-desk-english."""
+"""Generate neural MP3 audio assets and exact dialogue timestamps for Tomo."""
 
 from __future__ import annotations
 
@@ -244,7 +244,7 @@ async def main() -> int:
     stats = {"generated": 0, "cached": 0}
 
     unit_files = sorted(UNITS_DIR.glob("unit-*.json"))
-    nato = json.loads(NATO_PATH.read_text(encoding="utf-8"))
+    nato = json.loads(NATO_PATH.read_text(encoding="utf-8")) if NATO_PATH.exists() else {"items": []}
 
     clip_jobs: list[tuple[str, str, str, str]] = []
     dialogue_jobs: list[dict] = []

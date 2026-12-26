@@ -1,0 +1,356 @@
+{
+  "id": "t02",
+  "number": 2,
+  "code": "Unit 02",
+  "title": "Cafe & Eating Out",
+  "subtitle": "Gọi đồ uống, đi ăn và thanh toán",
+  "level": "A2",
+  "estimated_min": 15,
+  "goal": "Gọi cà phê và đồ ăn tự nhiên, dặn ít đá ít ngọt, nhờ nhân viên gợi ý món, hỏi đồ cay hoặc dị ứng và thanh toán gọn gàng.",
+  "tip": "Ở quán cà phê nước ngoài, nói 'Can I get an iced latte, please?' nghe tự nhiên và thân thiện hơn hẳn 'I want...' hay 'Give me...'.",
+  "vocab": [
+    {
+      "id": "t02-v01",
+      "w": "order",
+      "pos": "v/n",
+      "ipa": "/ˈɔːr.dər/",
+      "vi": "gọi món / đơn đồ ăn uống",
+      "note": "Khi chưa sẵn sàng gọi món, nói nhẹ: 'Could we have two more minutes to look at the menu?'.",
+      "ex": "Are you ready to order, or do you need a minute?",
+      "ex_vi": "Bạn sẵn sàng gọi món chưa hay cần xem thêm một lát?"
+    },
+    {
+      "id": "t02-v02",
+      "w": "menu",
+      "pos": "n",
+      "ipa": "/ˈmen.juː/",
+      "vi": "thực đơn",
+      "note": "Đọc rõ /ˈmen.juː/, rất hay đi kèm 'look at the menu'.",
+      "ex": "Everything on the menu looks so good today.",
+      "ex_vi": "Hôm nay món nào trên thực đơn nhìn cũng hấp dẫn quá."
+    },
+    {
+      "id": "t02-v03",
+      "w": "recommend",
+      "pos": "v",
+      "ipa": "/ˌrek.əˈmend/",
+      "vi": "gợi ý / giới thiệu món ngon",
+      "note": "Từ cứu cánh mỗi khi vào quán lạ không biết gọi món gì.",
+      "ex": "What coffee or pastry do you recommend here?",
+      "ex_vi": "Ở đây bạn gợi ý món cà phê hay bánh nào ngon nhỉ?"
+    },
+    {
+      "id": "t02-v04",
+      "w": "spicy",
+      "pos": "adj",
+      "ipa": "/ˈspaɪ.si/",
+      "vi": "cay",
+      "note": "Cụm hay dùng: 'not too spicy' (đừng cay quá), 'no chili, please' (không ớt nhé).",
+      "ex": "Is this noodle soup spicy? I can only eat mild food.",
+      "ex_vi": "Món bún này có cay không? Tôi chỉ ăn được ít cay thôi."
+    },
+    {
+      "id": "t02-v05",
+      "w": "sweet",
+      "pos": "adj",
+      "ipa": "/swiːt/",
+      "vi": "ngọt",
+      "note": "Rất tiện khi gọi trà sữa hoặc cà phê: 'not too sweet, please'.",
+      "ex": "Could you make my iced tea not too sweet?",
+      "ex_vi": "Làm trà đá giúp tôi đừng ngọt quá nhé?"
+    },
+    {
+      "id": "t02-v06",
+      "w": "ice",
+      "pos": "n",
+      "ipa": "/aɪs/",
+      "vi": "đá viên",
+      "note": "Dùng kèm 'less ice' (ít đá), 'no ice' (không đá), 'extra ice' (thêm đá).",
+      "ex": "I'll have an iced americano with less ice, please.",
+      "ex_vi": "Cho tôi một ly americano đá, ít đá nhé."
+    },
+    {
+      "id": "t02-v07",
+      "w": "takeaway",
+      "pos": "n/adj",
+      "ipa": "/ˈteɪk.ə.weɪ/",
+      "vi": "mang đi (mua về)",
+      "note": "Anh-Anh và Úc dùng 'takeaway'; Anh-Mỹ hay dùng 'to go'.",
+      "ex": "Could I get two croissants for takeaway, please?",
+      "ex_vi": "Cho tôi lấy hai bánh sừng bò mang đi nhé?"
+    },
+    {
+      "id": "t02-v08",
+      "w": "allergic",
+      "pos": "adj",
+      "ipa": "/əˈlɜːr.dʒɪk/",
+      "vi": "bị dị ứng",
+      "note": "Luôn đi với giới từ 'to': 'I'm allergic to peanuts / seafood'.",
+      "ex": "Just checking, I'm allergic to peanuts. Does this have any?",
+      "ex_vi": "Tôi hỏi chút, tôi bị dị ứng đậu phộng. Món này có đậu phộng không?"
+    },
+    {
+      "id": "t02-v09",
+      "w": "delicious",
+      "pos": "adj",
+      "ipa": "/dɪˈlɪʃ.əs/",
+      "vi": "rất ngon",
+      "note": "Nói ngắn gọn và tự nhiên hơn nữa khi khen đồ ăn: 'So good!' hoặc 'Really delicious!'.",
+      "ex": "This croissant is warm and really delicious!",
+      "ex_vi": "Bánh sừng bò này ấm nóng và ngon thật sự!"
+    },
+    {
+      "id": "t02-v10",
+      "w": "bill",
+      "pos": "n",
+      "ipa": "/bɪl/",
+      "vi": "hóa đơn tính tiền",
+      "note": "Ở Mỹ hay dùng 'check' ('Could we get the check?'), ở Anh và châu Á hay dùng 'bill'.",
+      "ex": "Excuse me, could we get the bill when you have a moment?",
+      "ex_vi": "Xin lỗi, lúc nào tiện cho tụi mình xin hóa đơn tính tiền nhé?"
+    },
+    {
+      "id": "t02-v11",
+      "w": "split",
+      "pos": "v",
+      "ipa": "/splɪt/",
+      "vi": "chia (hóa đơn / đồ ăn)",
+      "note": "Cụm cực hay khi đi ăn với bạn bè: 'split the bill' (chia đều tiền ăn).",
+      "ex": "Should we split this cake? It looks pretty big!",
+      "ex_vi": "Tụi mình chia đôi cái bánh này nhé? Nhìn to phết!"
+    },
+    {
+      "id": "t02-v12",
+      "w": "change",
+      "pos": "n",
+      "ipa": "/tʃeɪndʒ/",
+      "vi": "tiền thừa / tiền lẻ",
+      "note": "Khi đưa tiền mặt lớn: 'Do you have change for 500k?'.",
+      "ex": "Here's your coffee and your change. Enjoy!",
+      "ex_vi": "Cà phê và tiền thừa của bạn đây. Ngon miệng nhé!"
+    }
+  ],
+  "collocations": [
+    {
+      "id": "t02-c01",
+      "phrase": "can I get",
+      "gap_sentence": "Hi! ___ I get a medium iced latte, please?",
+      "answer": "Can",
+      "options": ["Can", "Do", "Am", "Will"],
+      "pattern": "câu gọi món tự nhiên nhất",
+      "vi": "cho tôi gọi (món gì đó)",
+      "avoid": "Nghe thoải mái và bản xứ hơn hẳn 'I want' hay 'Give me'.",
+      "ex": "Can I get a peach tea with less sugar, please?",
+      "ex_vi": "Cho tôi gọi một ly trà đào ít đường nhé?"
+    },
+    {
+      "id": "t02-c02",
+      "phrase": "for here or to go",
+      "gap_sentence": "Would you like your coffee for ___ or to go?",
+      "answer": "here",
+      "options": ["here", "now", "in", "sit"],
+      "pattern": "câu hỏi quen thuộc ở mọi quán",
+      "vi": "uống tại quán hay mang đi",
+      "avoid": "Đáp cực gọn: 'For here, please' hoặc 'To go, please'.",
+      "ex": "Is that for here or to go today?",
+      "ex_vi": "Hôm nay bạn dùng tại quán hay mang đi ạ?"
+    },
+    {
+      "id": "t02-c03",
+      "phrase": "less ice",
+      "gap_sentence": "Could I have my iced coffee with ___ ice, please?",
+      "answer": "less",
+      "options": ["less", "small", "few", "short"],
+      "pattern": "tùy chọn đồ uống",
+      "vi": "ít đá thôi",
+      "avoid": "'Ice' không đếm được nên dùng 'less ice', không dùng 'few ice'.",
+      "ex": "One milk tea, less ice and half sugar, please.",
+      "ex_vi": "Cho một trà sữa, ít đá và nửa đường nhé."
+    },
+    {
+      "id": "t02-c04",
+      "phrase": "less sugar",
+      "gap_sentence": "I'd like a matcha latte with ___ sugar, please.",
+      "answer": "less",
+      "options": ["less", "little", "few", "low"],
+      "pattern": "tùy chọn độ ngọt",
+      "vi": "ít đường / bớt ngọt",
+      "avoid": "Cũng có thể nói 'half sugar' (50% đường) hoặc 'no sugar'.",
+      "ex": "I always ask for less sugar when I order bubble tea.",
+      "ex_vi": "Mỗi lần gọi trà sữa tôi luôn dặn cho ít đường."
+    },
+    {
+      "id": "t02-c05",
+      "phrase": "what do you recommend",
+      "gap_sentence": "It's my first time here. What do you ___?",
+      "answer": "recommend",
+      "options": ["recommend", "favorite", "delicious", "choose"],
+      "pattern": "câu nhờ gợi ý món",
+      "vi": "bạn gợi ý món nào ngon",
+      "avoid": "Cực hữu dụng cả ở quán cà phê lẫn nhà hàng.",
+      "ex": "What do you recommend if I like something creamy?",
+      "ex_vi": "Nếu tôi thích vị béo ngậy thì bạn gợi ý món nào?"
+    },
+    {
+      "id": "t02-c06",
+      "phrase": "grab a bite",
+      "gap_sentence": "I'm getting hungry. Want to ___ a bite nearby?",
+      "answer": "grab",
+      "options": ["grab", "hold", "catch", "pick"],
+      "pattern": "cụm rủ đi ăn nhẹ",
+      "vi": "đi ăn lót dạ / ăn nhẹ chút gì",
+      "avoid": "Gọn và tự nhiên hơn 'go eat a small meal'.",
+      "ex": "Let's grab a quick bite before the movie starts.",
+      "ex_vi": "Tụi mình đi ăn nhanh chút gì trước khi vào rạp nhé."
+    },
+    {
+      "id": "t02-c07",
+      "phrase": "get the bill",
+      "gap_sentence": "Excuse me, could we ___ the bill, please?",
+      "answer": "get",
+      "options": ["get", "do", "give", "buy"],
+      "pattern": "cụm gọi tính tiền",
+      "vi": "xin hóa đơn tính tiền",
+      "avoid": "Tránh gọi 'Money!' hay 'Pay!'; nói 'Could we get the bill, please?' rất lịch sự.",
+      "ex": "Whenever you're ready, we'd love to get the bill.",
+      "ex_vi": "Lúc nào tiện bạn cho tụi mình xin hóa đơn nhé."
+    },
+    {
+      "id": "t02-c08",
+      "phrase": "pay by card",
+      "gap_sentence": "Do you take cash only, or can I ___ by card?",
+      "answer": "pay",
+      "options": ["pay", "buy", "give", "send"],
+      "pattern": "động từ + phương thức",
+      "vi": "thanh toán bằng thẻ",
+      "avoid": "Nhớ giới từ: 'pay BY card', còn tiền mặt là 'pay IN cash' hoặc 'pay cash'.",
+      "ex": "Sure, you can pay by card or tap your phone right here.",
+      "ex_vi": "Dạ được, bạn quẹt thẻ hoặc chạm điện thoại ngay đây nhé."
+    },
+    {
+      "id": "t02-c09",
+      "phrase": "split the bill",
+      "gap_sentence": "Is it okay if we ___ the bill two ways?",
+      "answer": "split",
+      "options": ["split", "cut", "break", "half"],
+      "pattern": "động từ + danh từ",
+      "vi": "chia đôi hóa đơn",
+      "avoid": "Không dùng 'cut the bill' hay 'divide the money'.",
+      "ex": "Let's just split the bill evenly between the three of us.",
+      "ex_vi": "Tụi mình cứ chia đều hóa đơn cho ba đứa nhé."
+    },
+    {
+      "id": "t02-c10",
+      "phrase": "keep the change",
+      "gap_sentence": "Here's 100k, and you can ___ the change!",
+      "answer": "keep",
+      "options": ["keep", "hold", "stay", "put"],
+      "pattern": "cụm thanh toán tiền mặt",
+      "vi": "cứ giữ tiền thừa nhé",
+      "avoid": "Lịch sự và nhanh gọn khi trả tiền mặt có lẻ ít.",
+      "ex": "Thanks for the great service, please keep the change.",
+      "ex_vi": "Cảm ơn bạn phục vụ chu đáo, bạn cứ giữ tiền thừa nhé."
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "t02-d1",
+      "img": "t02-d1.webp",
+      "tag": "Everyday · A2",
+      "title": "Ordering iced coffee and pastries at a local cafe",
+      "context": "Gọi cà phê ít đá, nhờ nhân viên pha chế gợi ý bánh mới ra lò, chọn uống tại quán và thanh toán bằng thẻ.",
+      "accent_note": "Giọng Mỹ · Giọng Anh",
+      "voices": {
+        "R": "en-US-JennyNeural",
+        "G": "en-GB-RyanNeural"
+      },
+      "rate": "-8%",
+      "focus_terms": ["can I get", "less ice", "recommend", "for here or to go", "delicious", "pay by card"],
+      "lines": [
+        {"sp": "G", "en": "Good morning! Welcome in. What can I get started for you today?", "vi": "Chào buổi sáng! Mời bạn vào. Hôm nay bạn muốn gọi món gì nhỉ?"},
+        {"sp": "R", "en": "Hi! Can I get a medium iced latte with less ice and less sugar, please?", "vi": "Chào bạn! Cho mình một ly latte đá cỡ vừa, ít đá và ít đường nhé?"},
+        {"sp": "G", "en": "Sure thing, one iced latte with less ice and less sugar. Would you like any pastry with that?", "vi": "Được ngay, một latte đá ít đá ít đường. Bạn có muốn gọi thêm bánh ăn kèm không?"},
+        {"sp": "R", "en": "Hmm, everything looks great! What do you recommend this morning?", "vi": "Ừm, món nào nhìn cũng ngon! Sáng nay bạn gợi ý bánh nào nhỉ?"},
+        {"sp": "G", "en": "I really recommend the butter croissant. It just came out of the oven, so it's warm and delicious.", "vi": "Mình gợi ý bánh sừng bò bơ nhé. Bánh mới ra lò xong nên ấm nóng và ngon lắm."},
+        {"sp": "R", "en": "Oh, that sounds delicious! Can I get one butter croissant too, please?", "vi": "Ồ nghe ngon quá! Cho mình gọi thêm một cái bánh sừng bò bơ luôn nhé."},
+        {"sp": "G", "en": "Got it! Will that be for here or to go?", "vi": "Rồi nhé! Bạn dùng tại quán hay mang đi?"},
+        {"sp": "R", "en": "For here, please. Wait, actually, let me take a second croissant to go for my friend!", "vi": "Mình dùng tại quán nhé. Khoan đã, cho mình lấy thêm một cái bánh sừng bò mang đi cho bạn mình nữa!"},
+        {"sp": "G", "en": "Haha, nice! So one latte and one croissant for here, and one croissant for here or to go? Just kidding, to go!", "vi": "Haha hay đấy! Vậy một latte với một bánh dùng tại quán, còn một bánh dùng tại quán hay mang đi? Đùa thôi, mang đi nhé!"},
+        {"sp": "R", "en": "Haha thanks! How much is everything, and can I pay by card?", "vi": "Haha cảm ơn nhé! Tổng hết bao nhiêu và mình trả bằng thẻ được không?"},
+        {"sp": "G", "en": "Your total is 115,000 dong. Yes, you can pay by card right on this screen.", "vi": "Tổng của bạn là 115.000 đồng. Được nhé, bạn chạm thẻ ngay màn hình này là xong."},
+        {"sp": "R", "en": "Done! Thank you so much!", "vi": "Xong rồi! Cảm ơn bạn nhiều nhé!"}
+      ],
+      "quiz": []
+    }
+  ],
+  "roleplays": [
+    {
+      "id": "t02-r1",
+      "situation": "Bạn tới quầy gọi một ly cà phê sữa đá, muốn dặn nhân viên cho ít đá và đừng ngọt quá.",
+      "guest_voice": "en-GB-RyanNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "Hi there! What would you like to drink today?",
+      "guest_vi": "Chào bạn! Hôm nay bạn muốn uống gì nhỉ?",
+      "avoid_en": "Give me one milk coffee, few ice, small sweet.",
+      "avoid_why": "'Give me' nghe hơi mạnh, còn 'few ice' và 'small sweet' sai cách dùng tự nhiên.",
+      "model_en": "Hi! Can I get an iced milk coffee with less ice and less sugar, please?",
+      "model_vi": "Chào bạn! Cho mình một ly cà phê sữa đá, ít đá và ít đường nhé?",
+      "choices": [
+        {"en": "Give me coffee, small ice, no much sweet.", "ok": false, "why": "Câu chắp vá và thiếu lịch sự."},
+        {"en": "Hi! Can I get an iced milk coffee with less ice and less sugar, please?", "ok": true, "why": "Chuẩn giọng bản xứ, gọn gàng và dùng được ở mọi quán nước."},
+        {"en": "I want drink coffee cold right now.", "ok": false, "why": "Sai ngữ pháp ('want drink') và nghe vội vã."}
+      ]
+    },
+    {
+      "id": "t02-r2",
+      "situation": "Bạn lần đầu ghé một quán ăn địa phương và chưa biết chọn gì, bạn muốn nhờ nhân viên gợi ý.",
+      "guest_voice": "en-AU-NatashaNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "Here's the menu! Let me know if you have any questions.",
+      "guest_vi": "Thực đơn đây nhé! Cần hỏi gì bạn cứ gọi mình.",
+      "avoid_en": "What food is best? You choose for me.",
+      "avoid_why": "Hỏi nhẹ bằng 'What do you recommend?' tự nhiên và dễ nghe hơn.",
+      "model_en": "It's my first time here. What dish do you recommend?",
+      "model_vi": "Đây là lần đầu mình tới đây. Bạn gợi ý món nào ngon nhỉ?",
+      "choices": [
+        {"en": "Too many words, give me best food.", "ok": false, "why": "Quá cụt và nghe không thân thiện."},
+        {"en": "It's my first time here. What dish do you recommend?", "ok": true, "why": "Cực ngắn gọn, tự nhiên và nhân viên sẽ rất thích gợi ý món tủ."},
+        {"en": "Which one is cheap and fast?", "ok": false, "why": "Hơi thẳng quá nếu mục tiêu là hỏi món ngon."}
+      ]
+    },
+    {
+      "id": "t02-r3",
+      "situation": "Bạn không ăn được đồ cay nên muốn hỏi món mỳ có cay không và dặn làm không cay.",
+      "guest_voice": "en-US-BrianNeural",
+      "rec_voice": "en-US-JennyNeural",
+      "guest_en": "Our grilled pork noodles are super popular! Would you like to try them?",
+      "guest_vi": "Bún thịt nướng bên mình bán chạy lắm! Bạn có muốn thử không?",
+      "avoid_en": "Is it hot? Don't put red pepper.",
+      "avoid_why": "'Hot' dễ bị hiểu nhầm là nóng nhiệt độ; dùng 'spicy' mới rõ là cay.",
+      "model_en": "Sounds great! Is it spicy? Could you make mine not spicy, please?",
+      "model_vi": "Nghe ngon đấy! Món đó có cay không? Làm phần mình không cay nhé?",
+      "choices": [
+        {"en": "No hot, I hate chili.", "ok": false, "why": "'Hot' dễ nhầm với nhiệt độ và nghe hơi gay gắt."},
+        {"en": "Sounds great! Is it spicy? Could you make mine not spicy, please?", "ok": true, "why": "Dùng đúng từ 'spicy' và nhờ nhẹ nhàng 'Could you make mine...'."},
+        {"en": "Yes, give me, whatever.", "ok": false, "why": "Quên dặn không cay sẽ không ăn được."}
+      ]
+    },
+    {
+      "id": "t02-r4",
+      "situation": "Ăn xong bữa trưa rất ngon, bạn muốn khen rồi xin tính tiền và hỏi có quẹt thẻ được không.",
+      "guest_voice": "en-GB-SoniaNeural",
+      "rec_voice": "en-US-AndrewNeural",
+      "guest_en": "How was everything? Would you like any dessert or coffee?",
+      "guest_vi": "Đồ ăn hôm nay thế nào bạn? Bạn có muốn gọi thêm tráng miệng hay cà phê không?",
+      "avoid_en": "Very good. Money please. Card?",
+      "avoid_why": "Đọc cụt từng chữ thiếu tự nhiên khi giao tiếp trực tiếp.",
+      "model_en": "Everything was delicious, thanks! Could we get the bill? Can I pay by card?",
+      "model_vi": "Món nào cũng ngon lắm, cảm ơn nhé! Cho tụi mình xin hóa đơn nhé? Mình trả bằng thẻ được không?",
+      "choices": [
+        {"en": "No dessert. Bring money paper now.", "ok": false, "why": "Dùng sai từ ('money paper') và giọng ra lệnh."},
+        {"en": "Everything was delicious, thanks! Could we get the bill? Can I pay by card?", "ok": true, "why": "Khen món lịch sự, gọi tính tiền và hỏi thanh toán thẻ mượt trong 1 hơi."},
+        {"en": "I'm full, bye.", "ok": false, "why": "Chưa gọi tính tiền đã đứng dậy đi!"}
+      ]
+    }
+  ]
+}
